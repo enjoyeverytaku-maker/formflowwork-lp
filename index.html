@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Flow Work｜経理がわかる業務効率化</title>
+<meta name="description" content="経理・バックオフィスの毎月の手作業を、今お使いのスプレッドシート・kintone・Slack・会計ソフトのまま自動にします。元・税理士法人の経理担当が、仕組みづくりから修正・保守まで対応します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="Form Flow Work｜経理がわかる業務効率化">
+<meta property="og:description" content="経理・バックオフィスの毎月の手作業を、今お使いのスプレッドシート・kintone・Slack・会計ソフトのまま自動にします。元・税理士法人の経理担当が、仕組みづくりから修正・保守まで対応します。">
+<meta property="og:url" content="https://formflowwork.com/">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+// 動きを減らす設定でなければ、最初の描画の前に動きを有効にする（チラつき防止）
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');}catch(e){}
+</script>
+<style>
+/* Form Flow Work。ライト表示のみ。動きは html.motion のときだけ有効（動きを減らす設定・JS なしでは静止表示） */
+
+:root {
+  --bg: #f4f9fb;
+  --card: rgba(255, 255, 255, 0.72);
+  --white: #fff;
+  --text: #1b3342;
+  --mute: #5a6f7c;
+  --line: #d8e7ee;
+  --accent: #1689ad;
+  --deep: #0f5a75;
+  --soft: #e4f3f8;
+  --marker: #bfe9f3;
+  --ok-bg: #dff5ec;
+  --ok: #13795a;
+  --warn-bg: #fff1d6;
+  --warn: #a15c00;
+  --shadow: 0 16px 40px rgba(15, 90, 117, 0.08);
+  --shadow-lg: 0 30px 70px rgba(15, 90, 117, 0.16);
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: -20vw; right: -16vw;
+  width: 60vw; height: 60vw;
+  border-radius: 50%;
+  background: #d9f1f8;
+  filter: blur(90px);
+  opacity: 0.8;
+  z-index: -1;
+  pointer-events: none;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+p { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.jp { word-break: keep-all; overflow-wrap: anywhere; }
+.sec { padding: 120px 0; scroll-margin-top: 80px; }
+.sec-head { max-width: 760px; margin-bottom: 56px; }
+.sec-head h2 { font-size: clamp(30px, 4.2vw, 54px); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.sec-head p { margin-top: 20px; color: var(--mute); font-size: 16px; }
+.sec-head.center { margin-inline: auto; text-align: center; }
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 28px;
+  border-radius: 100px;
+  font-size: 15px; font-weight: 700; text-decoration: none; letter-spacing: 0.04em;
+  transition: transform 0.3s var(--ease), background 0.2s, box-shadow 0.3s;
+  cursor: pointer; border: 0; font-family: inherit;
+}
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px rgba(22, 137, 173, 0.28); }
+.btn-primary:hover { background: var(--deep); transform: translateY(-2px); }
+.btn-ghost { background: rgba(255, 255, 255, 0.7); color: var(--text); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn .arrow { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: fixed; top: 14px; left: 50%; z-index: 50;
+  width: min(1160px, calc(100% - 28px));
+  transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 10px 10px 10px 24px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 30px rgba(15, 90, 117, 0.08);
+  transition: transform 0.45s var(--ease), background 0.3s;
+}
+.site-header.is-hidden { transform: translate(-50%, -140%); }
+.brand { display: flex; flex-direction: column; line-height: 1.2; color: var(--text); text-decoration: none; }
+.brand b { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.brand small { font-size: 10.5px; color: var(--mute); letter-spacing: 0.08em; }
+.nav { display: flex; align-items: center; gap: 6px; }
+.nav a { color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 8px 12px; border-radius: 100px; transition: background 0.2s; }
+.nav a:hover { background: var(--soft); }
+.nav .btn { min-height: 42px; padding: 0 20px; font-size: 13.5px; color: #fff; margin-left: 6px; }
+.nav .btn:hover { background: var(--deep); }
+
+/* ---------- ヒーロー ---------- */
+.hero { padding: 168px 0 64px; text-align: center; }
+.hero-intro { word-break: keep-all; overflow-wrap: anywhere; text-align: left; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--deep); background: rgba(255, 255, 255, 0.7); border: 1px solid #fff; padding: 6px 16px 6px 8px; border-radius: 100px; box-shadow: var(--shadow); }
+.hero-intro i { width: 22px; height: 22px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; }
+.hero-intro i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.hero h1 {
+  margin: 32px auto 0;
+  font-size: clamp(36px, 7.2vw, 100px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero h1 .ln > span { display: inline-block; }
+.hero h1 .mk { background: linear-gradient(transparent 64%, var(--marker) 64%) no-repeat; background-size: 100% 100%; padding: 0 0.04em; }
+.hero .lead { max-width: 640px; margin: 30px auto 0; color: var(--mute); font-size: 16.5px; line-height: 1.95; }
+.hero .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+.hero-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 44px; color: var(--mute); font-size: 13.5px; }
+.hero-facts b { color: var(--deep); font-size: 22px; font-weight: 900; margin-right: 6px; letter-spacing: -0.02em; }
+
+.motion .hero h1 .ln > span { transform: translateY(105%); animation: rise 1.1s var(--ease) forwards; }
+.motion .hero h1 .ln:nth-child(2) > span { animation-delay: 0.12s; }
+.motion .hero h1 .ln:nth-child(3) > span { animation-delay: 0.24s; }
+.motion .hero h1 .mk { background-size: 0% 100%; animation: mark 0.9s var(--ease) 0.95s forwards; }
+.motion .hero .fade { opacity: 0; transform: translateY(14px); animation: fadeup 0.9s var(--ease) forwards; }
+.motion .hero .hero-intro.fade { animation-delay: 0s; }
+.motion .hero .lead.fade { animation-delay: 0.5s; }
+.motion .hero .cta.fade { animation-delay: 0.62s; }
+.motion .hero .hero-facts.fade { animation-delay: 0.74s; }
+@keyframes rise { to { transform: translateY(0); } }
+@keyframes mark { to { background-size: 100% 100%; } }
+@keyframes fadeup { to { opacity: 1; transform: none; } }
+
+/* ---------- 写真が広がる場面 ---------- */
+.scene { position: relative; }
+.scene-stage { position: relative; }
+.scene-photo { margin: 0 auto; width: calc(100% - 80px); max-width: 1240px; height: 72vh; min-height: 420px; border-radius: 28px; overflow: hidden; position: relative; }
+.scene-photo img { width: 100%; height: 100%; object-fit: cover; }
+.scene-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(22, 137, 173, 0.08) 0%, rgba(15, 90, 117, 0.45) 100%),
+    radial-gradient(ellipse at center, rgba(15, 90, 117, 0.32), transparent 70%);
+}
+.scene-lines { position: absolute; inset: 0; z-index: 2; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 0 24px; text-align: center; pointer-events: none; }
+.scene-line {
+  color: #fff; font-weight: 800;
+  font-size: clamp(22px, 3.6vw, 50px); line-height: 1.45; letter-spacing: -0.02em;
+  word-break: keep-all; overflow-wrap: anywhere;
+  text-shadow: 0 2px 30px rgba(8, 50, 66, 0.35);
+}
+.scene-line.is-last { font-size: clamp(28px, 5vw, 72px); font-weight: 900; margin-top: 14px; }
+.scene-chip {
+  position: absolute; z-index: 3;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 18px 12px 14px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-lg);
+  font-size: 13px; color: var(--text); text-align: left; line-height: 1.5;
+}
+.scene-chip .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--ok-bg); color: var(--ok); flex: none; }
+.scene-chip .dot.blue { background: var(--soft); color: var(--accent); }
+.scene-chip svg { width: 18px; height: 18px; }
+.scene-chip small { display: block; color: var(--mute); font-size: 11.5px; }
+.scene-chip b { font-size: 14px; }
+.chip-a { top: 9%; left: calc(40px + 3%); }
+.chip-b { bottom: 10%; right: calc(40px + 3%); }
+.scene-note { position: absolute; z-index: 3; right: calc(40px + 20px); top: 20px; font-size: 11px; color: rgba(255, 255, 255, 0.85); }
+
+.motion .scene { height: 400vh; }
+.motion .scene-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.motion .scene-photo {
+  position: absolute; inset: 0; width: auto; max-width: none; height: auto; min-height: 0; border-radius: 0;
+  clip-path: inset(var(--iy, 6vh) var(--ix, 8vw) round var(--rd, 28px));
+}
+.motion .scene-photo img { transform: scale(var(--zoom, 1.16)); }
+.motion .scene-lines { display: block; }
+.motion .scene-line { position: absolute; left: 50%; top: 50%; width: min(92vw, 1100px); transform: translate(-50%, calc(-50% + var(--y, 30px))); opacity: var(--o, 0); }
+.motion .scene-line.is-last { margin-top: 0; }
+.motion .scene-chip { opacity: var(--co, 1); transform: translateY(var(--cy, 0px)); }
+.motion .chip-a { top: calc(6vh + 7vh); left: calc(8vw + 3vw); }
+.motion .chip-b { bottom: calc(6vh + 8vh); right: calc(8vw + 3vw); }
+.motion .scene-note { right: calc(8vw + 20px); top: calc(6vh + 16px); opacity: var(--co, 1); }
+
+/* ---------- お困りごと ---------- */
+.worries-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.worries-side { position: sticky; top: 120px; }
+.worries-side h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.worries-side figure { margin: 36px 0 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4/4.2; box-shadow: var(--shadow-lg); }
+.worries-side figure img { width: 100%; height: 100%; object-fit: cover; }
+.worry-list { list-style: none; margin: 0; padding: 0; }
+.worry-list li {
+  display: grid; grid-template-columns: 36px 1fr; gap: 20px; align-items: start;
+  padding: 34px 0; border-bottom: 1px solid var(--line);
+  font-size: clamp(19px, 2vw, 26px); font-weight: 700; line-height: 1.55;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.worry-list li:first-child { border-top: 1px solid var(--line); }
+.worry-list .ck { width: 36px; height: 36px; margin-top: 2px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; transition: background 0.4s, color 0.4s, transform 0.4s var(--ease); }
+.worry-list .ck svg { width: 18px; height: 18px; }
+.motion .worry-list li { color: #a9bcc6; transition: color 0.5s; }
+.motion .worry-list li .ck { background: #edf4f7; color: #b9ccd5; }
+.motion .worry-list li.on { color: var(--text); }
+.motion .worry-list li.on .ck { background: var(--accent); color: #fff; transform: scale(1.06); }
+
+.answer {
+  margin: 120px auto 0; max-width: 980px; text-align: center;
+  font-size: clamp(24px, 3.4vw, 46px); font-weight: 800; line-height: 1.6; letter-spacing: -0.015em;
+}
+.answer .ph { white-space: nowrap; }
+.motion .answer .ch { color: #bccdd6; transition: color 0.25s linear; }
+.motion .answer .ch.on { color: var(--text); }
+
+/* ---------- サービス（重なるカード） ---------- */
+.svc-list { display: grid; gap: 28px; }
+.svc {
+  position: sticky; top: calc(108px + var(--i) * 22px);
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 470px;
+  background: var(--white); border-radius: 28px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(15, 90, 117, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  transform-origin: center top;
+}
+.motion .svc { transform: scale(calc(1 - var(--p, 0) * 0.05)); }
+.svc::after { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: calc(var(--p, 0) * 0.55); pointer-events: none; border-radius: inherit; }
+.svc figure { margin: 0; position: relative; min-height: 100%; }
+.svc figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.svc-body { padding: 52px 52px 48px; display: flex; flex-direction: column; }
+.svc-num { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+.svc-body h3 { margin-top: 10px; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.svc-body > p { margin-top: 16px; color: var(--mute); }
+.svc-body ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.svc-body li { display: flex; gap: 12px; align-items: baseline; font-size: 15px; }
+.svc-body li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+.svc-body .link { margin-top: auto; padding-top: 28px; font-weight: 700; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.svc-body .link:hover { text-decoration: underline; }
+
+/* ---------- 動く様子（請求書の自動保存） ---------- */
+.demo-sec { background: linear-gradient(180deg, transparent, #eaf5f9 18%, #eaf5f9 82%, transparent); }
+.demo-stage { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+.motion .demo { height: 340vh; }
+.motion .demo-stage { position: sticky; top: 0; height: 100vh; align-content: center; }
+.demo-head { margin-bottom: 36px; }
+.demo-head h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+.demo-head p { margin-top: 14px; color: var(--mute); font-size: 14.5px; }
+.demo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.demo-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 16px; padding: 14px 16px; border-radius: 16px; transition: background 0.4s, opacity 0.4s; }
+.demo-steps .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--white); color: var(--accent); border: 1px solid var(--line); transition: background 0.4s, color 0.4s, border-color 0.4s; }
+.demo-steps b { display: block; font-size: 17px; }
+.demo-steps span { display: block; color: var(--mute); font-size: 14px; margin-top: 2px; }
+.motion .demo-steps li { opacity: 0.42; }
+.motion .demo-steps li.done { opacity: 0.75; }
+.motion .demo-steps li.now { opacity: 1; background: rgba(255, 255, 255, 0.85); box-shadow: var(--shadow); }
+.motion .demo-steps li.now .n, .motion .demo-steps li.done .n { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.win { background: var(--white); border-radius: 22px; box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid #e3eef3; }
+.win-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f3f8fa; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--mute); }
+.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d3e2e9; }
+.win-bar span { margin-left: 10px; }
+.win-bar em { margin-left: auto; font-style: normal; font-size: 11px; }
+.win-body { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 300px; }
+@media (min-width: 1081px) {
+  .win .pane { padding: 22px; }
+  .win .mail, .win .mail b, .win .folder { font-size: 14px; }
+  .win .mail small { font-size: 12.5px; }
+  .win .labels { font-size: 13px; }
+  .win .tag { font-size: 11.5px; }
+}
+.pane { padding: 18px; min-width: 0; }
+.pane + .pane { border-left: 1px solid var(--line); background: #fbfdfe; }
+.pane h4 { font-size: 12px; font-weight: 700; color: var(--mute); margin-bottom: 10px; letter-spacing: 0.04em; }
+.mail { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; font-size: 12.5px; line-height: 1.45; border: 1px solid transparent; }
+.mail + .mail { margin-top: 4px; }
+.mail .av { width: 30px; height: 30px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--deep); }
+.mail b { display: block; font-size: 12.5px; }
+.mail small { color: var(--mute); font-size: 11.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pdf { display: inline-block; font-size: 10px; font-weight: 700; color: #b23b3b; background: #fdecec; border-radius: 4px; padding: 0 5px; }
+.mail.new { border-color: var(--marker); background: #f3fafc; }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 100px; padding: 1px 8px; }
+.tag.judge { background: var(--soft); color: var(--deep); }
+.tag.ok { background: var(--ok-bg); color: var(--ok); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+.folder { font-size: 12.5px; }
+.folder .path { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--deep); margin-bottom: 8px; }
+.folder .path svg { width: 16px; height: 16px; }
+.file { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; color: var(--text); }
+.file + .file { margin-top: 2px; }
+.file.new { background: var(--ok-bg); }
+.labels { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--line); background: #fbfdfe; font-size: 12px; }
+.labels .lb { border-radius: 100px; padding: 4px 12px; background: #eef4f7; color: var(--mute); }
+.labels .lb.ok { background: var(--ok-bg); color: var(--ok); }
+.labels .lb.warn { background: var(--warn-bg); color: var(--warn); }
+.cnt { display: inline-grid; height: 1.45em; overflow: hidden; vertical-align: bottom; }
+.cnt b { grid-area: 1/1; transition: transform 0.5s var(--ease); }
+.cnt .c2 { transform: translateY(100%); }
+.demo.s4 .cnt .c1 { transform: translateY(-100%); }
+.demo.s4 .cnt .c2 { transform: translateY(0); }
+.demo-note { margin-top: 12px; font-size: 11.5px; color: var(--mute); text-align: right; }
+
+/* 静止表示（JS なし）では最終の状態を見せる。.motion のときだけ段階で出す */
+.cnt .c1 { transform: translateY(-100%); }
+.cnt .c2 { transform: translateY(0); }
+.motion .demo .cnt .c1 { transform: translateY(0); }
+.motion .demo .cnt .c2 { transform: translateY(100%); }
+.motion .demo.s4 .cnt .c1 { transform: translateY(-100%); }
+.motion .demo.s4 .cnt .c2 { transform: translateY(0); }
+.mail.new, .tag.judge, .file.new, .tag.saved { transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), max-height 0.5s var(--ease); }
+.motion .demo:not(.s1) .mail.new { opacity: 0; transform: translateY(-12px); }
+.motion .demo:not(.s2) .tag.judge { opacity: 0; transform: scale(0.8); }
+.motion .demo:not(.s3) .file.new { opacity: 0; transform: translateX(16px); }
+.motion .demo:not(.s4) .tag.saved { opacity: 0; }
+
+/* ---------- 特長 ---------- */
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.why { background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
+.why figure { margin: 0; aspect-ratio: 16/10; overflow: hidden; }
+.why figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.why:hover figure img { transform: scale(1.04); }
+.why-body { padding: 28px 30px 32px; }
+.why h3 { font-size: 22px; }
+.why p { margin-top: 12px; color: var(--mute); font-size: 15px; }
+
+/* ---------- 実績（タブ） ---------- */
+.band { margin: 0 0 48px; border-radius: 24px; overflow: hidden; aspect-ratio: 16/4.6; }
+.band img { width: 100%; height: 100%; object-fit: cover; }
+.motion .band img { transform: translateY(var(--py, 0px)) scale(1.14); }
+.cases { display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: start; }
+.case-tabs { display: none; }
+.js .case-tabs { display: grid; gap: 6px; position: sticky; top: 110px; }
+.case-tab {
+  text-align: left; font-family: inherit; cursor: pointer;
+  border: 1px solid transparent; background: transparent; border-radius: 16px;
+  padding: 14px 16px; color: var(--text); transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.case-tab small { display: block; font-size: 11.5px; color: var(--mute); }
+.case-tab b { display: block; font-size: 14.5px; line-height: 1.5; margin-top: 2px; }
+.case-tab:hover { background: rgba(255, 255, 255, 0.6); }
+.case-tab[aria-selected="true"] { background: var(--white); border-color: #e3eef3; box-shadow: var(--shadow); }
+.case-tab[aria-selected="true"] small { color: var(--accent); }
+.case-panels { display: grid; gap: 24px; }
+.js .case-panels { display: block; }
+.case { background: var(--white); border-radius: 26px; padding: 40px; box-shadow: var(--shadow); border: 1px solid #e3eef3; scroll-margin-top: 110px; }
+.js .case[hidden] { display: none; }
+.js .case.enter { animation: caseIn 0.55s var(--ease); }
+@keyframes caseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.case-label { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+.case h3 { margin-top: 6px; font-size: clamp(21px, 2.2vw, 28px); word-break: keep-all; overflow-wrap: anywhere; }
+.case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; }
+.case dl { margin: 0; display: grid; gap: 16px; }
+.case dt { font-size: 12.5px; font-weight: 700; color: var(--mute); }
+.case dd { margin: 4px 0 0; font-size: 15px; }
+.case .effect { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: var(--ok-bg); color: #0f5a43; font-size: 14.5px; font-weight: 700; }
+.case .stack { margin-top: 14px; font-size: 12.5px; color: var(--mute); }
+.vis-label { font-size: 12.5px; font-weight: 700; color: var(--mute); margin: 0 0 10px; }
+.vis-label span { font-weight: 400; }
+.vis-label + .mock, .mock + .vis-label, .sysflow + .vis-label, .sysnote + .vis-label { margin-top: 0; }
+.sysflow + .vis-label, .sysnote + .vis-label, .mock + .mock { margin-top: 18px; }
+.sysflow { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sysflow li { counter-increment: s; position: relative; padding: 9px 12px 9px 40px; border-radius: 10px; background: #f6fafc; font-size: 13.5px; line-height: 1.6; }
+.sysflow li::before { content: counter(s); position: absolute; left: 10px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); border: 1px solid var(--line); font-size: 11px; font-weight: 700; display: grid; place-items: center; color: var(--accent); }
+.sysflow li.core { background: var(--soft); }
+.sysflow li.core::before { background: var(--accent); color: #fff; border-color: var(--accent); }
+.sysflow small { display: block; color: var(--mute); font-size: 12px; }
+.sysnote { margin-top: 10px; font-size: 13px; color: var(--deep); background: #f0f8fb; border-radius: 10px; padding: 10px 12px; }
+.mock { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--white); }
+.mock-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #f3f8fa; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--mute); }
+.mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: #d3e2e9; }
+.mock-bar span { margin-left: 6px; }
+.mock-body { padding: 12px; overflow-x: auto; }
+.mock-table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.5; }
+.mock-table th, .mock-table td { padding: 6px 8px; border-bottom: 1px solid #edf3f6; text-align: left; white-space: nowrap; }
+.mock-table th { color: var(--mute); font-weight: 500; }
+.badge { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 100px; padding: 1px 8px; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.sp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.sp-stats div { background: #f6fafc; border-radius: 8px; padding: 6px 8px; }
+.sp-stats small { display: block; font-size: 10px; color: var(--mute); }
+.sp-stats b { font-size: 18px; }
+.sp-stats .warn b { color: var(--warn); }
+.sp-stats .ok b { color: var(--ok); }
+.sp-proj { border: 1px solid #edf3f6; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
+.sp-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.sp-proj p { color: var(--mute); font-size: 11.5px; }
+.sp-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sp-btns span { font-size: 11px; border: 1px solid var(--line); border-radius: 100px; padding: 2px 10px; }
+.sp-btns .pri { background: var(--accent); color: #fff; border-color: var(--accent); }
+.lbls { display: flex; flex-wrap: wrap; gap: 6px; }
+.lbl { font-size: 11.5px; border-radius: 100px; padding: 3px 10px; background: #eef4f7; color: var(--mute); }
+.lbl.ok { background: var(--ok-bg); color: var(--ok); }
+.lbl.warn { background: var(--warn-bg); color: var(--warn); }
+.mock-table.cf td:not(:first-child), .mock-table.cf th:not(:first-child) { text-align: right; }
+.mock-table.cf tr.sum td { font-weight: 700; }
+.mock-table.cf td.plan { background: #f0f8fb; color: var(--mute); }
+.mock-table.cf td.open { background: var(--warn-bg); }
+.mock-table.cf td.neg { color: #c0392b; background: #fdecec; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 8px; font-size: 11px; color: var(--mute); }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--white); border: 1px solid var(--line); margin-right: 4px; vertical-align: -2px; }
+.legend .sw.open { background: var(--warn-bg); }
+.legend .sw.plan { background: #f0f8fb; }
+.legend .sw.neg { background: #fdecec; }
+
+/* ---------- 相談の帯 ---------- */
+.nudge {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  margin: 0 auto; padding: 30px 36px; border-radius: 24px;
+  background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: var(--shadow);
+}
+.nudge b { display: block; font-size: 19px; }
+.nudge span { display: block; color: var(--mute); font-size: 14.5px; margin-top: 4px; }
+
+/* ---------- 比べる ---------- */
+.cmp-wrap { overflow-x: auto; border-radius: 24px; background: var(--white); box-shadow: var(--shadow); border: 1px solid #e3eef3; }
+.cmp { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; line-height: 1.65; }
+.cmp th, .cmp td { padding: 18px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid #edf3f6; }
+.cmp thead th { font-size: 13px; color: var(--mute); font-weight: 700; }
+.cmp tbody th { font-size: 13.5px; white-space: nowrap; color: var(--text); }
+.cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+.cmp .me { background: #eef8fb; font-weight: 700; color: var(--deep); }
+.cmp thead .me { background: var(--accent); color: #fff; }
+
+/* ---------- 料金 ---------- */
+.price-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; align-items: start; }
+.price-list { background: var(--white); border-radius: 24px; padding: 12px 36px; box-shadow: var(--shadow); border: 1px solid #e3eef3; }
+.price-row { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #edf3f6; }
+.price-row:last-child { border-bottom: 0; }
+.price-row b { font-size: 17px; }
+.price-row small { display: block; color: var(--mute); font-size: 13px; margin-top: 2px; }
+.price-row .yen { flex: none; font-size: 22px; font-weight: 900; color: var(--deep); letter-spacing: -0.01em; white-space: nowrap; }
+.price-row .yen.sm { font-size: 15px; }
+.price-side { display: grid; gap: 16px; }
+.note-card { border-radius: 20px; padding: 24px 26px; background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: var(--shadow); font-size: 14px; color: var(--mute); }
+.note-card b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 6px; }
+.ex-head { margin: 64px 0 20px; font-size: 22px; }
+.ex-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ex { background: var(--white); border-radius: 20px; padding: 24px; border: 1px solid #e3eef3; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.ex-tag { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: var(--deep); background: var(--soft); border-radius: 100px; padding: 2px 10px; }
+.ex h4 { margin-top: 12px; font-size: 16px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.ex dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 14px 0 0; font-size: 13.5px; }
+.ex dt { color: var(--mute); }
+.ex dd { margin: 0; font-weight: 700; }
+.ex p { margin-top: 12px; font-size: 13px; color: var(--mute); }
+
+/* ---------- 進め方 ---------- */
+.flow-box { position: relative; max-width: 860px; }
+.flow { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 860px; }
+.flow-line, .flow::before { content: ""; position: absolute; left: 25px; top: 44px; bottom: 74px; width: 2px; background: var(--line); }
+.flow-line { display: none; z-index: 1; background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.motion .flow-line { display: block; }
+.flow li { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 24px; padding: 18px 0 30px; }
+.flow .n { position: relative; z-index: 2; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--white); border: 2px solid var(--accent); color: var(--accent); font-weight: 900; font-size: 18px; transition: background 0.4s, color 0.4s, box-shadow 0.4s; }
+.motion .flow li .n { border-color: var(--line); color: #9fb4bf; }
+.motion .flow li.on .n { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 8px var(--soft); }
+.flow h3 { font-size: 21px; padding-top: 10px; }
+.flow p { margin-top: 8px; color: var(--mute); font-size: 15px; }
+.flow .when { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--deep); background: var(--soft); border-radius: 100px; padding: 3px 12px; }
+.flow-wrap { max-width: 860px; }
+
+/* ---------- 安心 ---------- */
+.safe-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.safe { background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 22px; padding: 28px 24px; box-shadow: var(--shadow); }
+.safe .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--soft); color: var(--accent); display: grid; place-items: center; }
+.safe .ic svg { width: 24px; height: 24px; }
+.safe h3 { margin-top: 18px; font-size: 17px; }
+.safe p { margin-top: 8px; color: var(--mute); font-size: 14px; }
+
+/* ---------- よくある質問 ---------- */
+.faq-wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: start; }
+.faq-wrap .sec-head { position: sticky; top: 120px; }
+.faq { background: var(--white); border-radius: 24px; padding: 8px 32px; box-shadow: var(--shadow); border: 1px solid #e3eef3; }
+.faq details { border-bottom: 1px solid #edf3f6; }
+.faq details:last-child { border-bottom: 0; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 22px 0; font-weight: 700; font-size: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .pm { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--soft); }
+.faq summary .pm::before, .faq summary .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; background: var(--accent); transform: translate(-50%, -50%); transition: transform 0.3s var(--ease); }
+.faq summary .pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq details[open] summary .pm::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq .a { padding: 0 0 22px; color: var(--mute); font-size: 15px; }
+
+/* ---------- 運営者 ---------- */
+.about { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+.about figure { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 9/11; box-shadow: var(--shadow-lg); }
+.about figure img { width: 100%; height: 100%; object-fit: cover; }
+.about h3 { font-size: 30px; }
+.about .role { margin-top: 6px; color: var(--mute); font-size: 14px; }
+.about .intro { margin-top: 18px; font-size: 15.5px; }
+.quote { margin: 30px 0 0; padding: 28px 30px; border-radius: 22px; background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: var(--shadow); }
+.quote .q { font-size: 21px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.quote p + p { margin-top: 12px; color: var(--mute); font-size: 15px; }
+.timeline { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.timeline b { color: var(--deep); }
+.timeline span { color: var(--mute); }
+.profile { margin: 24px 0 0; display: grid; grid-template-columns: 100px 1fr; gap: 8px 16px; font-size: 14px; }
+.profile dt { color: var(--mute); }
+.profile dd { margin: 0; }
+
+/* ---------- 技術サンプル ---------- */
+.sample-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.sample { display: block; text-decoration: none; color: var(--text); background: var(--white); border-radius: 20px; padding: 26px 28px; border: 1px solid #e3eef3; box-shadow: var(--shadow); transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+.sample:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.sample .st { font-size: 12px; font-weight: 700; color: var(--accent); }
+.sample h3 { margin-top: 6px; font-size: 18px; }
+.sample p { margin-top: 8px; color: var(--mute); font-size: 14px; }
+.sample .go { display: inline-block; margin-top: 14px; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+
+/* ---------- 問い合わせ ---------- */
+.contact { position: relative; padding: 140px 0; overflow: hidden; }
+.contact-bg { position: absolute; inset: 0; z-index: -1; }
+.contact-bg img { width: 100%; height: 100%; object-fit: cover; }
+.contact-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15, 90, 117, 0.82), rgba(22, 137, 173, 0.6)); }
+.contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+.contact-copy { color: #fff; }
+.contact-copy h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.contact-copy > p { margin-top: 18px; opacity: 0.92; }
+.consult { margin: 30px 0 0; display: grid; gap: 10px; }
+.consult div { padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.consult b { display: block; font-size: 13px; opacity: 0.85; }
+.consult span { font-size: 15px; font-weight: 700; }
+.contact-copy ul { margin: 22px 0 0; padding-left: 1.2em; font-size: 14px; opacity: 0.92; }
+.form-card { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 28px; padding: 40px; box-shadow: 0 40px 80px rgba(8, 50, 66, 0.3); }
+.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.f-row { display: grid; gap: 6px; font-size: 13.5px; font-weight: 700; }
+.f-row em { font-style: normal; font-size: 11px; color: #fff; background: var(--accent); border-radius: 100px; padding: 1px 8px; margin-left: 8px; vertical-align: 1px; }
+.f-wide { grid-column: 1 / -1; }
+.f-row input, .f-row select, .f-row textarea { width: 100%; font: inherit; font-weight: 400; font-size: 15px; color: var(--text); background: #f7fbfc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; transition: border-color 0.2s, background 0.2s; }
+.f-row input:focus, .f-row select:focus, .f-row textarea:focus { background: #fff; border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px var(--soft); }
+.f-agree { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 14px; }
+.f-agree input { width: 18px; height: 18px; accent-color: var(--accent); }
+.f-submit { width: 100%; margin-top: 18px; min-height: 56px; font-size: 16px; }
+.f-submit:disabled { opacity: 0.6; cursor: default; transform: none; }
+.f-msg { margin-top: 12px; font-size: 13.5px; color: #c0392b; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-foot { margin-top: 16px; font-size: 12.5px; color: var(--mute); }
+
+/* ---------- フッター ---------- */
+.site-footer { padding: 48px 0 110px; font-size: 13px; color: var(--mute); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.site-footer b { color: var(--text); font-size: 15px; }
+.legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.legal a { color: var(--mute); }
+.site-footer .small { flex-basis: 100%; font-size: 12px; }
+
+/* ---------- スマホの追従ボタン ---------- */
+.sticky-cta { display: none; }
+
+/* ---------- 写真の奥行き ---------- */
+.motion [data-depth] img { transform: translateY(var(--py, 0px)) scale(1.12); }
+
+/* ================= 画面幅ごとの調整 ================= */
+@media (max-width: 1080px) {
+  .nav a:not(.btn) { display: none; }
+  .svc { grid-template-columns: 1fr 1.1fr; }
+  .svc-body { padding: 40px 36px; }
+  .demo-stage { grid-template-columns: 1fr; gap: 28px; }
+  .motion .demo-stage { align-content: center; }
+  .ex-grid { grid-template-columns: repeat(2, 1fr); }
+  .safe-grid { grid-template-columns: repeat(2, 1fr); }
+  .cases { grid-template-columns: 1fr; }
+  .js .case-tabs { position: static; display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+  .js .case-tabs::-webkit-scrollbar { display: none; }
+  .case-tab { flex: none; max-width: 240px; background: rgba(255, 255, 255, 0.55); border-color: #e3eef3; }
+}
+@media (max-width: 1080px) and (min-width: 761px) {
+  .motion .demo-head { margin-bottom: 8px; }
+  .motion .demo-head p { display: none; }
+  .motion .demo-steps { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .motion .demo-steps li { grid-template-columns: 1fr; gap: 8px; }
+  .motion .demo-steps span { display: none; }
+}
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .wrap { padding: 0 20px; }
+  .sec { padding: 76px 0; }
+  .sec-head { margin-bottom: 36px; }
+  .site-header { top: 10px; padding: 8px 8px 8px 18px; }
+  .brand b { font-size: 16px; }
+  .brand small { font-size: 9.5px; }
+  .nav .btn { min-height: 40px; padding: 0 16px; font-size: 13px; }
+  .hero { padding: 128px 0 44px; }
+  .hero h1 .ln { white-space: normal; }
+  .hero .lead { font-size: 15px; text-align: left; }
+  .hero .cta .btn { flex: 1 1 100%; }
+  .hero-facts { gap: 8px 18px; font-size: 12.5px; }
+  .hero-facts b { font-size: 18px; }
+  .scene-photo { width: calc(100% - 40px); height: 60vh; }
+  .chip-a { top: 5%; left: 28px; }
+  .chip-b { bottom: 6%; right: 28px; }
+  .motion .scene { height: 340vh; }
+  .motion .scene-photo { clip-path: inset(var(--iy, 10vh) var(--ix, 5vw) round var(--rd, 22px)); }
+  .motion .chip-a { top: calc(10vh + 4vh); left: calc(5vw + 10px); }
+  .motion .chip-b { bottom: calc(10vh + 5vh); right: calc(5vw + 10px); }
+  .motion .scene-note { right: calc(5vw + 14px); top: calc(10vh + 10px); }
+  .scene-chip { font-size: 12px; padding: 10px 14px 10px 10px; }
+  .scene-chip .dot { width: 28px; height: 28px; }
+  .worries-grid { grid-template-columns: 1fr; gap: 28px; }
+  .worries-side { position: static; }
+  .worries-side figure { aspect-ratio: 16/10; margin-top: 24px; }
+  .worry-list li { padding: 22px 0; grid-template-columns: 30px 1fr; gap: 14px; }
+  .worry-list .ck { width: 30px; height: 30px; }
+  .answer { margin-top: 72px; text-align: left; }
+  .svc { position: relative; top: auto; grid-template-columns: 1fr; min-height: 0; border-radius: 22px; }
+  .motion .svc { transform: none; }
+  .svc::after { display: none; }
+  .svc figure { aspect-ratio: 16/10; }
+  .svc-body { padding: 28px 24px 30px; }
+  .motion .demo { height: 300vh; }
+  .demo-head { margin-bottom: 18px; }
+  .motion .demo-head p { display: none; }
+  .motion .demo-stage { gap: 14px; }
+  .motion .demo-steps li { display: none; }
+  .motion .demo-steps li.now { display: grid; }
+  .demo-steps li { padding: 12px; }
+  .win-body { grid-template-columns: 1fr; }
+  .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
+  .motion .mail.old2 { display: none; }
+  .why-grid { grid-template-columns: 1fr; }
+  .band { aspect-ratio: 16/8; border-radius: 18px; margin-bottom: 28px; }
+  .case { padding: 26px 20px; border-radius: 20px; }
+  .case-cols { grid-template-columns: 1fr; gap: 24px; }
+  .nudge { padding: 24px; }
+  .nudge .btn { flex: 1 1 100%; }
+  .price-grid { grid-template-columns: 1fr; }
+  .price-list { padding: 4px 22px; }
+  .price-row { flex-direction: column; gap: 6px; }
+  .ex-grid { grid-template-columns: 1fr; }
+  .flow li { grid-template-columns: 44px 1fr; gap: 16px; }
+  .flow .n { width: 44px; height: 44px; font-size: 16px; }
+  .flow-line, .flow::before { left: 21px; }
+  .flow h3 { padding-top: 6px; font-size: 18px; }
+  .safe-grid { grid-template-columns: 1fr; }
+  .faq-wrap { grid-template-columns: 1fr; gap: 0; }
+  .faq-wrap .sec-head { position: static; }
+  .faq { padding: 4px 20px; }
+  .about { grid-template-columns: 1fr; gap: 32px; }
+  .about figure { aspect-ratio: 16/11; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  .sample-grid { grid-template-columns: 1fr; }
+  .contact { padding: 84px 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .form-card { padding: 26px 20px; border-radius: 22px; }
+  .f-grid { grid-template-columns: 1fr; }
+  .sticky-cta {
+    display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+    justify-content: center; align-items: center; min-height: 54px; border-radius: 100px;
+    background: var(--accent); color: #fff; font-weight: 700; text-decoration: none;
+    box-shadow: 0 12px 30px rgba(15, 90, 117, 0.3);
+    transition: transform 0.4s var(--ease), opacity 0.3s;
+  }
+  .sticky-cta.is-off { transform: translateY(140%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+  <nav class="nav" aria-label="メインナビゲーション">
+    <a href="#services">サービス</a>
+    <a href="#cases">実績</a>
+    <a href="#pricing">料金</a>
+    <a href="#flow">進め方</a>
+    <a href="#faq">よくある質問</a>
+    <a class="btn btn-primary" href="#contact">無料で相談する</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-intro fade"><i aria-hidden="true"></i>元・税理士法人の経理担当がつくる、<wbr>業務の仕組み</p>
+    <h1>
+      <span class="ln"><span>毎月の手作業を、</span></span>
+      <span class="ln"><span><span class="mk">今のツールのまま</span>、</span></span>
+      <span class="ln"><span>仕組みに変える。</span></span>
+    </h1>
+    <p class="lead fade">請求書の保存、資金繰り表の作成、申請と承認の通知。毎月くり返している作業を、お使いのスプレッドシート・kintone・Slack・会計ソフトの中で自動にします。前任の方が作った仕組みが止まったときの修正や、引き継ぎもお受けします。</p>
+    <div class="cta fade">
+      <a class="btn btn-primary" href="#contact">無料で相談する（初回30分）</a>
+      <a class="btn btn-ghost" href="#cases">実績を見る</a>
+    </div>
+    <p class="hero-facts fade">
+      <span><b>約3年</b>税理士法人で記帳・決算・申告を担当</span>
+      <span><b>全件</b>操作マニュアルと元に戻す手順をお渡し</span>
+      <span><b>30分</b>初回のご相談は無料</span>
+    </p>
+  </div>
+</section>
+
+<section class="scene" id="scene" aria-label="自動にできる仕事の例">
+  <div class="scene-stage">
+    <figure class="scene-photo" id="scenePhoto" style="margin-top:0"><img src="images/photo-1604328698692-f76ea9498e76.jpg" alt="植物の多い明るいオフィス" fetchpriority="high"></figure>
+    <div class="scene-chip chip-a" aria-hidden="true">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span><small>請求書/処理済み</small><b>128件 保存しました</b></span>
+    </div>
+    <div class="scene-chip chip-b" aria-hidden="true">
+      <span class="dot blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg></span>
+      <span><small>資金繰り表</small><b>4月分を更新しました</b></span>
+    </div>
+    <p class="scene-note" aria-hidden="true">画面はイメージです</p>
+    <div class="scene-lines">
+      <p class="scene-line">請求書の PDF を、<wbr>決まったフォルダへ。</p>
+      <p class="scene-line">出納帳から、<wbr>資金繰り表へ。</p>
+      <p class="scene-line">申請から、<wbr>承認の通知まで。</p>
+      <p class="scene-line is-last">人がやるのは、<wbr>判断と確認だけ。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="worries">
+  <div class="wrap">
+    <div class="worries-grid">
+      <div class="worries-side">
+        <h2>こんな<wbr>お困りごとは、<wbr>ありませんか</h2>
+        <figure data-depth><img src="images/photo-1771173479042-810085465e49.jpg" alt="付箋が貼られた書類の山" loading="lazy"></figure>
+      </div>
+      <ul class="worry-list">
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>毎月の集計・転記に、<wbr>何時間もかかっている</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>メールで届く請求書を、<wbr>毎回手で保存・仕分けしている</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>前任者が作った GAS や<wbr>ワークフローが止まっても、<wbr>誰も直せない</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>申請・承認がメールや Slack に<wbr>散らばって、<wbr>後から追えない</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>会計ソフトを入れたが、<wbr>連携や設定が中途半端なまま</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>システムを入れ替えたいが、<wbr>今の業務が整理できていない</span></li>
+      </ul>
+    </div>
+    <p class="answer" id="answer">今お使いのスプレッドシート・kintone・Slack・会計ソフトを活かしたまま、仕組みで解決します。</p>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>サービス内容</h2>
+      <p>お受けしているのは、この3つの分野です。どれに当てはまるか分からなくても、ご相談いただければ一緒に整理します。</p>
+    </div>
+    <div class="svc-list">
+      <article class="svc" style="--i:0">
+        <figure><img src="images/photo-1762831063004-bbd3ea38ba3a.jpg" alt="電卓とレシート、請求書類" loading="lazy"></figure>
+        <div class="svc-body">
+          <span class="svc-num">スプレッドシート・GAS・会計ソフト</span>
+          <h3>経理・バックオフィスの自動化</h3>
+          <p>毎月決まって発生する手作業を、スプレッドシートと Google Apps Script で自動にします。</p>
+          <ul>
+            <li>請求書メールの PDF を自動でフォルダに保存</li>
+            <li>出納帳から資金繰り表を自動作成</li>
+            <li>freee・マネーフォワードの初期設定と銀行・カード連携</li>
+          </ul>
+          <a class="link" href="#case-invoice" data-case="case-invoice">関連する実績を見る</a>
+        </div>
+      </article>
+      <article class="svc" style="--i:1">
+        <figure><img src="images/photo-1562564055-71e051d33c19.jpg" alt="書類を確認しながら打ち合わせをする様子" loading="lazy"></figure>
+        <div class="svc-body">
+          <span class="svc-num">Slack・kintone・スプレッドシート</span>
+          <h3>社内ワークフローの構築・保守</h3>
+          <p>申請・承認・通知の流れを、Slack・kintone・スプレッドシートで仕組みにします。今動いている仕組みの修正・保守もお受けします。</p>
+          <ul>
+            <li>部署ごとの申請・承認ワークフロー</li>
+            <li>重複処理・通知漏れなど不具合の原因調査と修正</li>
+            <li>GAS の変更管理・引き継ぎ・月額保守</li>
+          </ul>
+          <a class="link" href="#case-slack" data-case="case-slack">関連する実績を見る</a>
+        </div>
+      </article>
+      <article class="svc" style="--i:2">
+        <figure><img src="images/photo-1512428559087-560fa5ceab42.jpg" alt="スマートフォンを操作する手" loading="lazy"></figure>
+        <div class="svc-body">
+          <span class="svc-num">LINE 公式アカウント・予約フォーム</span>
+          <h3>LINE 公式アカウントの構築</h3>
+          <p>お客様とのやり取りを LINE でまとめ、問い合わせや予約の対応を自動にします。</p>
+          <ul>
+            <li>キーワード自動返信・リッチメニュー</li>
+            <li>予約・問い合わせフォームとの連携</li>
+            <li>顧客リストのスプレッドシート記録</li>
+          </ul>
+          <a class="link" href="#contact">無料で相談する</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec demo-sec" id="demo" aria-label="請求書の自動保存が動く様子">
+  <div class="demo" id="demoScene">
+    <div class="wrap demo-stage">
+      <div>
+        <div class="demo-head">
+          <h2>仕組みが動くと、<wbr>こうなります</h2>
+          <p>実績3「メールで届く請求書 PDF をフォルダへ自動保存」の流れを、ダミーデータで再現しています。</p>
+        </div>
+        <ol class="demo-steps">
+          <li><span class="n">1</span><div><b>請求書のメールが届く</b><span>部署ごとの宛先アドレスに、取引先から請求書が届きます。</span></div></li>
+          <li><span class="n">2</span><div><b>30分ごとに自動で判定</b><span>件名のキーワードと PDF の添付で、請求書かどうかを見分けます。</span></div></li>
+          <li><span class="n">3</span><div><b>決まったフォルダへ保存</b><span>宛先アドレスから保存先を決めて、PDF を保存します。</span></div></li>
+          <li><span class="n">4</span><div><b>「処理済み」のラベル</b><span>判断できないものは「要確認」に分けて、人が確認します。</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="win" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><span>keiri@ 受信トレイ ／ Google ドライブ</span><em>10/01 10:30</em></div>
+          <div class="win-body">
+            <div class="pane">
+              <h4>受信トレイ</h4>
+              <div class="mail new"><span class="av">サ</span><div><b>9月分ご請求書</b><small>サンプル商事 <span class="pdf">PDF</span> <span class="tag judge">請求書と判定</span> <span class="tag ok saved">処理済み</span></small></div></div>
+              <div class="mail"><span class="av">テ</span><div><b>ご請求書の送付</b><small>テスト物産 <span class="pdf">PDF</span> <span class="tag ok">処理済み</span></small></div></div>
+              <div class="mail old2"><span class="av">見</span><div><b>お打ち合わせの件</b><small>見本工業 <span class="tag warn">要確認</span></small></div></div>
+            </div>
+            <div class="pane folder">
+              <h4>保存先フォルダ</h4>
+              <p class="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>経理部 / 請求書 / 2026-10</p>
+              <div class="file new"><span class="pdf">PDF</span>サンプル商事_9月.pdf</div>
+              <div class="file"><span class="pdf">PDF</span>テスト物産_請求書.pdf</div>
+              <div class="file"><span class="pdf">PDF</span>invoice_0921.pdf</div>
+            </div>
+          </div>
+          <div class="labels">
+            <span class="lb">請求書/未処理</span>
+            <span class="lb ok">請求書/処理済み <span class="cnt"><b class="c1">127</b><b class="c2">128</b></span></span>
+            <span class="lb warn">請求書/要確認 2</span>
+          </div>
+        </div>
+        <p class="demo-note">ダミーデータで再現した画面です</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>大切にしていること</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why">
+        <figure><img src="images/photo-1604328727766-a151d1045ab4.jpg" alt="明るいオフィスの窓辺" loading="lazy"></figure>
+        <div class="why-body"><h3>経理がわかる</h3><p>税理士法人で約3年、法人の記帳・決算・申告に携わりました。仕訳や締めの流れを理解したうえで、現場で無理なく回る形に設計します。</p></div>
+      </div>
+      <div class="why">
+        <figure><img src="images/photo-1593642532744-d377ab507dc8.jpg" alt="白いデスクの上のノートパソコンと観葉植物" loading="lazy"></figure>
+        <div class="why-body"><h3>今のツールのまま</h3><p>新しいシステムや月額費用を増やさず、お使いのスプレッドシート・kintone・Slack・会計ソフトの中で解決することを優先します。</p></div>
+      </div>
+      <div class="why">
+        <figure><img src="images/photo-1575909812264-6902b55846ad.jpg" alt="白いデスクのモニター" loading="lazy"></figure>
+        <div class="why-body"><h3>止まっても戻せる</h3><p>変更前の状態を残してから作業し、操作マニュアルと元に戻す手順を必ずお渡しします。社内の方が自分で運用できる状態で納品します。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>実績</h2>
+      <p>守秘義務のため、社名・金額など特定につながる情報は伏せています。1〜5は、最初のご依頼のあと続けてお声がけいただいたものです。</p>
+    </div>
+    <figure class="band" data-depth><img src="images/photo-1572521165329-b197f9ea3da6.jpg" alt="光の入る明るいオフィス" loading="lazy"></figure>
+    <div class="cases">
+      <div class="case-tabs" role="tablist" aria-label="実績の一覧">
+        <button class="case-tab" role="tab" aria-controls="case-slack" aria-selected="true"><small>1｜中堅企業・管理部門</small><b>Slack ワークフローの重複処理・通知漏れを解決</b></button>
+        <button class="case-tab" role="tab" aria-controls="case-savepoint" aria-selected="false"><small>2｜中堅企業・情報システム</small><b>GAS の変更を「セーブ」して戻せる仕組み</b></button>
+        <button class="case-tab" role="tab" aria-controls="case-invoice" aria-selected="false"><small>3｜中堅企業・経理部</small><b>請求書 PDF をフォルダへ自動保存</b></button>
+        <button class="case-tab" role="tab" aria-controls="case-approval" aria-selected="false"><small>4｜中堅企業・全社</small><b>申請・承認ワークフローの基盤構築</b></button>
+        <button class="case-tab" role="tab" aria-controls="case-asis" aria-selected="false"><small>5｜中堅企業・営業部門</small><b>基幹システム刷新に向けた現行業務の調査</b></button>
+        <button class="case-tab" role="tab" aria-controls="case-cashflow" aria-selected="false"><small>6｜福祉・介護サービス法人</small><b>出納帳から資金繰り表を自動作成</b></button>
+        <button class="case-tab" role="tab" aria-controls="case-accounting" aria-selected="false"><small>7｜卸売・EC 事業者</small><b>会計クラウドの初期設定と連携</b></button>
+      </div>
+      <div class="case-panels">
+
+        <article class="case" id="case-slack" role="tabpanel">
+          <p class="case-label">1｜中堅企業・管理部門</p>
+          <h3>Slack ワークフローの重複処理・通知漏れを根本から解決</h3>
+          <div class="case-cols">
+            <div>
+              <dl>
+                <div><dt>課題</dt><dd>案件登録が集中すると同じ案件が重複処理され、通知漏れ・二重通知も起きていた。実データでは数千件中100件超の重複。</dd></div>
+                <div><dt>対応</dt><dd>ログを分析し、行が一度に追加されると別の行を読んでしまう構造的な原因を特定。「変更を待って反応する」方式から「1分ごとに新しい行を見に行く」方式に変え、失敗した分は自動で再試行。同じ案件の重複は営業担当に Slack でお知らせする形に。切り戻し手順書も作成。</dd></div>
+              </dl>
+              <p class="effect">応急処置を即日で本番反映。kintone 連携版の構築・テストまで行い、継続のご依頼につながりました</p>
+              <p class="stack">Google Apps Script / Slack Workflow Builder / Slack API / kintone REST API（連携版）</p>
+            </div>
+            <div>
+              <p class="vis-label">仕組み</p>
+              <ol class="sysflow">
+                <li>Slack の登録フォームから案件を登録</li>
+                <li>スプレッドシートに1行追加</li>
+                <li class="core">GAS が<b>1分ごと</b>に新しい行だけを確認<small>同時に動かないようロック／失敗した行は次回に再試行</small></li>
+                <li>テンプレートから帳票を作成し、URL と処理状況を記録</li>
+                <li>Slack で担当者に通知</li>
+              </ol>
+              <p class="sysnote">同じ「案件ID＋取引先」が来たら、処理は止めずに営業担当へ DM でお知らせ</p>
+              <p class="vis-label" style="margin-top:18px">画面イメージ<span>（ダミーデータで再現）</span></p>
+              <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>案件の処理状況</span></div><div class="mock-body"><table class="mock-table"><thead><tr><th>処理</th><th>記録</th></tr></thead><tbody><tr><td>帳票を作成</td><td>URL と処理状況を記録</td></tr><tr><td>失敗した行</td><td>次回に再試行</td></tr><tr><td>同じ案件ID＋取引先</td><td>営業担当へ DM</td></tr></tbody></table></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-savepoint" role="tabpanel">
+          <p class="case-label">2｜中堅企業・情報システム</p>
+          <h3>GAS の変更を「セーブ」して戻せる社内向け変更管理システム</h3>
+          <div class="case-cols">
+            <div>
+              <dl>
+                <div><dt>課題</dt><dd>業務で GAS を多数使っているが、変更前との差分確認や元に戻す手段がなく、修正ミスが怖くて手を入れられない状態。</dd></div>
+                <div><dt>対応</dt><dd>ブラウザだけでソースの取得・差分表示・セーブ・ワンクリック復元・変更の承認ができる仕組みを、お客様自身の Google Cloud 上に構築。操作マニュアル・管理者ガイド・検収チェックリストを作成。</dd></div>
+              </dl>
+              <p class="effect">納品・検収完了。エンジニアでない担当者が GAS の変更を管理できるようになりました</p>
+              <p class="stack">Apps Script API / Google Cloud Run / Google OAuth</p>
+              <p class="vis-label" style="margin-top:22px">仕組み</p>
+              <ol class="sysflow">
+                <li>社内の GAS を台帳に登録</li>
+                <li class="core">平日の業務時間中、<b>30分ごと</b>に変更を自動検知</li>
+                <li>差分を確認して「セーブ」を申請</li>
+                <li>担当の上長が承認するとセーブポイントとして記録</li>
+                <li>困ったら、過去のセーブポイントへワンクリックで復元</li>
+              </ol>
+            </div>
+            <div>
+              <p class="vis-label">画面イメージ<span>（ダミーデータで再現）</span></p>
+              <div class="mock">
+                <div class="mock-bar"><i></i><i></i><i></i><span>SavePoint ダッシュボード</span></div>
+                <div class="mock-body">
+                  <div class="sp-stats">
+                    <div><small>GAS Projects</small><b>8</b></div>
+                    <div class="warn"><small>変更あり</small><b>2</b></div>
+                    <div class="ok"><small>変更なし</small><b>6</b></div>
+                    <div><small>認証エラー</small><b>0</b></div>
+                  </div>
+                  <div class="sp-proj">
+                    <div class="sp-head"><b>経費精算_リマインド通知</b><span class="badge warn">変更あり</span></div>
+                    <p>最終セーブ v12・2026-09-14 10:32 ／ 経理部</p>
+                    <p>3ファイル変更（09-16 14:00 チェック）</p>
+                    <div class="sp-btns"><span>差分を見る</span><span>変更を検知</span><span class="pri">セーブ画面へ</span></div>
+                  </div>
+                  <table class="mock-table">
+                    <thead><tr><th>バージョン</th><th>状態</th><th>申請者</th><th>コメント</th></tr></thead>
+                    <tbody>
+                      <tr><td>v13</td><td><span class="badge warn">承認待ち</span></td><td>担当B</td><td>締め日の判定条件を修正</td></tr>
+                      <tr><td>v12</td><td><span class="badge ok">承認済み</span></td><td>担当A</td><td>通知文面を変更</td></tr>
+                      <tr><td>v11</td><td><span class="badge ok">承認済み</span></td><td>担当A</td><td>送信先シートを追加</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-invoice" role="tabpanel">
+          <p class="case-label">3｜中堅企業・経理部</p>
+          <h3>メールで届く請求書 PDF をフォルダへ自動保存</h3>
+          <div class="case-cols">
+            <div>
+              <dl>
+                <div><dt>課題</dt><dd>取引先から共有アドレスに届く請求書を、担当者が毎回ダウンロードして保存していた。</dd></div>
+                <div><dt>対応</dt><dd>添付 PDF を宛先アドレスごとに決めた Google ドライブのフォルダへ自動保存する GAS を作成。保存先はコードを触らず設定画面から1行ずつ登録できる形にし、社内の担当者が自分で設置できる手順書を用意。</dd></div>
+              </dl>
+              <p class="effect">経理部で稼働中。担当の方から「かなり楽になった」とのお声をいただいています</p>
+              <p class="stack">Google Apps Script / Gmail / Google ドライブ</p>
+              <p class="vis-label" style="margin-top:22px">仕組み</p>
+              <ol class="sysflow">
+                <li>部署ごとの宛先アドレスに請求書メールが届く</li>
+                <li class="core">GAS が<b>30分ごと</b>に、件名のキーワードと PDF 添付で請求書を判定</li>
+                <li>宛先アドレスから保存先フォルダを決めて PDF を保存</li>
+                <li>メールに「処理済み」ラベル。判断できないものは「要確認」へ</li>
+              </ol>
+            </div>
+            <div>
+              <p class="vis-label">画面イメージ<span>（ダミーデータで再現）</span></p>
+              <div class="mock">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Gmail のラベル</span></div>
+                <div class="mock-body"><div class="lbls"><span class="lbl">請求書/未処理</span><span class="lbl ok">請求書/処理済み <b>128</b></span><span class="lbl warn">請求書/要確認 <b>2</b></span></div></div>
+              </div>
+              <div class="mock">
+                <div class="mock-bar"><i></i><i></i><i></i><span>請求書自動格納_処理ログ</span></div>
+                <div class="mock-body">
+                  <table class="mock-table">
+                    <thead><tr><th>日時</th><th>件名</th><th>保存ファイル名</th><th>ステータス</th></tr></thead>
+                    <tbody>
+                      <tr><td>10/01 09:30</td><td>9月分ご請求書</td><td>サンプル商事_9月.pdf</td><td>success</td></tr>
+                      <tr><td>10/01 10:00</td><td>【請求書】9月分</td><td>invoice_0921.pdf</td><td>success</td></tr>
+                      <tr><td>10/01 10:30</td><td>ご請求書の送付</td><td>テスト物産_請求書.pdf</td><td>success</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-approval" role="tabpanel">
+          <p class="case-label">4｜中堅企業・全社</p>
+          <h3>部署ごとの申請・承認ワークフローの基盤構築</h3>
+          <div class="case-cols">
+            <div>
+              <dl>
+                <div><dt>課題</dt><dd>部署ごとにバラバラだった申請・承認を、共通の仕組みで回したい。申請内容は後から案件単位で追えるようにしたい。</dd></div>
+                <div><dt>対応</dt><dd>申請の入口となる親ワークフローと中央の管理表を構築し、申請IDで kintone と紐づける設計に。法務部門の申請12種類は、差し戻しの可否・回数・再入力の範囲を事前に質問して確定させてから設計しました。</dd></div>
+              </dl>
+              <p class="effect">基盤を納品しました。各部署への展開は、お客様側のご判断で時期を見直しています</p>
+              <p class="stack">Slack Workflow Builder / Google スプレッドシート / Google Apps Script / kintone</p>
+            </div>
+            <div>
+              <p class="vis-label">仕組み</p>
+              <ol class="sysflow">
+                <li>Slack の共通申請フォームから申請</li>
+                <li>中央の受付シートに記録</li>
+                <li class="core">GAS が<b>1分ごと</b>に経路表と申請者の役職を確認し、申請IDを発行</li>
+                <li>部署別の承認ワークフローへ振り分け</li>
+                <li>一次・二次・最終承認（Slack のボタンで承認／差し戻し）</li>
+                <li>申請IDをキーに kintone へ記録</li>
+              </ol>
+              <p class="vis-label" style="margin-top:18px">画面イメージ<span>（ダミーデータで再現）</span></p>
+              <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>申請・承認の管理表</span></div><div class="mock-body"><table class="mock-table"><thead><tr><th>申請</th><th>承認の流れ</th></tr></thead><tbody><tr><td>共通申請フォーム</td><td>中央の受付シート</td></tr><tr><td>部署別の申請</td><td>一次・二次・最終承認</td></tr><tr><td>申請ID</td><td>kintone へ記録</td></tr></tbody></table></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-asis" role="tabpanel">
+          <p class="case-label">5｜中堅企業・営業部門</p>
+          <h3>基幹システム刷新に向けた現行業務の調査</h3>
+          <div class="case-cols">
+            <div>
+              <dl>
+                <div><dt>課題</dt><dd>外部ベンダーによる基幹システムの作り直しが始まるが、現場で Slack や kintone を使って実際にどう業務が回っているか、まとまった資料がなかった。</dd></div>
+                <div><dt>対応</dt><dd>業務工程の一覧と元資料との差分、ヒアリングで確認すべき点のリスト、帳票とシステムの対応表を作成し、kintone の全スペースを棚卸し。</dd></div>
+              </dl>
+              <p class="effect">ベンダーとの要件すり合わせ用の資料として納品しました</p>
+              <p class="stack">kintone / Slack / 業務フロー整理</p>
+            </div>
+            <div>
+              <p class="vis-label">進め方</p>
+              <ol class="sysflow">
+                <li>既存の業務フロー資料（37工程）を読み込み</li>
+                <li>業務工程の一覧を作り、元資料との差分を整理</li>
+                <li>あいまいな点を「要確認リスト」にまとめてヒアリング</li>
+                <li class="core">帳票とシステムの対応表＋kintone 全スペースの棚卸し</li>
+                <li>ベンダーとの要件すり合わせ資料として納品</li>
+              </ol>
+              <p class="vis-label" style="margin-top:18px">画面イメージ<span>（ダミーデータで再現）</span></p>
+              <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>帳票とシステムの対応表</span></div><div class="mock-body"><table class="mock-table"><thead><tr><th>調査対象</th><th>整理内容</th></tr></thead><tbody><tr><td>業務工程</td><td>元資料との差分</td></tr><tr><td>帳票・システム</td><td>対応表</td></tr><tr><td>kintone 全スペース</td><td>棚卸し</td></tr><tr><td>あいまいな点</td><td>要確認リスト</td></tr></tbody></table></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-cashflow" role="tabpanel">
+          <p class="case-label">6｜福祉・介護サービス法人</p>
+          <h3>複数口座の出納帳から資金繰り表を自動作成</h3>
+          <div class="case-cols">
+            <div>
+              <dl>
+                <div><dt>課題</dt><dd>金融機関・支援機関に出す資金繰り表を、複数口座の出納帳から毎月手作業で作っていた。</dd></div>
+                <div><dt>対応</dt><dd>科目の対応表で自動仕分けし、日繰り資金繰り表と月次推移表を自動作成。予定と実績を色分けして二重計上を防ぎ、通帳残高との差異も自動チェック。</dd></div>
+              </dl>
+              <p class="effect">納品後も科目の追加・並び替え機能などの追加要望に対応しています</p>
+              <p class="stack">Google Apps Script / Google スプレッドシート</p>
+              <p class="vis-label" style="margin-top:22px">仕組み</p>
+              <ol class="sysflow">
+                <li>いつもの出納帳（口座ごと）はそのまま</li>
+                <li class="core">科目の対応表（キーワード→集計科目）で自動仕分け</li>
+                <li>月ごとの日繰り表へ。出納帳を同期すると予定が実績に置き換わる</li>
+                <li>月次まとめを更新し、通帳残高との差異をチェック</li>
+              </ol>
+            </div>
+            <div>
+              <p class="vis-label">画面イメージ<span>（ダミーデータで再現・単位千円）</span></p>
+              <div class="mock">
+                <div class="mock-bar"><i></i><i></i><i></i><span>日繰り表 2026-04</span></div>
+                <div class="mock-body">
+                  <table class="mock-table cf">
+                    <thead><tr><th>科目</th><th>1日</th><th>2日</th><th>3日</th><th>4日</th><th>5日</th></tr></thead>
+                    <tbody>
+                      <tr class="sum"><td>前日繰越金（A）</td><td class="open">3,200</td><td>2,870</td><td class="plan">2,950</td><td class="plan">3,010</td><td class="plan neg">-90</td></tr>
+                      <tr><td>利用料入金（振込）</td><td>120</td><td>80</td><td class="plan">60</td><td class="plan">0</td><td class="plan">0</td></tr>
+                      <tr><td>介護給付費（国保連）</td><td>0</td><td>0</td><td class="plan">0</td><td class="plan">0</td><td class="plan">4,200</td></tr>
+                      <tr class="sum"><td>収入合計（B）</td><td>120</td><td>80</td><td class="plan">60</td><td class="plan">0</td><td class="plan">4,200</td></tr>
+                      <tr><td>人件費・給与</td><td>0</td><td>0</td><td class="plan">0</td><td class="plan">3,100</td><td class="plan">0</td></tr>
+                      <tr><td>家賃・リース代</td><td>450</td><td>0</td><td class="plan">0</td><td class="plan">0</td><td class="plan">0</td></tr>
+                      <tr class="sum"><td>支出合計（C）</td><td>450</td><td>0</td><td class="plan">0</td><td class="plan">3,100</td><td class="plan">0</td></tr>
+                      <tr class="sum"><td>差引過不足（A＋B－C）</td><td>2,870</td><td>2,950</td><td class="plan">3,010</td><td class="plan neg">-90</td><td class="plan">4,110</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="legend"><span><span class="sw open"></span>月初残高（手入力）</span><span><span class="sw"></span>実績</span><span><span class="sw plan"></span>予定</span><span><span class="sw neg"></span>残高マイナスの日</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="case-accounting" role="tabpanel">
+          <p class="case-label">7｜卸売・EC 事業者</p>
+          <h3>会計クラウドの初期設定と EC モール・銀行連携</h3>
+          <div class="case-cols">
+            <div>
+              <dl>
+                <div><dt>課題</dt><dd>会計ソフト未導入で、複数の EC モールの売上・手数料や銀行明細の管理が煩雑だった。</dd></div>
+                <div><dt>対応</dt><dd>チャネル別に損益が見える勘定科目・補助科目を設計し、銀行・カード・EC モールを連携して自動仕訳ルールを作成。旧データと二重計上にならない移行方法も設計。</dd></div>
+              </dl>
+              <p class="effect">納品完了。お客様側での運用に移行しました</p>
+              <p class="stack">マネーフォワード クラウド会計</p>
+            </div>
+            <div>
+              <p class="vis-label">仕組み</p>
+              <ol class="sysflow">
+                <li>銀行・カード・EC モールの明細を連携</li>
+                <li class="core">売上を EC モールごとの補助科目に分け、自動仕訳ルールを登録</li>
+                <li>連携していない分は CSV で取り込み（売上は重複しないよう除外）</li>
+                <li>旧会計ソフトの残高と突き合わせて差異を確認</li>
+                <li>補助科目ごとの残高でチャネル別の損益を確認</li>
+              </ol>
+              <p class="vis-label" style="margin-top:18px">画面イメージ<span>（ダミーデータで再現）</span></p>
+              <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>会計クラウドの連携イメージ</span></div><div class="mock-body"><table class="mock-table"><thead><tr><th>対象</th><th>取り込み・確認</th></tr></thead><tbody><tr><td>銀行・カード</td><td>明細を連携</td></tr><tr><td>EC モール</td><td>補助科目・自動仕訳ルール</td></tr><tr><td>連携していない分</td><td>CSV で取り込み</td></tr><tr><td>旧会計ソフトの残高</td><td>差異を確認</td></tr></tbody></table></div></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+    <div class="nudge" style="margin-top:48px">
+      <div><b>似たようなお困りごとはありませんか？</b><span>「うちの場合はどうなる？」という段階でも、初回30分は無料でご相談いただけます。</span></div>
+      <a class="btn btn-primary" href="#contact">無料で相談する</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>ほかの依頼先との違い</h2>
+      <p>どこに頼むのが合っているかは、作りたいものの規模によって変わります。小さく始めて、今のツールのまま直したい場合に Form Flow Work が向いています。</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th></th><th>システム会社</th><th>社内で作る</th><th>クラウドソーシングで探す</th><th class="me">Form Flow Work</th></tr></thead>
+        <tbody>
+          <tr><th>費用感</th><td>数十万円〜。大きな開発向き</td><td>人件費のみ。ただし担当者の時間が取られる</td><td>安く頼めることも多い</td><td class="me">1万円〜。小さく始められる</td></tr>
+          <tr><th>経理・会計の理解</th><td>会社や担当者による</td><td>社内の担当者次第</td><td>人によって差が大きい</td><td class="me">税理士法人での実務経験あり</td></tr>
+          <tr><th>今のツールを活かす</th><td>新しいシステムの導入が前提になりやすい</td><td>できる</td><td>依頼の仕方次第</td><td class="me">今のツールのまま直すことを優先</td></tr>
+          <tr><th>作ったあと</th><td>保守契約で対応</td><td>作った人が異動・退職すると止まりやすい</td><td>単発の依頼で終わりやすい</td><td class="me">マニュアル・元に戻す手順付き。月額保守もあり</td></tr>
+          <tr><th>向いている規模</th><td>全社のシステム刷新</td><td>社内に詳しい人がいる場合</td><td>内容がはっきり決まった小さな作業</td><td class="me">部署単位の手作業・仕組みの改善</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>料金の目安</h2>
+      <p>内容をお聞きしたうえで、着手前に必ずお見積りをお出しします。お見積りまでは無料です。</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-list">
+        <div class="price-row"><div><b>小さな修正・改修</b><small>既存の GAS・マクロの不具合修正、項目の追加など</small></div><span class="yen">1万円〜</span></div>
+        <div class="price-row"><div><b>小さな自動化</b><small>GAS 1本程度で完結する自動化（請求書の自動保存など）</small></div><span class="yen">3万円〜</span></div>
+        <div class="price-row"><div><b>業務の仕組み化</b><small>複数のツールをまたぐワークフローや連携の構築</small></div><span class="yen">10万円〜</span></div>
+        <div class="price-row"><div><b>現状調査・業務の整理</b><small>業務フロー・帳票・システムの棚卸しと資料化</small></div><span class="yen sm">個別にお見積り</span></div>
+        <div class="price-row"><div><b>月額保守</b><small>月2時間までの修正・問い合わせ対応。月4時間・定期点検付きのプランもあります</small></div><span class="yen">月2.2万円〜</span></div>
+      </div>
+      <div class="price-side">
+        <div class="note-card"><b>社内でのご検討用に</b>お見積書・仕様書は PDF でお出しします。そのまま社内の稟議や上長へのご説明にお使いいただけます。お支払いは納品後の請求書払い（銀行振込）です。</div>
+        <div class="note-card"><b>金額について</b>金額は税込です。インボイス（適格請求書）の発行には対応しておりません。仕様確定後の追加・変更は、別途お見積りのうえで対応します。</div>
+      </div>
+    </div>
+    <h3 class="ex-head">ご依頼の例と目安</h3>
+    <div class="ex-grid">
+      <div class="ex"><span class="ex-tag">経理</span><h4>出納帳から日繰りの資金繰り表を作成</h4><dl><dt>費用</dt><dd>1万円〜</dd><dt>期間</dt><dd>1週間前後</dd></dl><p>まず基本の表をお渡しし、予定の入力や月次の推移表などは必要に応じて追加します。</p></div>
+      <div class="ex"><span class="ex-tag">経理</span><h4>会計ソフトの初期設定と銀行・カード連携</h4><dl><dt>費用</dt><dd>3万円〜</dd><dt>期間</dt><dd>2〜3週間</dd></dl><p>勘定科目・補助科目の設計、明細の連携、自動仕訳ルールの作成まで。</p></div>
+      <div class="ex"><span class="ex-tag">自動化</span><h4>メールで届く請求書 PDF の自動保存</h4><dl><dt>費用</dt><dd>3万円〜</dd><dt>期間</dt><dd>1〜2週間</dd></dl><p>部署ごとの振り分けや、社内の方が自分で設置できる手順書を付ける場合は内容に応じて加算します。</p></div>
+      <div class="ex"><span class="ex-tag">ワークフロー</span><h4>申請・承認ワークフローの構築</h4><dl><dt>費用</dt><dd>10万円〜</dd><dt>期間</dt><dd>3週間〜</dd></dl><p>申請の種類・承認の段階・差し戻しのルールを確認してから設計します。</p></div>
+    </div>
+    <div class="nudge" style="margin-top:48px">
+      <div><b>費用感だけ先に知りたい、も歓迎です</b><span>やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</span></div>
+      <a class="btn btn-primary" href="#contact">無料で相談する</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>進め方</h2>
+      <p>ご相談から納品まで、どの案件も同じ流れで進めます。作り始める前に、仕様書で「何を作り、何を作らないか」を確かめ合うことを大切にしています。</p>
+    </div>
+    <figure class="band" data-depth><img src="images/photo-1496181133206-80ce9b88a853.jpg" alt="ノートパソコンで作業する手元" loading="lazy"></figure>
+    <div class="flow-wrap">
+      <div class="flow-box" id="flowList">
+      <span class="flow-line" aria-hidden="true"></span>
+      <ol class="flow">
+        <li><span class="n">1</span><div><h3>ヒアリング</h3><p>ヒアリングシートをお送りし、今の作業の流れ・困っていること・どうなればよいかをお聞きします。実際のファイルやサンプルデータがあれば共有をお願いします。</p><span class="when">目安：1営業日以内に回答</span></div></li>
+        <li><span class="n">2</span><div><h3>仕様の確定</h3><p>仕様書をお送りし、作るものと作らないものを着手前にすり合わせます。OKをいただいてから作り始めます。</p><span class="when">目安：ヒアリング後1営業日</span></div></li>
+        <li><span class="n">3</span><div><h3>開発・テスト</h3><p>仕様書どおりに作り、テスト用のデータで確かめます。いつもの使い方だけでなく、入力ミスや月末・年度替わりのような区切りの日の動きも確認します。</p><span class="when">目安：2〜10営業日（複雑度による）</span></div></li>
+        <li><span class="n">4</span><div><h3>納品</h3><p>プログラム一式に、設定の手順書と操作マニュアルを付けてお渡しします。</p><span class="when">目安：開発完了後当日〜翌日</span></div></li>
+        <li><span class="n">5</span><div><h3>アフターサポート</h3><p>納品後3日以内のバグ修正は無償です。追加機能・仕様変更は別途お見積りします。</p></div></li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="safety">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>経理データを安心して<wbr>お任せいただくために</h2>
+      <p>請求書や口座の明細など、大切なデータを扱うお仕事です。次のことを守って作業します。</p>
+    </div>
+    <figure class="band" data-depth><img src="images/photo-1497366811353-6870744d04b2.jpg" alt="明るい打ち合わせスペース" loading="lazy"></figure>
+    <div class="safe-grid">
+      <div class="safe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><h3>権限は必要な範囲だけ</h3><p>お借りするアカウントや権限は作業に必要な範囲にとどめ、納品後は解除していただくようご案内します。</p></div>
+      <div class="safe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 103-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></span><h3>変更前の状態を保存</h3><p>設定やプログラムを変える前に元の状態を保存し、何をいつ変えたかを記録します。問題があれば元に戻せます。</p></div>
+      <div class="safe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 12l3 3 6-6"/></svg></span><h3>本番の前に確認</h3><p>テスト用のデータや「確認だけするモード」で動きを見ていただいてから、本番に反映します。</p></div>
+      <div class="safe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>秘密保持契約にも対応</h3><p>ご希望があれば、着手前に秘密保持契約（NDA）を結びます。お預かりしたデータは、ご依頼の目的以外には使いません。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head">
+      <h2>よくある質問</h2>
+      <p>ここにないことも、お気軽にお問い合わせください。</p>
+    </div>
+    <div class="faq">
+      <details open><summary>どんな案件に対応できますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">スプレッドシート・Google Apps Script の自動化、kintone・Slack ワークフローの構築と改修、会計クラウドの初期設定・連携、Excel VBA の改修が中心です。「サービス内容」に近いものがあれば、お気軽にご相談ください。</p></details>
+      <details><summary>Google Apps Script（GAS）とは何ですか？<span class="pm" aria-hidden="true"></span></summary><p class="a">Google のスプレッドシートや Gmail、Google ドライブを自動で動かすための、Google が用意している仕組みです。Google アカウントがあれば使え、そのために新しいソフトを買ったり、月額費用を払ったりする必要はありません。</p></details>
+      <details><summary>常駐・出社は可能ですか？<span class="pm" aria-hidden="true"></span></summary><p class="a">オンライン専門のため、常駐・出社・訪問が必要な案件はお受けできません。打ち合わせは Google Meet・Zoom・チャットで行います。</p></details>
+      <details><summary>対応時間を教えてください<span class="pm" aria-hidden="true"></span></summary><p class="a">平日19時以降と土日に対応しています。業務が止まる不具合は、対応時間内のご連絡であれば当日中に一次回答します。</p></details>
+      <details><summary>社内のデータを見せても大丈夫ですか？<span class="pm" aria-hidden="true"></span></summary><p class="a">ご依頼で知り得た情報は、ご依頼の目的以外には使いません。実績として紹介する場合も、社名・金額など特定につながる情報は伏せ、事前にご了承をいただきます。</p></details>
+      <details><summary>見積もりはどのように出しますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">ヒアリング後に要件を整理し、工数×単価でお見積りします。概算が必要な場合は案件内容をお聞きした上でお伝えします。</p></details>
+      <details><summary>小さい案件も対応できますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">はい。既存の仕組みの小さな修正は1万円程度からお受けしています。まずは内容をお聞かせください。</p></details>
+      <details><summary>開発期間の目安は？<span class="pm" aria-hidden="true"></span></summary><p class="a">小規模（1〜2機能）で2〜5営業日、中規模（複数機能連携）で5〜10営業日が目安です。急ぎの場合はご相談ください。</p></details>
+      <details><summary>ソースコードは納品してもらえますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">はい、全コードを納品します。著作権はクライアント様に帰属します。</p></details>
+      <details><summary>納品後にバグが見つかった場合は？<span class="pm" aria-hidden="true"></span></summary><p class="a">納品後3日以内の不具合修正は無償です。期間後は別途お見積りします。</p></details>
+      <details><summary>引き継ぎ資料はありますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">セットアップ手順・操作マニュアル・トラブルシューティングを必ず同梱します。IT知識がない担当者でも運用できる粒度を心がけています。</p></details>
+      <details><summary>対応できないことはありますか？<span class="pm" aria-hidden="true"></span></summary><p class="a">常駐・出社が必要な業務、フルタイム拘束（週30時間以上）の案件はお受けできません。またインボイス（適格請求書）の発行には対応しておりません（未登録のため）。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>運営者について</h2>
+    </div>
+    <div class="about">
+      <figure data-depth><img src="images/photo-1498049860654-af1a5c566876.jpg" alt="ノートパソコンでスプレッドシートを操作する手元" loading="lazy"></figure>
+      <div>
+        <h3>宇都宮 拓</h3>
+        <p class="role">Form Flow Work 代表（個人事業主）</p>
+        <p class="intro">税理士法人で約3年、法人の記帳・決算・申告を担当しました。現在は事業会社で月次決算と業務効率化に携わりながら、Form Flow Work として中小企業の業務効率化を支援しています。</p>
+        <div class="quote">
+          <p class="q">「同じ作業を、<wbr>毎月くり返さなくて<wbr>いいように」</p>
+          <p>正直に言うと、もともと面倒くさがりな性格です。同じ作業を何度もくり返すのが苦手で、「どうすればやらずに済むか」を考えているうちに、自然と効率化を考える癖がつきました。AI を使った仕組みづくりも性に合っていて、まずは自分の経理の仕事から少しずつ自動化してきました。</p>
+          <p>その経験を、同じように毎月の手作業に時間を取られている方のために使いたいと思い、Form Flow Work を始めました。</p>
+        </div>
+        <ol class="timeline">
+          <li><b>税理士法人</b><span>法人の記帳・法人税／消費税の申告書作成・株式評価などを約3年担当</span></li>
+          <li><b>事業会社（現職）</b><span>月次決算と業務効率化を担当。GAS・Python・AI で社内業務を自動化</span></li>
+          <li><b>Form Flow Work</b><span>個人事業主として、中小企業の業務効率化を支援</span></li>
+        </ol>
+        <dl class="profile">
+          <dt>対応分野</dt><dd>経理・バックオフィスの自動化／社内ワークフロー／LINE 公式アカウント</dd>
+          <dt>使用ツール</dt><dd>Google Apps Script、Google スプレッドシート、kintone、Slack ワークフロー、freee、マネーフォワード クラウド、Excel VBA、Claude API</dd>
+          <dt>対応方法</dt><dd>オンラインのみ（全国対応）</dd>
+          <dt>対応時間</dt><dd>平日19時以降・土日</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>技術サンプル</h2>
+      <p>お客様の案件ではなく、技術の確認のために作ったものです。コードは GitHub で公開しています。</p>
+    </div>
+    <div class="sample-grid">
+      <a class="sample" href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/gas_claude_classifier" target="_blank" rel="noopener"><span class="st">GAS + Claude API + Slack</span><h3>Gmail 問い合わせの自動分類（Claude API）</h3><p>問い合わせをカテゴリ・優先度で自動分類してスプレッドシートに記録し、急ぎのものだけ Slack に通知します。</p><span class="go">GitHub でコードを見る</span></a>
+      <a class="sample" href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/gas_invoice_helper" target="_blank" rel="noopener"><span class="st">GAS</span><h3>請求書番号の自動採番・期日リマインド</h3><p>請求書番号の採番、入金ステータス管理、支払期日前のリマインドメールを自動化します。</p><span class="go">GitHub でコードを見る</span></a>
+      <a class="sample" href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/spreadsheet_reconciliation" target="_blank" rel="noopener"><span class="st">GAS</span><h3>銀行明細と帳簿の自動照合</h3><p>2つのシートを金額・日付で突き合わせ、一致しないものを色分けで表示します。</p><span class="go">GitHub でコードを見る</span></a>
+      <a class="sample" href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/python_csv_cleaner" target="_blank" rel="noopener"><span class="st">Python</span><h3>CSV の整形・クレンジング</h3><p>全角半角・金額・日付の表記ゆれをそろえ、会計ソフトに取り込める形に整えます。</p><span class="go">GitHub でコードを見る</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-bg" aria-hidden="true"><img src="images/photo-1497215842964-222b430dc094.jpg" alt="" loading="lazy"></div>
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <h2>やりたいことを、<wbr>まずは数行で</h2>
+      <p>「こんなことはできる？」という段階でも大丈夫です。内容を拝見して、できるかどうか・進め方・おおよその費用をお返しします。ご相談とお見積りは無料です。</p>
+      <div class="consult">
+        <div><b>初回相談</b><span>無料・オンライン30分程度</span></div>
+        <div><b>方法</b><span>Google Meet・Zoom・チャット（文章のやり取りだけでも可）</span></div>
+        <div><b>お伝えすること</b><span>自動化できるか、おおよその費用と期間の目安</span></div>
+        <div><b>ご依頼の義務</b><span>ありません。相談だけでも大丈夫です</span></div>
+      </div>
+      <ul>
+        <li>お困りごと（今どんな作業に時間がかかっているか）</li>
+        <li>お使いのツール（スプレッドシート、kintone、会計ソフトなど）</li>
+        <li>ご希望の時期・ご予算（決まっていれば）</li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <form id="contact-form" action="https://formspree.io/f/mqejoyww" method="POST">
+        <input type="hidden" name="_subject" value="【Form Flow Work】業務効率化のご相談">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="f-grid">
+          <label class="f-row"><span>会社名・屋号</span><input type="text" name="company" placeholder="株式会社サンプル（個人の方は空欄で大丈夫です）"></label>
+          <label class="f-row"><span>お名前<em>必須</em></span><input type="text" name="name" required placeholder="山田 太郎"></label>
+          <label class="f-row"><span>メールアドレス<em>必須</em></span><input type="email" name="email" required placeholder="example@company.co.jp"></label>
+          <label class="f-row"><span>ご相談の分野</span><select name="category">
+            <option value="">選択してください</option>
+            <option>経理・バックオフィスの自動化</option>
+            <option>社内ワークフローの構築・保守</option>
+            <option>LINE 公式アカウントの構築</option>
+            <option>まだ分からない・その他</option>
+          </select></label>
+          <label class="f-row f-wide"><span>ご相談内容<em>必須</em></span><textarea name="message" required rows="5" placeholder="今どんな作業に時間がかかっているか、お使いのツールなどを、分かる範囲でご記入ください。"></textarea></label>
+          <label class="f-row f-wide"><span>ご希望の時期・ご予算</span><input type="text" name="timing_budget" placeholder="例：来月中に、5万円前後で（未定でも大丈夫です）"></label>
+        </div>
+        <label class="f-agree"><input type="checkbox" name="privacy_agree" value="同意する" required> <span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意して送信する</span></label>
+        <button type="submit" class="btn btn-primary f-submit" id="form-submit-btn">相談内容を送る</button>
+        <p class="f-msg" id="form-err" hidden>送信できませんでした。お手数ですが、時間をおいて再度お試しいただくか、lineform.works@gmail.com までメールでご連絡ください。</p>
+      </form>
+      <p class="form-foot">原則2営業日以内にご返信します。CrowdWorks・Lancers・ココナラのメッセージからのご相談も受け付けています。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a class="sticky-cta is-off" id="stickyCta" href="#contact">無料で相談する（初回30分）</a>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <b>Form Flow Work</b>
+    <p class="legal"><a href="tokushoho.html">特定商取引法に基づく表記</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></p>
+    <p class="small">掲載している実績は、クライアント名・金額など特定につながる情報を匿名化して掲載しています。写真：Unsplash（イメージ）</p>
+  </div>
+</footer>
+
+<script>
+// 問い合わせフォームの送信（Formspree）
+(function(){var f=document.getElementById('contact-form');if(!f)return;var b=document.getElementById('form-submit-btn'),err=document.getElementById('form-err');
+f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='送信中…';err.hidden=true;
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){location.href='thanks.html';}else{throw new Error();}}).catch(function(){err.hidden=false;b.disabled=false;b.textContent='相談内容を送る';});});})();
+</script>
+<script>
+(function(){
+  var doc=document.documentElement;
+  doc.classList.add('js');
+  var motion=doc.classList.contains('motion');
+  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v));};
+  var ease=function(x){return 1-Math.pow(1-x,3);};
+  var vh=innerHeight;
+  var narrow=matchMedia('(max-width: 760px)');
+
+  /* ---------- 実績のタブ（動きの設定に関係なく使う） ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.case-tab'));
+  var panels=[].slice.call(document.querySelectorAll('.case'));
+  function showCase(id,focusTab){
+    var found=false;
+    tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on){found=true;if(focusTab)t.focus({preventScroll:true});var bar=t.parentNode;if(bar.scrollWidth>bar.clientWidth){bar.scrollTo({left:t.offsetLeft-bar.offsetLeft-12,behavior:'smooth'});}}});
+    if(!found)return false;
+    panels.forEach(function(p){var on=p.id===id;p.hidden=!on;if(on){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter');}});
+    return true;
+  }
+  tabs.forEach(function(t,i){
+    t.id='tab-'+t.getAttribute('aria-controls');
+    document.getElementById(t.getAttribute('aria-controls')).setAttribute('aria-labelledby',t.id);
+    t.addEventListener('click',function(){showCase(t.getAttribute('aria-controls'));});
+    t.addEventListener('keydown',function(e){
+      var k=e.key, n=null;
+      if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(k==='ArrowUp'||k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();showCase(n.getAttribute('aria-controls'),true);}
+    });
+  });
+  showCase('case-slack');
+  function fromHash(){var id=location.hash.slice(1);if(id&&showCase(id)){document.getElementById('cases').scrollIntoView({block:'start'});}}
+  [].slice.call(document.querySelectorAll('[data-case]')).forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();showCase(a.getAttribute('data-case'));document.getElementById('cases').scrollIntoView({behavior:motion?'smooth':'auto',block:'start'});});
+  });
+  addEventListener('hashchange',fromHash);
+  if(location.hash)fromHash();
+
+  /* ---------- ヘッダー：下へスクロールで隠れ、上へ戻すと出る ---------- */
+  var header=document.getElementById('siteHeader'), lastY=scrollY;
+  var sticky=document.getElementById('stickyCta'), contact=document.getElementById('contact');
+  function updHeader(){
+    var y=scrollY;
+    if(motion){ if(y>lastY+6&&y>500)header.classList.add('is-hidden'); else if(y<lastY-6||y<500)header.classList.remove('is-hidden'); }
+    lastY=y;
+    var c=contact.getBoundingClientRect();
+    var pinned=[document.getElementById('scene'),document.getElementById('demoScene')].some(function(el){var r=el.getBoundingClientRect();return motion&&r.top<=1&&r.bottom>=vh-1;});
+    sticky.classList.toggle('is-off', y<vh*0.8 || c.top<vh || pinned);
+  }
+
+  if(!motion){ addEventListener('scroll',updHeader,{passive:true}); updHeader(); return; }
+
+  /* ---------- 写真が広がる場面 ---------- */
+  var scene=document.getElementById('scene'), sPhoto=document.getElementById('scenePhoto'),
+      lines=[].slice.call(scene.querySelectorAll('.scene-line')),
+      chips=[].slice.call(scene.querySelectorAll('.scene-chip, .scene-note'));
+  function updScene(){
+    var r=scene.getBoundingClientRect(), total=r.height-vh;
+    if(r.bottom<0||r.top>vh)return;
+    var p=clamp(-r.top/total,0,1);
+    var g=ease(clamp(p/0.26,0,1));
+    var iy0=narrow.matches?10:6, ix0=narrow.matches?5:8;
+    sPhoto.style.setProperty('--iy',(iy0*(1-g))+'vh');
+    sPhoto.style.setProperty('--ix',(ix0*(1-g))+'vw');
+    sPhoto.style.setProperty('--rd',(28*(1-g))+'px');
+    sPhoto.style.setProperty('--zoom',(1.16-0.16*p).toFixed(4));
+    var co=1-clamp(p/0.14,0,1);
+    chips.forEach(function(c,i){c.style.setProperty('--co',co.toFixed(3));c.style.setProperty('--cy',(-(1-co)*(i===0?40:-40)).toFixed(1)+'px');});
+    var n=lines.length, start=0.2, span=(0.96-start)/n;
+    lines.forEach(function(el,i){
+      var a=start+span*i, l=(p-a)/span, o, y, last=i===n-1;
+      if(l<0){o=0;y=30;}
+      else if(l<0.22){var k=ease(l/0.22);o=k;y=30*(1-k);}
+      else if(last||l<0.86){o=1;y=0;}
+      else if(l<1){var k2=(l-0.86)/0.14;o=1-k2;y=-26*k2;}
+      else{o=0;y=-26;}
+      el.style.setProperty('--o',o.toFixed(3));
+      el.style.setProperty('--y',y.toFixed(1)+'px');
+    });
+  }
+
+  /* ---------- お困りごとが順に点灯 ---------- */
+  var worries=[].slice.call(document.querySelectorAll('.worry-list li'));
+  function updWorries(){
+    var mark=vh*0.62;
+    worries.forEach(function(li){var r=li.getBoundingClientRect();li.classList.toggle('on',r.top+r.height*0.5<mark);});
+  }
+
+  /* ---------- 一文が順に濃くなる ---------- */
+  var answer=document.getElementById('answer'), chars=[];
+  (function(){
+    var label=answer.textContent;
+    answer.setAttribute('aria-label',label);
+    var esc=function(c){return c.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+    answer.innerHTML=label.split(/(?<=[・、。のをで])/).map(function(ph){
+      return '<span class="ph" aria-hidden="true">'+Array.from(ph).map(function(c){return '<span class="ch">'+esc(c)+'</span>';}).join('')+'</span>';
+    }).join('');
+    chars=[].slice.call(answer.querySelectorAll('.ch'));
+  })();
+  function updAnswer(){
+    var r=answer.getBoundingClientRect();
+    if(r.bottom<-100||r.top>vh+100)return;
+    var p=clamp((vh*0.9-r.top)/(vh*0.5),0,1), on=Math.round(p*chars.length);
+    for(var i=0;i<chars.length;i++)chars[i].classList.toggle('on',i<on);
+  }
+
+  /* ---------- サービスのカードが重なる ---------- */
+  var svcs=[].slice.call(document.querySelectorAll('.svc'));
+  function updSvc(){
+    if(narrow.matches)return;
+    svcs.forEach(function(c,i){
+      var next=svcs[i+1]; if(!next){c.style.setProperty('--p',0);return;}
+      var a=c.getBoundingClientRect(), b=next.getBoundingClientRect(), h=a.height;
+      var p=clamp((a.top+h-b.top)/(h-22),0,1);
+      c.style.setProperty('--p',p.toFixed(3));
+    });
+  }
+
+  /* ---------- 請求書の自動保存が動く様子 ---------- */
+  var demo=document.getElementById('demoScene'), dSteps=[].slice.call(demo.querySelectorAll('.demo-steps li'));
+  function updDemo(){
+    var r=demo.getBoundingClientRect(), total=r.height-vh;
+    if(r.bottom<-vh||r.top>vh*2)return;
+    var p=clamp(-r.top/total,0,1);
+    var step=p<0.06?0:Math.min(4,1+Math.floor((p-0.06)/0.2));
+    for(var s=1;s<=4;s++)demo.classList.toggle('s'+s,step>=s);
+    dSteps.forEach(function(li,i){li.classList.toggle('now',i===step-1||(step===0&&i===0));li.classList.toggle('done',i<step-1);});
+  }
+
+  /* ---------- 進め方の線 ---------- */
+  var flow=document.getElementById('flowList'), fLine=flow.querySelector('.flow-line'), fSteps=[].slice.call(flow.querySelectorAll('li'));
+  function updFlow(){
+    var r=flow.getBoundingClientRect(), mark=vh*0.6;
+    if(r.bottom<-200||r.top>vh+200)return;
+    var p=clamp((mark-r.top-30)/(r.height-60),0,1);
+    fLine.style.setProperty('--p',p.toFixed(4));
+    fSteps.forEach(function(li){var n=li.querySelector('.n').getBoundingClientRect();li.classList.toggle('on',n.top+n.height/2<=mark);});
+  }
+
+  /* ---------- 写真の奥行き ---------- */
+  var depth=[].slice.call(document.querySelectorAll('[data-depth]'));
+  function updDepth(){
+    depth.forEach(function(f){
+      var r=f.getBoundingClientRect(); if(r.bottom<0||r.top>vh)return;
+      var d=(r.top+r.height/2-vh/2)/vh;
+      f.querySelector('img').style.setProperty('--py',(d*-36).toFixed(1)+'px');
+    });
+  }
+
+  var ticking=false;
+  function frame(){ticking=false;updHeader();updScene();updWorries();updAnswer();updSvc();updDemo();updFlow();updDepth();}
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',function(){vh=innerHeight;req();});
+  frame();
+})();
+</script>
+</body>
+</html>
