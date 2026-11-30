@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slackとkintoneで部署ごとの申請・承認ワークフロー基盤を作った事例｜Form Flow Work</title>
+<meta name="description" content="部署ごとにバラバラだった申請・承認を共通の仕組みで回したいという中堅企業の事例。Slack の共通申請フォームと中央の管理表、GAS による申請IDの発行と振り分け、kintone への記録で基盤を構築しました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/cases/approval-workflow-base.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="Slackとkintoneで部署ごとの申請・承認ワークフロー基盤を作った事例｜Form Flow Work">
+<meta property="og:description" content="部署ごとにバラバラだった申請・承認を共通の仕組みで回したいという中堅企業の事例。Slack の共通申請フォームと中央の管理表、GAS による申請IDの発行と振り分け、kintone への記録で基盤を構築しました。">
+<meta property="og:url" content="https://formflowwork.com/cases/approval-workflow-base.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://formflowwork.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "実績",
+   "item": "https://formflowwork.com/cases/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "申請・承認ワークフローの基盤構築"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Slackとkintoneで部署ごとの申請・承認ワークフロー基盤を作った事例",
+ "description": "部署ごとにバラバラだった申請・承認を共通の仕組みで回したいという中堅企業の事例。Slack の共通申請フォームと中央の管理表、GAS による申請IDの発行と振り分け、kintone への記録で基盤を構築しました。",
+ "datePublished": "2026-11-30",
+ "dateModified": "2026-11-30",
+ "author": {
+  "@type": "Person",
+  "name": "宇都宮 拓"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Form Flow Work",
+  "url": "https://formflowwork.com/"
+ },
+ "mainEntityOfPage": "https://formflowwork.com/cases/approval-workflow-base.html",
+ "image": "https://formflowwork.com/images/ogp.png",
+ "inLanguage": "ja"
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/" aria-current="page">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/cases/">実績</a></li><li aria-current="page">申請・承認ワークフローの基盤構築</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">実績4｜社内ワークフロー</span>
+    <h1>部署ごとの申請・承認を、<wbr>共通の仕組みで回す<wbr>基盤を作った事例</h1>
+    <p class="lead">申請の出し方も承認の流れも部署ごとに違い、後から「あの申請はどうなったか」を追いにくい。中堅企業で、全社の申請・承認を一つの入口と管理表でまとめる基盤を作った事例です。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <figure class="hero-photo"><img src="/images/photo-1562564055-71e051d33c19.jpg" alt="書類を確認しながら打ち合わせをする様子"></figure>
+  </div>
+
+  <article class="narrow prose">
+<div class="table-scroll"><table>
+<tr><th>業種・部門</th><td>中堅企業・全社</td></tr>
+<tr><th>ご依頼の内容</th><td>部署ごとの申請・承認ワークフローを共通の仕組みで回すための基盤構築</td></tr>
+<tr><th>使った技術</th><td>Slack Workflow Builder / Google スプレッドシート / Google Apps Script / kintone</td></tr>
+<tr><th>結果</th><td>基盤を納品しました。各部署への展開は、お客様側のご判断で時期を見直しています</td></tr>
+</table></div>
+<nav class="toc" aria-label="このページの目次"><b>このページの内容</b><ol>
+<li><a href="#situation">どんな状況だったか</a></li>
+<li><a href="#cause">なぜ起きていたか・何を確かめたか</a></li>
+<li><a href="#solution">どう直したか</a></li>
+<li><a href="#result">結果</a></li>
+<li><a href="#checklist">似た状況の会社が確認するとよい点</a></li>
+<li><a href="#stack">使った技術</a></li>
+</ol></nav>
+
+<h2 id="situation">どんな状況だったか</h2>
+<p>この会社では、<strong>申請・承認のやり方が部署ごとにバラバラ</strong>でした。部署によって申請の入口も承認の流れも違うため、全社としてまとめて見ることができません。</p>
+<p>ご要望は二つありました。一つは、部署ごとの申請・承認を<strong>共通の仕組みで回したい</strong>こと。もう一つは、申請内容を<strong>後から案件単位で追えるようにしたい</strong>ことです。申請が承認されて終わりではなく、その申請がどの案件に関わるものだったかを、後からたどれる必要がありました。</p>
+
+<h2 id="cause">なぜ起きていたか・何を確かめたか</h2>
+<p>部署ごとに仕組みが分かれていると、申請を一か所で見渡せず、案件との結び付きも人の記憶や個別のやり取りに頼ることになります。そこでこの事例では、<strong>申請の入口を一つにし、すべての申請を中央の管理表に記録する</strong>こと、そして<strong>申請ごとに申請IDを付けて kintone と結び付ける</strong>ことを設計の軸にしました。</p>
+<p>もう一つ時間をかけたのが、<strong>部署ごとの決まりを、作る前に確定させること</strong>です。法務部門の申請12種類については、次の点を事前に質問して確定させてから設計しました。</p>
+<ul>
+<li>差し戻しができるか（差し戻しの可否）</li>
+<li>何回まで差し戻せるか（回数）</li>
+<li>差し戻されたとき、どこから入力し直すか（再入力の範囲）</li>
+</ul>
+<p>差し戻しの扱いは、申請のたびに起きるわけではないため、最初の打ち合わせでは話題に上がりにくい部分です。ところが、作った後で決まりが違うと分かると、流れ全体を直すことになります。作る前に質問で確定させておくのは、そのためです。</p>
+
+<h2 id="solution">どう直したか</h2>
+<p>申請の入口となる親ワークフローと中央の管理表を構築し、申請IDで kintone と紐づける設計にしました。流れは次のとおりです。</p>
+<ol>
+<li>Slack の共通申請フォームから申請する</li>
+<li>申請の内容が、中央の受付シートに記録される</li>
+<li>GAS が<strong>1分ごと</strong>に経路表と申請者の役職を確認し、申請IDを発行する</li>
+<li>申請を、部署別の承認ワークフローへ振り分ける</li>
+<li>一次・二次・最終の承認を行う（Slack のボタンで承認・差し戻しを選ぶ）</li>
+<li>申請IDをキーにして、kintone へ記録する</li>
+</ol>
+<p>「誰に承認を回すか」は、<strong>経路表と申請者の役職を照らし合わせて</strong>決めます。申請ごとに申請IDが付くため、承認が終わった後も、kintone に記録された申請を案件単位でたどれるようにする設計です。</p>
+
+<h2 id="result">結果</h2>
+<p>基盤を納品しました。各部署への展開は、お客様側のご判断で時期を見直しています。</p>
+
+<h2 id="checklist">似た状況の会社が確認するとよい点</h2>
+<p>ここからは一般的な確認ポイントです。申請・承認の仕組みを作り直す前に、次の点を部署ごとに書き出しておくと、作った後の手戻りを減らせます。</p>
+<ul>
+<li>申請の種類ごとに、誰が・何段階で承認するか</li>
+<li>承認者は、申請者の役職や部署によって変わるか</li>
+<li>差し戻しはできるか。できるなら何回までか</li>
+<li>差し戻されたとき、どこから入力し直すか</li>
+<li>申請を後から探すとき、何（案件・取引先・申請番号など）で探したいか</li>
+<li>承認の流れが変わったとき、社内の誰が設定を直すか</li>
+<li>一度に全部署へ広げるか、部署ごとに順に広げるか</li>
+</ul>
+<p>Slack で申請・承認を回す前に決めておきたい点は、コラム「<a href="/column/slack-workflow-approval.html">Slack で申請・承認の仕組みを作る前に決めること</a>」にまとめています。</p>
+
+<h3>当てはまったときの最初の一歩</h3>
+<p>まずは、<strong>申請の種類の一覧</strong>を作ってみてください。部署ごとに、どんな申請があり、誰が何段階で承認しているかを表に書き出すだけで、共通にできる部分と部署ごとに分ける部分が見えてきます。</p>
+<p>この事例のように、全社の基盤を先に作り、部署への展開は時期を見て進める、という分け方もできます。一度に全部署へ広げるより、入口と記録の仕組みを先に整えておくほうが、展開の時期を自社の都合で決めやすくなります。</p>
+
+<h2 id="stack">使った技術</h2>
+<div class="table-scroll"><table>
+<tr><th>技術</th><th>この事例での役割</th></tr>
+<tr><td>Slack Workflow Builder</td><td>共通の申請フォームと、部署別の承認ワークフロー</td></tr>
+<tr><td>Google スプレッドシート</td><td>申請を記録する中央の受付シート（管理表）</td></tr>
+<tr><td>Google Apps Script</td><td>1分ごとに経路表と役職を確認し、申請IDの発行と振り分けを行う</td></tr>
+<tr><td>kintone</td><td>申請IDをキーにした申請内容の記録</td></tr>
+</table></div>
+<p class="note"><b>掲載について</b>守秘義務のため、社名・金額など特定につながる情報は伏せています。ここに書いている内容は、トップページの「実績」に載せている範囲のものです。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>申請・承認が部署ごとにバラバラになっていませんか</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認・通知の流れを Slack・kintone・スプレッドシートで仕組みにし、動いている仕組みの修正・保守もお受けします。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/slack-workflow-approval.html"><span class="tag">コラム</span><h3>Slack で申請・承認の仕組みを作る前に決めること</h3><p>承認の段階・差し戻し・記録の残し方など、作る前に決めておきたい点を整理しています。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/cases/slack-workflow-duplicate.html"><span class="tag">実績1</span><h3>Slack ワークフローの重複処理・通知漏れを解決</h3><p>登録が集中すると重複・通知漏れが起きていた仕組みを、原因から直した事例です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

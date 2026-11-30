@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GASで請求書PDFをGmailからGoogleドライブへ自動保存した事例｜Form Flow Work</title>
+<meta name="description" content="取引先から共有アドレスに届く請求書を、担当者が毎回ダウンロードして保存していた経理部の事例。GAS で添付 PDF を宛先アドレスごとのドライブのフォルダへ自動保存し、保存先は設定画面から登録できる形にしました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/cases/invoice-pdf-auto-save.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="GASで請求書PDFをGmailからGoogleドライブへ自動保存した事例｜Form Flow Work">
+<meta property="og:description" content="取引先から共有アドレスに届く請求書を、担当者が毎回ダウンロードして保存していた経理部の事例。GAS で添付 PDF を宛先アドレスごとのドライブのフォルダへ自動保存し、保存先は設定画面から登録できる形にしました。">
+<meta property="og:url" content="https://formflowwork.com/cases/invoice-pdf-auto-save.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://formflowwork.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "実績",
+   "item": "https://formflowwork.com/cases/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "請求書 PDF をフォルダへ自動保存"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "GASで請求書PDFをGmailからGoogleドライブへ自動保存した事例",
+ "description": "取引先から共有アドレスに届く請求書を、担当者が毎回ダウンロードして保存していた経理部の事例。GAS で添付 PDF を宛先アドレスごとのドライブのフォルダへ自動保存し、保存先は設定画面から登録できる形にしました。",
+ "datePublished": "2026-11-30",
+ "dateModified": "2026-11-30",
+ "author": {
+  "@type": "Person",
+  "name": "宇都宮 拓"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Form Flow Work",
+  "url": "https://formflowwork.com/"
+ },
+ "mainEntityOfPage": "https://formflowwork.com/cases/invoice-pdf-auto-save.html",
+ "image": "https://formflowwork.com/images/ogp.png",
+ "inLanguage": "ja"
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/" aria-current="page">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/cases/">実績</a></li><li aria-current="page">請求書 PDF をフォルダへ自動保存</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">実績3｜経理・バックオフィス</span>
+    <h1>メールで届く請求書 PDF を、<wbr>フォルダへ自動保存した事例</h1>
+    <p class="lead">取引先から届く請求書のメールを開き、PDF をダウンロードして、決まったフォルダに保存する。中堅企業の経理部で毎回手で行っていたこの作業を、Google Apps Script で自動にした事例です。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <figure class="hero-photo"><img src="/images/photo-1762831063004-bbd3ea38ba3a.jpg" alt="電卓とレシート、請求書類"></figure>
+  </div>
+
+  <article class="narrow prose">
+<div class="table-scroll"><table>
+<tr><th>業種・部門</th><td>中堅企業・経理部</td></tr>
+<tr><th>ご依頼の内容</th><td>共有アドレスに届く請求書 PDF の、Google ドライブへの自動保存</td></tr>
+<tr><th>使った技術</th><td>Google Apps Script / Gmail / Google ドライブ</td></tr>
+<tr><th>結果</th><td>経理部で稼働中。担当の方から「かなり楽になった」とのお声をいただいています</td></tr>
+</table></div>
+<nav class="toc" aria-label="このページの目次"><b>このページの内容</b><ol>
+<li><a href="#situation">どんな状況だったか</a></li>
+<li><a href="#cause">なぜ起きていたか・何を確かめたか</a></li>
+<li><a href="#solution">どう直したか</a></li>
+<li><a href="#result">結果</a></li>
+<li><a href="#checklist">似た状況の会社が確認するとよい点</a></li>
+<li><a href="#stack">使った技術</a></li>
+</ol></nav>
+
+<h2 id="situation">どんな状況だったか</h2>
+<p>この会社の経理部では、取引先からの請求書が、部署ごとの共有アドレスにメールで届いていました。届いた請求書は、<strong>担当者が毎回メールを開いて PDF をダウンロードし、保存していました</strong>。</p>
+<p>一通ずつ見れば短い作業です。ただ、請求書は毎月・取引先の数だけ届きます。保存先を宛先ごとに分けているなら、「どのアドレスに届いたか」を見てフォルダを選ぶ判断も毎回必要になります。小さな手作業ですが、件数と判断が重なると、担当者の時間と注意を確実に使います。</p>
+
+<h2 id="cause">なぜ起きていたか・何を確かめたか</h2>
+<p>手作業が続いていた理由は、作業そのものが難しいからではなく、<strong>「どのメールが請求書か」「どのフォルダに入れるか」の判断を人がしていた</strong>からです。逆に言えば、この二つの判断を決まりとして書き出せれば、仕組みに任せられます。</p>
+<p>この事例では、次の決まりで判断できることを前提に組み立てました。</p>
+<ul>
+<li>請求書かどうかは、<strong>件名のキーワード</strong>と<strong>PDF が添付されているか</strong>で判定する</li>
+<li>保存先のフォルダは、<strong>宛先アドレス</strong>ごとに決めておく</li>
+<li>決まりで判断できないメールは、無理に処理せず人が確認する</li>
+</ul>
+<p>もう一つ大事なのは、<strong>納品後に誰が保存先を増やしたり変えたりするか</strong>です。一般に、宛先が増えるたびにプログラムを書き換える形では、そのたびに作った人に頼むことになります。この事例では、保存先をコードを触らずに変えられる形にしました。</p>
+
+<h2 id="solution">どう直したか</h2>
+<p>添付 PDF を、宛先アドレスごとに決めた Google ドライブのフォルダへ自動保存する GAS を作成しました。流れは次のとおりです。</p>
+<ol>
+<li>部署ごとの宛先アドレスに、請求書のメールが届く</li>
+<li>GAS が<strong>30分ごと</strong>に、件名のキーワードと PDF の添付で請求書かどうかを判定する</li>
+<li>宛先アドレスから保存先のフォルダを決めて、PDF を保存する</li>
+<li>保存したメールには「処理済み」のラベルを付ける。判断できないものは「要確認」のラベルに分け、人が確認する</li>
+</ol>
+<p>保存先は、<strong>コードを触らず、設定画面から1行ずつ登録できる形</strong>にしました。宛先アドレスと保存先フォルダの組み合わせを1行書き足せば、対象を増やせます。</p>
+<p>さらに、<strong>社内の担当者が自分で設置できる手順書</strong>を用意しました。仕組みを動かし始めるところから、お客様の手元で進められるようにしています。</p>
+<div class="note"><b>「要確認」を残す理由</b>請求書の自動処理は、すべてを機械に判断させるより、迷うものを人に回すほうが安心して任せられます。ラベルで分かれていれば、確認が必要なものだけを見れば済みます。</div>
+
+<h2 id="result">結果</h2>
+<p>経理部で稼働中です。担当の方から「かなり楽になった」とのお声をいただいています。</p>
+<p>この仕組みが動く様子は、<a href="/#demo">トップページ</a>でダミーデータを使って再現しています。</p>
+
+<h2 id="checklist">似た状況の会社が確認するとよい点</h2>
+<p>ここからは一般的な確認ポイントです。請求書の保存を自動にしたいとき、事前に次の点を整理しておくと、仕組みづくりがスムーズに進みます。</p>
+<ul>
+<li>請求書が届くメールアドレスは、個人のものか、共有のものか</li>
+<li>請求書のメールの件名に、ある程度共通する言葉があるか</li>
+<li>請求書は PDF の添付で届くか（本文のリンクからダウンロードする形式が混ざっていないか）</li>
+<li>保存先のフォルダを、宛先・取引先・月などの何で分けたいか</li>
+<li>保存したファイルの名前の付け方に、決まりがあるか</li>
+<li>判断できないメールを、誰が・いつ確認するか</li>
+<li>保存先が増えたとき、社内の誰が設定を変えるか</li>
+</ul>
+<p>具体的な作り方は、コラム「<a href="/column/gas-gmail-invoice-pdf-drive.html">GAS で Gmail の請求書 PDF をドライブへ自動保存</a>」で一般的な手順として紹介しています。</p>
+
+<h3>当てはまったときの最初の一歩</h3>
+<p>まずは、<strong>1か月分の請求書メール</strong>を見返してみてください。件名にどんな言葉が使われているか、PDF の添付で届いているか、どのアドレスに届いているかを数えるだけで、自動にできる範囲の見当が付きます。</p>
+<p>件名がばらばらでも、PDF の添付と送り主の組み合わせで判定できる場合があります。逆に、本文のリンクからダウンロードする形式が多い場合は、別の方法を考える必要があります。どこまでを自動にし、どこからを「要確認」として人が見るかを決めることが、無理のない仕組みにする近道です。</p>
+
+<h2 id="stack">使った技術</h2>
+<div class="table-scroll"><table>
+<tr><th>技術</th><th>この事例での役割</th></tr>
+<tr><td>Google Apps Script</td><td>30分ごとに請求書のメールを判定し、PDF の保存とラベル付けを行う</td></tr>
+<tr><td>Gmail</td><td>請求書が届く共有アドレス。「処理済み」「要確認」のラベルで状態を分ける</td></tr>
+<tr><td>Google ドライブ</td><td>宛先アドレスごとに決めた PDF の保存先</td></tr>
+</table></div>
+<p class="note"><b>掲載について</b>守秘義務のため、社名・金額など特定につながる情報は伏せています。ここに書いている内容は、トップページの「実績」に載せている範囲のものです。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>請求書の保存・仕分けを、毎回手で行っていませんか</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>毎月決まって発生する手作業を、スプレッドシートと GAS、会計ソフトの設定で自動にします。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-gmail-invoice-pdf-drive.html"><span class="tag">コラム</span><h3>GAS で Gmail の請求書 PDF をドライブへ自動保存</h3><p>請求書の判定・保存先の決め方・ラベルの使い方を、一般的な手順で紹介しています。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/cases/cashflow-sheet.html"><span class="tag">実績6</span><h3>出納帳から資金繰り表を自動作成</h3><p>複数口座の出納帳から、日繰りの資金繰り表と月次推移表を自動で作った事例です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

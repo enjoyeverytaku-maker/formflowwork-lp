@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAS から Slack に通知を送る方法（Incoming Webhook・UrlFetchApp・URL の保管と失敗時の扱い）｜Form Flow Work</title>
+<meta name="description" content="Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/gas-slack-notification.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="GAS から Slack に通知を送る方法（Incoming Webhook・UrlFetchApp・URL の保管と失敗時の扱い）｜Form Flow Work">
+<meta property="og:description" content="Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/gas-slack-notification.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"GAS から Slack に通知を送る"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から Slack に通知を送る", "description": "Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-slack-notification.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">GAS から Slack に通知を送る</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">GAS・自動化</span>
+    <h1>GAS から Slack に<wbr>通知を送る</h1>
+    <p class="lead">スプレッドシートに申請が入ったら、期日が近づいたら、エラーが起きたら Slack に知らせたい。GAS から Slack への通知は、Incoming Webhook を使えば数行で送れます。ただ、業務で使うなら「送れなかったとき」まで決めておく必要があります。設定から失敗時の扱いまでを順に説明します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#ways">通知の送り方は2通り</a></li>
+        <li><a href="#webhook">Incoming Webhook の URL を作る</a></li>
+        <li><a href="#secret">Webhook URL はどこに置くか</a></li>
+        <li><a href="#failure">送れなかったときの扱いを決める</a></li>
+        <li><a href="#code">サンプルコード</a></li>
+        <li><a href="#setup">設置手順</a></li>
+        <li><a href="#ops">運用で気をつけること</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="ways">通知の送り方は2通り</h2>
+    <p>Google Apps Script（GAS）から Slack にメッセージを送る方法は、大きく分けて2つあります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>方法</th><th>できること</th><th>向いている使い方</th></tr></thead>
+        <tbody>
+          <tr><td>Incoming Webhook</td><td>あらかじめ決めた1つのチャンネルに投稿する</td><td>決まったチャンネルへのお知らせ・エラー通知</td></tr>
+          <tr><td>Bot のトークンで Web API（<code>chat.postMessage</code> など）を使う</td><td>投稿先をその都度選ぶ、スレッドに返信する、投稿を後から更新する など</td><td>申請ごとにスレッドでやり取りする、承認ボタンを付けるなど、双方向の仕組み</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>「スプレッドシートに申請が入った」「期日が近い」「処理でエラーが起きた」を決まったチャンネルに知らせるだけなら、Incoming Webhook で十分です。この記事では Incoming Webhook を使います。Slack の公式ドキュメントによると、Incoming Webhook では投稿先のチャンネル・表示名・アイコンを送信時に変えることはできず、アプリの設定のものが使われます。また、投稿したメッセージを Webhook で消すこともできません。こうしたことが必要になったら、Web API を使う方法に切り替えます。</p>
+
+    <h2 id="webhook">Incoming Webhook の URL を作る</h2>
+    <ol>
+      <li>Slack の API サイトの「Your Apps」で［Create New App］を押し、画面の案内に沿ってアプリ名と使うワークスペースを決めます。</li>
+      <li>アプリの設定画面の［Incoming Webhooks］を開き、［Activate Incoming Webhooks］をオンにします。</li>
+      <li>［Add New Webhook to Workspace］を押し、投稿先のチャンネルを選んで許可します。プライベートチャンネルに投稿する場合は、自分がそのチャンネルのメンバーである必要があります。</li>
+      <li>画面の「Webhook URLs for Your Workspace」に、<code>https://hooks.slack.com/services/</code> で始まる URL ができます。これが投稿先の URL です。</li>
+    </ol>
+    <p>チャンネルを複数使い分けたい場合は、チャンネルごとに Webhook を追加し、URL を別々に保管します。ワークスペースの設定によっては、アプリを入れるのに管理者の承認が必要なことがあります。社内の Slack の管理者に、事前に確認しておくとスムーズです。</p>
+
+    <h2 id="secret">Webhook URL はどこに置くか</h2>
+    <p>Webhook URL は、知っている人ならだれでもそのチャンネルに投稿できる「鍵」です。Slack の公式ドキュメントでも、秘密の情報として扱い、公開のリポジトリなどに載せないよう案内されています。また、Slack は漏れた秘密の情報を探して無効にしているとされており、URL がどこかに公開されると、ある日突然通知が届かなくなることがあります。</p>
+    <p>GAS では、URL をコードやスプレッドシートに直接書かず、<strong>スクリプトプロパティ</strong>（プロジェクトの設定に保存できる値）に置きます。コードを人に見せたり、別の場所にコピーしたりしても、URL は一緒に出ていきません。</p>
+
+    <h2 id="failure">送れなかったときの扱いを決める</h2>
+    <p>通知は、ネットワークの一時的な不調や、Slack 側の制限で送れないことがあります。業務で使う仕組みでは、次の3つを決めておきます。</p>
+    <h3>1. 通知の失敗で本体の処理を止めない</h3>
+    <p>「申請を記録して、Slack に知らせる」処理で通知が失敗したとき、記録まで取り消されると困ります。通知は <code>try</code> と <code>catch</code> で囲み、失敗しても本体の処理は続けるようにします。</p>
+    <h3>2. 再送してよい失敗と、だめな失敗を分ける</h3>
+    <p>Slack の公式ドキュメントでは、Webhook のエラーとして次のようなものが挙げられています。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>返ってくるもの</th><th>意味</th><th>扱い</th></tr></thead>
+        <tbody>
+          <tr><td>HTTP 429（<code>Retry-After</code> ヘッダー付き）</td><td>送る回数が多すぎる</td><td>指定の秒数待って再送する</td></tr>
+          <tr><td><code>invalid_payload</code>・<code>no_text</code></td><td>送った内容の形が正しくない</td><td>再送しても失敗する。コードを直す</td></tr>
+          <tr><td><code>channel_not_found</code>・<code>channel_is_archived</code></td><td>投稿先のチャンネルがない、アーカイブされた</td><td>再送しない。Webhook を作り直す</td></tr>
+          <tr><td><code>no_service</code>・<code>no_active_hooks</code>・<code>invalid_token</code></td><td>Webhook が無効になった・削除された</td><td>再送しない。Webhook を作り直す</td></tr>
+          <tr><td><code>action_prohibited</code></td><td>管理者が投稿を制限している</td><td>再送しない。管理者に確認する</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>回数の制限について、Slack の公式ドキュメントでは Incoming Webhook は「1秒に1回」（短い間なら超えても許容）とされています。続けて何件も送るときは、1件ごとに1秒ほど間を空けます。</p>
+    <h3>3. 送れなかったものを記録して、後で送る</h3>
+    <p>再送してよい失敗は、シートに「再送待ち」として記録し、5分ごとのトリガーで送り直します。決めた回数（サンプルでは3回）失敗したら「要確認」にして止め、人が原因を確かめます。再送してはいけない失敗は、最初から「要確認」にします。</p>
+
+    <h2 id="code">サンプルコード</h2>
+    <p>次のコードは、<code>notifySlack('本文')</code> を呼ぶと、スクリプトプロパティの Webhook URL に投稿します。送れなかったときは「通知ログ」シートに再送待ちとして記録し、5分ごとのトリガーで <code>retryPendingNotifications</code> が送り直します。投稿先を使い分けるときは、<code>notifySlack('本文', 'KEIRI')</code> のように送り先の名前を付けると、<code>SLACK_WEBHOOK_KEIRI</code> という名前のプロパティの URL に送ります。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const LOG_SPREADSHEET_ID = 'ここに通知ログ用スプレッドシートのIDを貼り付け';
+const LOG_SHEET_NAME = '通知ログ';   // A:日時 B:送り先 C:本文 D:状態 E:試行回数 F:結果
+const MAX_TRIES = 3;                 // この回数失敗したら「要確認」にする
+const MAX_WAIT_SECONDS = 30;         // 429 のときに待つ秒数の上限
+// 再送しても直らないエラー（Slack 公式ドキュメントの一覧から）
+const PERMANENT_ERRORS = ['invalid_payload', 'no_text', 'channel_not_found', 'channel_is_archived',
+  'no_service', 'no_service_id', 'no_active_hooks', 'invalid_token', 'action_prohibited',
+  'user_not_found', 'no_team', 'team_disabled', 'posting_to_general_channel_denied'];
+
+// 使い方：notifySlack('申請が1件届きました') / notifySlack('入金を確認してください', 'KEIRI')
+function notifySlack(text, target) {
+  const key = 'SLACK_WEBHOOK_' + (target || 'DEFAULT');
+  let result;
+  try {
+    result = sendToWebhook(key, text);
+  } catch (err) {
+    result = { ok: false, permanent: false, detail: '送信時のエラー：' + err.message };
+  }
+  if (!result.ok) {
+    // 本体の処理は止めず、ログに残して後で送り直す
+    logNotification(key, text, result.permanent ? '要確認' : '再送待ち', 1, result.detail);
+  }
+  return result.ok;
+}
+
+// Webhook に1件送る。結果を { ok, permanent, detail } で返す
+function sendToWebhook(key, text) {
+  const url = PropertiesService.getScriptProperties().getProperty(key);
+  if (!url) {
+    return { ok: false, permanent: true, detail: 'スクリプトプロパティに ' + key + ' がありません' };
+  }
+  const options = {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify({ text: text }),
+    muteHttpExceptions: true
+  };
+  let response = UrlFetchApp.fetch(url, options);
+  if (response.getResponseCode() === 429) {
+    const headers = response.getHeaders();
+    const wait = Number(headers['Retry-After'] || headers['retry-after']) || 1;
+    if (wait &gt; MAX_WAIT_SECONDS) {
+      return { ok: false, permanent: false, detail: '429：' + wait + '秒後まで送れません' };
+    }
+    Utilities.sleep(wait * 1000);
+    response = UrlFetchApp.fetch(url, options);
+  }
+  const code = response.getResponseCode();
+  const body = response.getContentText();
+  if (code === 200) {
+    return { ok: true, permanent: false, detail: body };
+  }
+  const permanent = PERMANENT_ERRORS.some(function (e) { return body.indexOf(e) !== -1; });
+  return { ok: false, permanent: permanent, detail: code + '：' + body };
+}
+
+// 5分ごとのトリガーから呼ばれ、再送待ちの通知を送り直す
+function retryPendingNotifications() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5 * 1000)) {
+    return;
+  }
+  try {
+    const sheet = SpreadsheetApp.openById(LOG_SPREADSHEET_ID).getSheetByName(LOG_SHEET_NAME);
+    const lastRow = sheet.getLastRow();
+    if (lastRow &lt; 2) {
+      return;
+    }
+    const values = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
+    values.forEach(function (row, i) {
+      if (row[3] !== '再送待ち') {
+        return;
+      }
+      const tries = Number(row[4]) + 1;
+      let result;
+      try {
+        result = sendToWebhook(row[1], row[2]);
+      } catch (err) {
+        result = { ok: false, permanent: false, detail: '送信時のエラー：' + err.message };
+      }
+      const status = result.ok ? '送信済み' : (result.permanent || tries &gt;= MAX_TRIES ? '要確認' : '再送待ち');
+      sheet.getRange(i + 2, 4, 1, 3).setValues([[status, tries, result.detail]]);
+      Utilities.sleep(1100); // 1秒に1回の目安を守る
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 送れなかった通知をログに残す
+function logNotification(key, text, status, tries, detail) {
+  SpreadsheetApp.openById(LOG_SPREADSHEET_ID).getSheetByName(LOG_SHEET_NAME)
+    .appendRow([new Date(), key, text, status, tries, detail]);
+}
+
+// Slack で特別な意味を持つ3つの文字を置き換える（利用者が入力した文字を通知に入れるときに使う）
+function escapeForSlack(text) {
+  return String(text).replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
+}
+
+// 動作確認用：テストの通知を1件送る
+function testNotify() {
+  const ok = notifySlack('*テスト通知*\nGAS からの通知の確認です。&lt;https://formflowwork.com/|リンクの例&gt;');
+  console.log(ok ? '送信できました' : '送れませんでした。通知ログを見てください');
+}
+
+// 5分ごとの再送トリガーを作る（最初に1回だけ手で実行する）
+function createRetryTrigger() {
+  const exists = ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === 'retryPendingNotifications';
+  });
+  if (!exists) {
+    ScriptApp.newTrigger('retryPendingNotifications').timeBased().everyMinutes(5).create();
+  }
+}</code></pre>
+
+    <h3>メッセージの書き方</h3>
+    <p>本文には Slack の書式が使えます。<code>*太字*</code>、改行は <code>\n</code>、リンクは <code>&lt;URL|表示する文字&gt;</code> の形です。チャンネルの全員に知らせたいときは <code>&lt;!here&gt;</code>（いまアクティブな人）や <code>&lt;!channel&gt;</code>（全員）、特定の人に知らせたいときは <code>&lt;@メンバーID&gt;</code> を本文に入れます。メンバーIDは、Slack でその人のプロフィールを開き、その他のメニューから確認できます。</p>
+    <p>申請の内容など、利用者が入力した文字を本文に入れるときは、<code>&amp;</code>・<code>&lt;</code>・<code>&gt;</code> の3文字を <code>escapeForSlack</code> で置き換えてから入れます。置き換えないと、入力に <code>&lt;</code> が含まれていたときに表示が崩れたり、意図しないメンションやリンクになったりします。</p>
+    <p>見出しや区切り線を使った見やすい通知にしたい場合は、Block Kit（ブロックキット）という形式で <code>blocks</code> を送ります。その場合も、通知のプレビューなどに使われる <code>text</code> は一緒に送ります。</p>
+<pre><code>// Block Kit で送る例（sendToWebhook の payload をこの形に変える）
+const payload = {
+  text: '経費精算の申請が届きました',   // 通知のプレビューなどに使われる
+  blocks: [
+    { type: 'section', text: { type: 'mrkdwn', text: '*経費精算の申請*\n申請者：山田\n金額：12,000円' } },
+    { type: 'divider' },
+    { type: 'section', text: { type: 'mrkdwn', text: '&lt;https://docs.google.com/spreadsheets/d/xxxx|申請一覧を開く&gt;' } }
+  ]
+};</code></pre>
+
+    <h2 id="setup">設置手順</h2>
+    <ol>
+      <li><strong>Webhook URL を作る。</strong>上の手順で投稿先のチャンネルの URL を作ります。</li>
+      <li><strong>ログ用のシートを作る。</strong>スプレッドシートに「通知ログ」シートを作り、1行目に「日時・送り先・本文・状態・試行回数・結果」と見出しを入れます。</li>
+      <li><strong>GAS に貼り付ける。</strong>通知を送りたい GAS のプロジェクトに上のコードを貼り付け、<code>LOG_SPREADSHEET_ID</code> を書き換えます。</li>
+      <li><strong>スクリプトプロパティに URL を登録する。</strong>左側の歯車（プロジェクトの設定）→［スクリプト プロパティ］で、プロパティ名 <code>SLACK_WEBHOOK_DEFAULT</code>、値に Webhook URL を登録します。チャンネルを使い分けるときは <code>SLACK_WEBHOOK_KEIRI</code> のように名前を変えて追加します。</li>
+      <li><strong>テストする。</strong><code>testNotify</code> を実行し、権限を許可して、チャンネルに通知が届くことを確かめます。わざとプロパティ名を間違えて実行し、通知ログに「要確認」が記録されることも確かめておくと安心です。</li>
+      <li><strong>再送のトリガーを作る。</strong><code>createRetryTrigger</code> を1回だけ実行します。</li>
+      <li><strong>本体の処理から呼ぶ。</strong>通知を送りたい箇所で <code>notifySlack('本文')</code> を呼びます。</li>
+    </ol>
+
+    <h2 id="ops">運用で気をつけること</h2>
+    <h3>通知の数を絞る</h3>
+    <p>通知が多いチャンネルは、だんだん読まれなくなります。「人が何かをする必要があるもの」だけを通知し、それ以外は記録のシートに残すだけにするのがおすすめです。エラーの通知も、同じエラーが続くときは1日1回にまとめるなど、量を調整します。</p>
+    <h3>作った人が抜けても止まらないように</h3>
+    <p>Webhook を作ったアプリと、GAS のトリガーは、それぞれ作った人のアカウントにひもづきます。担当者の異動や退職の前に、アプリの管理者（コラボレーター）とトリガーの持ち主を引き継いでおきます。確認する項目は「<a href="/column/gas-handover-checklist.html">前任者の GAS を引き継ぐときのチェックリスト</a>」にまとめています。</p>
+    <h3>二重通知を防ぐ</h3>
+    <p>同じ通知が2回届く場合、Slack 側ではなく、GAS が同じ行を二度処理していることがほとんどです。原因と対策は「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」を参考にしてください。Slack の登録フォームと GAS を組み合わせた仕組みで、重複処理と通知漏れを直した事例も「<a href="/cases/slack-workflow-duplicate.html">Slack ワークフローの重複処理・通知漏れを解決</a>」で紹介しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>Slack への通知や申請の流れを、取りこぼしのない形で組みたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/slack-workflow-duplicate.html"><span class="tag">実績</span><h3>Slack ワークフローの重複処理・通知漏れを解決</h3><p>変更を待つ方式から1分ごとに新しい行を見る方式へ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-claude-api-inquiry-classify.html"><span class="tag">コラム</span><h3>Gmail の問い合わせを Claude API で分類する</h3><p>記録はスプレッドシート、急ぎだけ Slack へ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社内ワークフローの構築・保守（Slack・kintone・GAS）｜Form Flow Work</title>
+<meta name="description" content="Slack・kintone・スプレッドシートで申請・承認ワークフローを構築します。重複処理や通知漏れの原因調査と修正、前任者が作った GAS の引き継ぎ、変更管理、月額保守（月2.2万円〜）もお受けします。オンラインで全国対応。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/services/workflow.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="社内ワークフローの構築・保守（Slack・kintone・GAS）｜Form Flow Work">
+<meta property="og:description" content="Slack・kintone・スプレッドシートで申請・承認ワークフローを構築します。重複処理や通知漏れの原因調査と修正、前任者が作った GAS の引き継ぎ、変更管理、月額保守（月2.2万円〜）もお受けします。オンラインで全国対応。">
+<meta property="og:url" content="https://formflowwork.com/services/workflow.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"サービス","item":"https://formflowwork.com/services/"},
+ {"@type":"ListItem","position":3,"name":"社内ワークフローの構築・保守"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service",
+ "name":"社内ワークフローの構築・保守",
+ "serviceType":"申請・承認ワークフローの構築と保守（Slack・kintone・Google スプレッドシート・Google Apps Script）",
+ "description":"申請・承認・通知の流れを Slack・kintone・スプレッドシートで仕組みにします。重複処理・通知漏れなど不具合の原因調査と修正、GAS の変更管理・引き継ぎ・月額保守もお受けします。",
+ "url":"https://formflowwork.com/services/workflow.html",
+ "provider":{"@type":"Organization","name":"Form Flow Work","url":"https://formflowwork.com/","founder":{"@type":"Person","name":"宇都宮 拓"}},
+ "areaServed":"JP"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"前任者や別の業者が作った GAS・ワークフローの修正も頼めますか？","acceptedAnswer":{"@type":"Answer","text":"はい。前任の方が作った仕組みが止まったときの修正や、引き継ぎもお受けしています。まず今の動きと止まり方を確かめ、原因を特定してから直します。小さな修正は1万円からです。"}},
+ {"@type":"Question","name":"月額保守では何をしてもらえますか？","acceptedAnswer":{"@type":"Answer","text":"月2時間までの修正・問い合わせ対応で月2.2万円からです。月4時間・定期点検付きのプランもあります。"}},
+ {"@type":"Question","name":"業務が止まるような不具合が起きたら、すぐ対応してもらえますか？","acceptedAnswer":{"@type":"Answer","text":"対応時間は平日19時以降と土日です。業務が止まる不具合は、対応時間内のご連絡であれば当日中に一次回答します。"}},
+ {"@type":"Question","name":"承認の段階や差し戻しのルールがまだ決まっていなくても相談できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。申請の種類・承認の段階・差し戻しのルールは、設計の前にこちらから質問してひとつずつ確定させます。決まっていない点を洗い出すところからご一緒できます。"}},
+ {"@type":"Question","name":"Slack や kintone の新しいプランやツールを契約する必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"新しいシステムや月額費用を増やさず、今お使いの Slack・kintone・スプレッドシートの中で解決することを優先して設計します。"}},
+ {"@type":"Question","name":"システムの入れ替え前に、今の業務の整理だけをお願いできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。業務フロー・帳票・システムの棚卸しと資料化をお受けしています。内容によって大きく変わるため、個別にお見積りします。"}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/" aria-current="page">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/services/">サービス</a></li><li aria-current="page">社内ワークフローの構築・保守</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">サービス</span>
+    <h1>社内ワークフローの<wbr>構築・保守</h1>
+    <p class="lead">申請はメール、承認は Slack、記録は別のシート。流れがばらばらで、後から追えない。前任の方が作った仕組みが止まっても、誰も直せない。そうした状態を、お使いの Slack・kintone・スプレッドシートのまま整え、作ったあとの修正や保守までお受けします。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <div class="hero-photo"><img src="/images/photo-1562564055-71e051d33c19.jpg" alt="書類を確認しながら打ち合わせをする様子" fetchpriority="high"></div>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次"><b>このページの内容</b><ol>
+      <li><a href="#target">対象となる作業の例</a></li>
+      <li><a href="#approach">作り方の考え方</a></li>
+      <li><a href="#flow">進め方</a></li>
+      <li><a href="#price">料金の目安</a></li>
+      <li><a href="#cases">関連する実績</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ol></nav>
+
+    <h2 id="target">対象となる作業の例</h2>
+    <p>このサービスは「新しく作る」と「今あるものを直す・守る」の両方をお受けしています。ご相談の多くは、次のどれかに当てはまります。</p>
+
+    <h3>申請・承認ワークフローをつくる</h3>
+    <p>部署ごとにばらばらだった申請と承認を、共通の仕組みで回したいというご相談です。Slack のフォームから申請し、中央の受付シートに記録して、部署別の承認の流れへ振り分ける。一次・二次・最終承認は Slack のボタンで承認・差し戻しをする。申請ごとに番号（申請ID）を付けて、kintone の記録と紐づけ、後から案件単位で追えるようにする。こうした形を、今お使いのツールの組み合わせで設計します。</p>
+
+    <h3>止まった・おかしい仕組みを直す</h3>
+    <p>「同じ処理が二重に走る」「通知が届かない日がある」「たまに別の行を読んでいる」といった不具合は、見た目の症状だけ直しても再発しがちです。ログを読み、どういう条件で起きるのかを特定してから、仕組みの側を直します。業務を止めないよう、先に応急処置を入れてから根本の修正に進むこともあります。直したあとは、元に戻す手順（切り戻し手順書）を付けてお渡しします。</p>
+
+    <h3>前任者の GAS を引き継ぐ・変更を管理する</h3>
+    <p>作った人が異動・退職し、中身が分からないまま動いている Google Apps Script（GAS）は少なくありません。どこで何が動いているかを洗い出して資料にし、社内の方が触れる状態にします。また、変更前との差分を確かめたり、元に戻したりする手段がなく、修正ミスが怖くて手を入れられない、という状態には、変更を記録して戻せるようにする仕組みづくりもお受けしています。</p>
+
+    <h3>作ったあとの月額保守</h3>
+    <p>項目の追加や文言の変更、ちょっとした不具合の確認など、作ったあとに出てくる小さな依頼を月額でお受けします。社内に詳しい人がいなくても、仕組みを止めずに使い続けられるようにするためのものです。</p>
+
+    <h3>入れ替えの前の、現状の整理</h3>
+    <p>基幹システムの作り直しなどの前に、現場で Slack や kintone を使って実際にどう業務が回っているかを調べ、業務工程の一覧・帳票とシステムの対応表・確認すべき点のリストとしてまとめます。ベンダーとの要件のすり合わせに使える資料にします。</p>
+
+    <h2 id="approach">作り方の考え方</h2>
+    <h3>ルールを先に確定させる</h3>
+    <p>ワークフローの不具合や手戻りの多くは、作り始めてから「差し戻したらどこから入力し直すのか」「何回まで差し戻せるのか」が決まっていないことに気づくところから生まれます。申請の種類・承認の段階・差し戻しのルールは、設計の前にこちらから質問し、ひとつずつ確定させてから作ります。</p>
+
+    <h3>重複や通知漏れが起きにくい作りに</h3>
+    <p>申請が集中した日や、行が一度にまとめて追加されたときにも正しく動くことを前提にします。同時に処理が動かないようにする、失敗した分は次の回に自動で再試行する、同じ案件が来たら処理は止めずに担当者へ知らせる、といった考え方で組み立てます。</p>
+
+    <h3>今のツールのまま、戻せる形で</h3>
+    <p>新しいシステムや月額費用を増やさず、お使いの Slack・kintone・スプレッドシートの中で解決することを優先します。変更前の状態を保存してから作業し、何をいつ変えたかを記録します。本番に反映する前に、テスト用のデータや「確認だけするモード」で動きを見ていただきます。</p>
+
+    <h2 id="flow">進め方</h2>
+    <p>どの案件も同じ流れで進めます。作り始める前に、仕様書で「何を作り、何を作らないか」を確かめ合います。</p>
+    <ol>
+      <li><b>ヒアリング</b>：ヒアリングシートをお送りし、今の作業の流れ・困っていること・どうなればよいかをお聞きします。不具合のご相談では、症状が出た日時や画面、ログがあれば共有をお願いします。</li>
+      <li><b>仕様の確定</b>：仕様書をお送りし、作るものと作らないものを着手前にすり合わせます。OK をいただいてから作り始めます。</li>
+      <li><b>開発・テスト</b>：テスト用のデータで確かめます。いつもの使い方だけでなく、入力ミスや月末・年度替わりの動きも確認します。</li>
+      <li><b>納品</b>：プログラム一式に、設定の手順書と操作マニュアルを付けてお渡しします。</li>
+      <li><b>アフターサポート</b>：納品後3日以内のバグ修正は無償です。追加機能・仕様変更は別途お見積りします。続けて任せたい場合は月額保守もお選びいただけます。</li>
+    </ol>
+
+    <h2 id="price">料金の目安</h2>
+    <p>内容をお聞きしたうえで、着手前に必ずお見積りをお出しします。お見積りまでは無料です。金額は税込です。</p>
+    <div class="price-list">
+      <div class="price-row"><b>小さな修正・改修</b><span class="yen">1万円〜</span><small>既存の GAS・マクロの不具合修正、項目の追加など</small></div>
+      <div class="price-row"><b>業務の仕組み化</b><span class="yen">10万円〜</span><small>複数のツールをまたぐワークフローや連携の構築</small></div>
+      <div class="price-row"><b>現状調査・業務の整理</b><span class="yen">個別にお見積り</span><small>業務フロー・帳票・システムの棚卸しと資料化</small></div>
+      <div class="price-row"><b>月額保守</b><span class="yen">月2.2万円〜</span><small>月2時間までの修正・問い合わせ対応。月4時間・定期点検付きのプランもあります</small></div>
+    </div>
+
+    <h3>ご依頼の例と目安</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>ご依頼の例</th><th>費用</th><th>期間</th><th>補足</th></tr></thead>
+        <tbody>
+          <tr><td>申請・承認ワークフローの構築</td><td>10万円〜</td><td>3週間〜</td><td>申請の種類・承認の段階・差し戻しのルールを確認してから設計します。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>お見積書・仕様書は PDF でお出ししますので、社内の稟議や上長へのご説明にそのままお使いいただけます。お支払いは納品後の請求書払い（銀行振込）です。インボイス（適格請求書）の発行には対応しておりません。料金の全体は<a href="/#pricing">トップページの料金の目安</a>をご覧ください。</p>
+
+    <h2 id="cases">関連する実績</h2>
+    <p>守秘義務のため、社名・金額など特定につながる情報は伏せています。1〜5は、最初のご依頼のあと続けてお声がけいただいたものです。</p>
+    <div class="grid">
+      <a class="link-card" href="/cases/slack-workflow-duplicate.html"><span class="tag">実績1｜中堅企業・管理部門</span><h3>Slack ワークフローの重複処理・通知漏れを解決</h3><p>ログから構造的な原因を特定し、1分ごとに新しい行を確認する方式へ。応急処置は即日で本番反映しました。</p><span class="go">実績を読む</span></a>
+      <a class="link-card" href="/cases/gas-savepoint.html"><span class="tag">実績2｜中堅企業・情報システム</span><h3>GAS の変更を「セーブ」して戻せる仕組み</h3><p>差分の確認・セーブ・ワンクリック復元・承認をブラウザだけで。エンジニアでない担当者が変更を管理できるように。</p><span class="go">実績を読む</span></a>
+      <a class="link-card" href="/cases/approval-workflow-base.html"><span class="tag">実績4｜中堅企業・全社</span><h3>申請・承認ワークフローの基盤構築</h3><p>共通の申請フォームと中央の管理表を構築し、申請IDで kintone と紐づける設計にしました。</p><span class="go">実績を読む</span></a>
+      <a class="link-card" href="/cases/system-renewal-research.html"><span class="tag">実績5｜中堅企業・営業部門</span><h3>基幹システム刷新に向けた現行業務の調査</h3><p>業務工程の一覧、帳票とシステムの対応表、kintone 全スペースの棚卸しを資料にまとめました。</p><span class="go">実績を読む</span></a>
+    </div>
+
+    <h2 id="faq">よくある質問</h2>
+    <div class="faq">
+      <details><summary>前任者や別の業者が作った GAS・ワークフローの修正も頼めますか？</summary><p>はい。前任の方が作った仕組みが止まったときの修正や、引き継ぎもお受けしています。まず今の動きと止まり方を確かめ、原因を特定してから直します。小さな修正は1万円からです。</p></details>
+      <details><summary>月額保守では何をしてもらえますか？</summary><p>月2時間までの修正・問い合わせ対応で月2.2万円からです。月4時間・定期点検付きのプランもあります。</p></details>
+      <details><summary>業務が止まるような不具合が起きたら、すぐ対応してもらえますか？</summary><p>対応時間は平日19時以降と土日です。業務が止まる不具合は、対応時間内のご連絡であれば当日中に一次回答します。</p></details>
+      <details><summary>承認の段階や差し戻しのルールがまだ決まっていなくても相談できますか？</summary><p>はい。申請の種類・承認の段階・差し戻しのルールは、設計の前にこちらから質問してひとつずつ確定させます。決まっていない点を洗い出すところからご一緒できます。</p></details>
+      <details><summary>Slack や kintone の新しいプランやツールを契約する必要がありますか？</summary><p>新しいシステムや月額費用を増やさず、今お使いの Slack・kintone・スプレッドシートの中で解決することを優先して設計します。</p></details>
+      <details><summary>システムの入れ替え前に、今の業務の整理だけをお願いできますか？</summary><p>はい。業務フロー・帳票・システムの棚卸しと資料化をお受けしています。内容によって大きく変わるため、個別にお見積りします。</p></details>
+    </div>
+    <p>ほかのご質問は<a href="/#faq">よくある質問</a>にまとめています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>止まっている仕組み、整えたい申請の流れをお聞かせください</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/slack-workflow-approval.html"><span class="tag">コラム</span><h3>Slack で申請・承認の仕組みを作る前に決めること</h3><p>作り始める前に確かめておきたい、申請と承認のルール。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-duplicate-run-lock.html"><span class="tag">コラム</span><h3>GAS の二重実行・重複処理の原因と対策</h3><p>同じ処理が二重に走るときに、どこを疑えばよいか。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-handover-checklist.html"><span class="tag">コラム</span><h3>前任者の GAS を引き継ぐときのチェックリスト</h3><p>中身の分からない GAS を引き継ぐときに確かめること。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

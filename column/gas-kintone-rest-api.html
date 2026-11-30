@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAS から kintone のレコードを読み書きする基本（API トークン・ヘッダー・取得と登録・件数の上限）｜Form Flow Work</title>
+<meta name="description" content="Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/gas-kintone-rest-api.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="GAS から kintone のレコードを読み書きする基本（API トークン・ヘッダー・取得と登録・件数の上限）｜Form Flow Work">
+<meta property="og:description" content="Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/gas-kintone-rest-api.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"GAS から kintone のレコードを読み書きする"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から kintone のレコードを読み書きする", "description": "Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-kintone-rest-api.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">GAS から kintone のレコードを読み書きする</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">ワークフロー</span>
+    <h1>GAS から kintone の<wbr>レコードを読み書きする</h1>
+    <p class="lead">kintone のデータをスプレッドシートで集計したい、スプレッドシートで受け付けた内容を kintone に登録したい。Google Apps Script（GAS）から kintone REST API を呼べば、手でのコピーや CSV の出し入れをなくせます。公式の仕様に沿って、最初に押さえる基本をまとめます。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#basics">押さえておく仕様</a></li>
+        <li><a href="#token">API トークンを作る</a></li>
+        <li><a href="#limits">件数の上限と、全件を取る方法</a></li>
+        <li><a href="#code">サンプルコード</a></li>
+        <li><a href="#setup">設置手順</a></li>
+        <li><a href="#ops">運用で気をつけること</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="basics">押さえておく仕様</h2>
+    <p>kintone には、外のプログラムからレコードを読み書きするための kintone REST API があります。Google Apps Script（GAS）からは、<code>UrlFetchApp.fetch()</code> でこの API を呼び出します。この記事で使うのは、次の2つです（いずれも cybozu developer network の公式ドキュメントに基づきます）。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>やること</th><th>メソッドと URL</th><th>1回の上限</th></tr></thead>
+        <tbody>
+          <tr><td>複数のレコードを取得する</td><td><code>GET https://サブドメイン.cybozu.com/k/v1/records.json</code></td><td>500件（指定しなければ100件）</td></tr>
+          <tr><td>複数のレコードを登録する</td><td><code>POST https://サブドメイン.cybozu.com/k/v1/records.json</code></td><td>100件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>認証は API トークン</strong>を使います。リクエストのヘッダー <code>X-Cybozu-API-Token</code> にトークンを入れます。</li>
+      <li><strong>Content-Type は、リクエストの本文を送るときだけ</strong> <code>application/json</code> を指定します。取得（GET）で条件を URL に付けて送るときは指定しません。</li>
+      <li><strong>フィールドはフィールドコードで指定</strong>します。画面に表示されるフィールド名とは別のもので、フォームの設定画面で各フィールドの設定から確認・変更できます。</li>
+      <li><strong>値は <code>{"フィールドコード": {"value": 値}}</code> の形</strong>でやり取りします。数値のフィールドも、値は文字列で返ってきます。</li>
+      <li><strong>登録は、途中で失敗したら全部取り消されます。</strong>100件を一度に登録して1件でもエラーがあれば、その100件はすべて登録されません。一部だけ登録された状態にはならないので、やり直しやすい仕様です。</li>
+    </ul>
+
+    <h2 id="token">API トークンを作る</h2>
+    <p>API トークンは、アプリごとに作る「そのアプリを操作するための鍵」です。</p>
+    <ol>
+      <li>対象のアプリの設定画面を開き、［設定］タブから［API トークン］の画面を開きます。</li>
+      <li>［生成する］を押してトークンを作り、必要な権限（レコード閲覧・レコード追加・レコード編集など）にチェックを入れます。読むだけなら「レコード閲覧」だけにします。</li>
+      <li>［保存］を押したあと、<strong>アプリの設定画面に戻って［アプリを更新］を押します。</strong>更新しないと、トークンが使える状態になりません。</li>
+    </ol>
+    <p>API トークンで行った操作は、kintone 上では「Administrator」による操作として記録されます。だれが登録したかをレコードに残したい場合は、登録する値に担当者のフィールドを含めるなど、別の方法で記録します。また、作成者・更新者・作成日時・更新日時に値を入れて登録するには、アプリ管理の権限が必要です。</p>
+    <div class="note warn"><b>トークンはコードに書かない</b>API トークンを知っている人は、そのアプリのレコードを権限の範囲で操作できます。GAS では、コードやスプレッドシートに書かずに、スクリプトプロパティ（プロジェクトの設定に保存できる値）に置きます。権限は必要なものだけに絞り、使わなくなったトークンは削除します。</div>
+
+    <h2 id="limits">件数の上限と、全件を取る方法</h2>
+    <p>取得は1回500件までなので、それより多いレコードは何回かに分けて取ります。よく見かけるのは <code>offset</code>（何件目から取るか）をずらしていく方法ですが、公式ドキュメントでは <code>offset</code> の上限は10,000件とされています。1万件を超えるアプリでは、この方法では最後まで取れません。</p>
+    <p>そこでサンプルでは、レコード番号（<code>$id</code>）を使って「前回取った最後の番号より大きいものを、番号の小さい順に500件」という条件で繰り返し取ります。こうすると件数が増えても <code>offset</code> の上限に当たりません。kintone には、大量のレコードを取るためのカーソル API も用意されているので、件数がとても多い場合はそちらも検討します。</p>
+    <p>このほか、公式ドキュメントでは次のような制限値が示されています。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>制限</th></tr></thead>
+        <tbody>
+          <tr><td>同時に送れるリクエスト</td><td>1ドメインにつき100まで</td></tr>
+          <tr><td>1日あたりのリクエスト数（1アプリにつき）</td><td>スタンダードコース 10,000件、ワイドコース 100,000件</td></tr>
+          <tr><td>登録・更新・削除の一括操作</td><td>一度に100件まで</td></tr>
+          <tr><td>取得の <code>offset</code></td><td>10,000件まで</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>GAS を1分ごとに動かして毎回 kintone を読むような作りにすると、1日あたりのリクエスト数を使いやすくなります。必要な頻度を見極め、条件で絞って必要なレコードだけを取るようにしてください。</p>
+
+    <h2 id="code">サンプルコード</h2>
+    <p>次のコードには2つの機能があります。<code>exportRecords</code> は、kintone のアプリから条件に合うレコードをすべて取得し、スプレッドシートの「kintone取得」シートに書き出します。<code>importRows</code> は、「kintone登録」シートの行を100件ずつ kintone に登録し、登録できた行には返ってきたレコード番号を書き込みます。レコード番号が入っている行は次回は登録しないので、何度実行しても二重に登録されません。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const KINTONE_DOMAIN = 'example.cybozu.com';   // 自社の kintone のドメイン
+const APP_ID = 123;                            // アプリのID（アプリを開いたときの URL の /k/ の後ろの数字）
+const EXPORT_FIELDS = ['案件名', '取引先', '金額', '受注日', 'ステータス'];  // 取得するフィールドコード
+const EXPORT_CONDITION = '受注日 &gt;= "2026-04-01"';  // 取得の条件（すべて取るなら空文字 ''）
+const EXPORT_SHEET = 'kintone取得';
+const IMPORT_SHEET = 'kintone登録';   // 1行目にフィールドコード、最後の列は「レコード番号」
+const TIME_ZONE = 'Asia/Tokyo';
+
+// kintone REST API を呼ぶ共通の関数
+function callKintone(method, path, params) {
+  const token = PropertiesService.getScriptProperties().getProperty('KINTONE_API_TOKEN');
+  if (!token) {
+    throw new Error('スクリプトプロパティに KINTONE_API_TOKEN がありません');
+  }
+  let url = 'https://' + KINTONE_DOMAIN + path;
+  const options = { method: method, headers: { 'X-Cybozu-API-Token': token }, muteHttpExceptions: true };
+  if (method === 'get') {
+    url += '?' + toQueryString(params);   // GET では本文を送らず、Content-Type も付けない
+  } else {
+    options.contentType = 'application/json';
+    options.payload = JSON.stringify(params);
+  }
+  const response = UrlFetchApp.fetch(url, options);
+  const data = JSON.parse(response.getContentText());
+  if (response.getResponseCode() !== 200) {
+    // kintone のエラーは code・id・message を返す
+    throw new Error('kintone エラー ' + response.getResponseCode() + '：' + data.message + '（' + data.code + ' / ' + data.id + '）');
+  }
+  return data;
+}
+
+// { app: 1, fields: ['a', 'b'] } を app=1&amp;fields[0]=a&amp;fields[1]=b の形にする
+function toQueryString(params) {
+  const parts = [];
+  Object.keys(params).forEach(function (key) {
+    const value = params[key];
+    if (Array.isArray(value)) {
+      value.forEach(function (v, i) {
+        parts.push(encodeURIComponent(key + '[' + i + ']') + '=' + encodeURIComponent(v));
+      });
+    } else {
+      parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+    }
+  });
+  return parts.join('&amp;');
+}
+
+// 条件に合うレコードを、レコード番号の順に500件ずつすべて取得する
+function fetchAllRecords(condition, fields) {
+  const all = [];
+  let lastId = 0;
+  while (true) {
+    const where = (condition ? '(' + condition + ') and ' : '') + '$id &gt; ' + lastId;
+    const data = callKintone('get', '/k/v1/records.json', {
+      app: APP_ID,
+      fields: fields.concat(['$id']),
+      query: where + ' order by $id asc limit 500'
+    });
+    const records = data.records;
+    Array.prototype.push.apply(all, records);
+    if (records.length &lt; 500) {
+      return all;
+    }
+    lastId = records[records.length - 1]['$id'].value;
+  }
+}
+
+// kintone から取得してシートに書き出す
+function exportRecords() {
+  const records = fetchAllRecords(EXPORT_CONDITION, EXPORT_FIELDS);
+  const rows = records.map(function (record) {
+    return EXPORT_FIELDS.map(function (code) { return toCellValue(record[code]); });
+  });
+  const sheet = SpreadsheetApp.getActive().getSheetByName(EXPORT_SHEET);
+  sheet.clearContents();
+  sheet.getRange(1, 1, 1, EXPORT_FIELDS.length).setValues([EXPORT_FIELDS]);
+  if (rows.length &gt; 0) {
+    sheet.getRange(2, 1, rows.length, EXPORT_FIELDS.length).setValues(rows); // まとめて書き込む
+  }
+  console.log(rows.length + '件を書き出しました');
+}
+
+// フィールドの値をセルに入れられる形にする（チェックボックスやユーザー選択は配列で返ってくる）
+function toCellValue(field) {
+  if (!field || field.value === null || field.value === undefined) {
+    return '';
+  }
+  if (Array.isArray(field.value)) {
+    return field.value.map(function (v) { return typeof v === 'object' ? (v.name || v.code || '') : v; }).join(', ');
+  }
+  if (typeof field.value === 'object') {
+    return field.value.name || field.value.code || '';
+  }
+  return field.value;
+}
+
+// シートの行を100件ずつ kintone に登録し、レコード番号を書き戻す
+function importRows() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10 * 1000)) {
+    console.log('ほかの実行が登録中です');
+    return;
+  }
+  try {
+    const sheet = SpreadsheetApp.getActive().getSheetByName(IMPORT_SHEET);
+    const values = sheet.getDataRange().getValues();
+    const header = values[0];
+    const idCol = header.length - 1;   // 最後の列が「レコード番号」
+    const idValues = values.map(function (row) { return [row[idCol]]; });   // レコード番号の列
+    const targets = [];
+    for (let r = 1; r &lt; values.length; r++) {
+      if (values[r][idCol] === '' &amp;&amp; values[r][0] !== '') {
+        targets.push(r);
+      }
+    }
+    for (let i = 0; i &lt; targets.length; i += 100) {
+      const chunk = targets.slice(i, i + 100);
+      const records = chunk.map(function (r) {
+        const record = {};
+        for (let c = 0; c &lt; idCol; c++) {
+          const v = values[r][c];
+          record[header[c]] = { value: v instanceof Date ? Utilities.formatDate(v, TIME_ZONE, 'yyyy-MM-dd') : String(v) };
+        }
+        return record;
+      });
+      const result = callKintone('post', '/k/v1/records.json', { app: APP_ID, records: records });
+      // 返ってくる ids は、送った順番と同じ並び。100件ごとに列をまとめて書き戻す
+      chunk.forEach(function (r, k) {
+        idValues[r][0] = result.ids[k];
+      });
+      sheet.getRange(1, idCol + 1, idValues.length, 1).setValues(idValues);
+      SpreadsheetApp.flush();
+    }
+    console.log(targets.length + '件を登録しました');
+  } finally {
+    lock.releaseLock();
+  }
+}</code></pre>
+    <p>日付のフィールドに登録する値は <code>2026-11-30</code> の形の文字列にします。サンプルでは、セルが日付ならこの形に変換しています。日時のフィールドやテーブル（サブテーブル）、ユーザー選択のフィールドは、値の形が異なるため、公式ドキュメントの「フィールド形式」のページを見て対応を足してください。</p>
+
+    <h2 id="setup">設置手順</h2>
+    <ol>
+      <li><strong>フィールドコードを確かめる。</strong>kintone のアプリのフォーム設定で、使うフィールドのフィールドコードを確認し、<code>EXPORT_FIELDS</code> に書きます。</li>
+      <li><strong>API トークンを作る。</strong>上の手順でトークンを作り、［アプリを更新］まで済ませます。取得だけなら「レコード閲覧」、登録もするなら「レコード追加」にもチェックを入れます。</li>
+      <li><strong>シートを用意する。</strong>スプレッドシートに「kintone取得」と「kintone登録」の2枚を作ります。「kintone登録」の1行目には、登録するフィールドのフィールドコードを並べ、最後の列の見出しを「レコード番号」にします。</li>
+      <li><strong>GAS に貼り付ける。</strong>［拡張機能］→［Apps Script］を開いてコードを貼り付け、<code>KINTONE_DOMAIN</code> と <code>APP_ID</code> を書き換えます。プロジェクトの設定の［スクリプト プロパティ］に、<code>KINTONE_API_TOKEN</code> としてトークンを登録します。</li>
+      <li><strong>取得から試す。</strong><code>exportRecords</code> を実行し、権限を許可して、シートにレコードが書き出されることを確かめます。条件は、まず件数の少ないものから試します。</li>
+      <li><strong>登録は試験用のアプリで試す。</strong>本番のアプリにいきなり登録せず、アプリを複製した試験用のアプリと、そのアプリのトークンで <code>importRows</code> を試します。</li>
+    </ol>
+    <div class="note"><b>接続元の制限に注意</b>kintone に IP アドレスの制限などのアクセス制限をかけている環境では、GAS（Google のサーバー）からの接続が通らないことがあります。社内の kintone の管理者に、外部からの API の利用の方針を確認してください。</div>
+
+    <h2 id="ops">運用で気をつけること</h2>
+    <h3>フィールドコードの変更で止まる</h3>
+    <p>kintone の画面でフィールドコードを変えると、GAS 側の指定と合わなくなり、取得や登録が失敗します。アプリの設定を変える人と、GAS を管理する人が別の場合は、フィールドコードを変えるときに連絡する決まりを作っておきます。エラーのメッセージには、どのフィールドで問題が起きたかが含まれることが多いので、まずメッセージを確認します。</p>
+    <h3>件数が増えたときの実行時間</h3>
+    <p>数万件のレコードを毎回すべて取ると、GAS の1回の実行時間の上限（6分）に近づきます。更新日時で絞って変わった分だけ取る、処理を分けて続きから再開する、といった工夫が必要です。対処の方法は「<a href="/column/gas-6-minute-limit.html">GAS の「6分の実行時間制限」に引っかかるときの対処</a>」で説明しています。</p>
+    <h3>Slack やワークフローとつなぐ</h3>
+    <p>kintone への登録は、Slack の申請フォームやスプレッドシートの受付表と組み合わせて使うことも多いです。Slack の登録フォームと GAS の仕組みを直し、kintone 連携版まで作った事例を「<a href="/cases/slack-workflow-duplicate.html">Slack ワークフローの重複処理・通知漏れを解決</a>」、申請IDで kintone と紐づけた申請・承認の基盤を「<a href="/cases/approval-workflow-base.html">申請・承認ワークフローの基盤構築</a>」で紹介しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>kintone とスプレッドシート・Slack の連携を、自社のアプリに合わせて組みたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/slack-workflow-duplicate.html"><span class="tag">実績</span><h3>Slack ワークフローの重複処理・通知漏れを解決</h3><p>変更を待つ方式から1分ごとに新しい行を見る方式へ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-6-minute-limit.html"><span class="tag">コラム</span><h3>GAS の6分の実行時間制限への対処</h3><p>まとめて読み書きと、分割して続きから再開</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

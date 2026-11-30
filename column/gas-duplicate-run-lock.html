@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAS が二重に動く・重複処理される原因と対策（LockService・処理済みフラグ）｜Form Flow Work</title>
+<meta name="description" content="スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/gas-duplicate-run-lock.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="GAS が二重に動く・重複処理される原因と対策（LockService・処理済みフラグ）｜Form Flow Work">
+<meta property="og:description" content="スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/gas-duplicate-run-lock.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"GAS の二重実行・重複処理の原因と対策"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS が二重に動く・同じ行を重複処理する原因と対策", "description": "スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-duplicate-run-lock.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">GAS の二重実行・重複処理の原因と対策</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">GAS・自動化</span>
+    <h1>GAS が二重に動く・同じ行を<wbr>重複処理する原因と対策</h1>
+    <p class="lead">同じ通知が2回届く、同じ帳票が2枚できる、ある行だけ処理されていない。GAS で作った仕組みにこうした症状が出たら、原因は「同時に動いたこと」にあることが多いです。起きる仕組みと、止まらずに直す方法を順に説明します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#symptom">よくある症状</a></li>
+        <li><a href="#cause">二重に動く・別の行を読む原因</a></li>
+        <li><a href="#measures">対策は4つを組み合わせる</a></li>
+        <li><a href="#code">サンプルコード：新しい行だけを拾う方式</a></li>
+        <li><a href="#setup">設置手順と切り替えの注意</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="symptom">よくある症状</h2>
+    <p>スプレッドシートに行が追加されたら通知を送る、帳票を作る、別のシステムに登録する。GAS でよく作られる仕組みですが、使う人が増えてくると、次のような症状が出始めます。</p>
+    <ul>
+      <li>同じ通知が2回届く、同じ帳票が2枚できる</li>
+      <li>ある行だけ処理されていない（通知漏れ）</li>
+      <li>A さんの登録なのに、B さんの内容で通知が飛ぶ</li>
+      <li>普段は問題ないのに、月末や締め日など登録が集中する日だけおかしくなる</li>
+    </ul>
+    <p>最後の「集中する日だけ」が大きな手がかりです。一件ずつ登録されているうちは起きず、<strong>複数の登録がほぼ同時に来たときだけ起きる</strong>なら、原因は処理が同時に動いていることにあると考えてよいでしょう。</p>
+
+    <h2 id="cause">二重に動く・別の行を読む原因</h2>
+    <h3>トリガーは並んで待ってくれない</h3>
+    <p>変更トリガー（スプレッドシートが変わったときに動く）やフォーム送信トリガー（フォームの回答が届いたときに動く）は、きっかけが起きるたびに GAS を起動します。前の実行が終わるのを待ってはくれません。3件の登録が続けて来れば、3つの実行がほぼ同時に走ります。</p>
+    <h3>「最後の行」を読むと、別の行を読んでしまう</h3>
+    <p>変更トリガーで動く GAS は、どの行が追加されたかを受け取れないため、<code>sheet.getLastRow()</code> で最後の行を読む書き方がよく見られます。登録が1件ずつなら問題ありませんが、3件がほぼ同時に追加されると、3つの実行がどれも「その時点の最後の行」を読みます。結果として、同じ行が3回処理され、残りの2行は一度も処理されない、ということが起きます。二重通知と通知漏れが同じ日にまとめて起きるのは、このためです。</p>
+    <h3>処理済みの印を付ける前に、次の実行が読んでしまう</h3>
+    <p>処理済みの列に印を付けて二重処理を防いでいる場合でも、「印を読む」から「印を書く」までの間に別の実行が同じ行を読めば、どちらも「未処理」と判断します。印を付けるだけでは、同時に動く実行は防げません。</p>
+    <h3>失敗した行が、そのまま放置される</h3>
+    <p>外部サービスの一時的なエラーや、6分の実行時間の上限で処理が途中で止まると、その行は処理されないまま残ります。トリガー方式では「次にその行を見に行く」機会がないため、誰かが気づくまで放置されます。</p>
+
+    <h2 id="measures">対策は4つを組み合わせる</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>対策</th><th>防げること</th><th>それだけでは防げないこと</th></tr></thead>
+        <tbody>
+          <tr><td>ロック（LockService）</td><td>同じ処理が同時に動くこと</td><td>どの行が未処理かの判断</td></tr>
+          <tr><td>処理済みフラグ</td><td>同じ行を二度処理すること</td><td>同時に動いたときの読み違い（ロックと併用）</td></tr>
+          <tr><td>時間主導トリガーで新しい行を拾う</td><td>最後の行の読み違い・処理漏れ</td><td>即時性（最短でも1分ごと）</td></tr>
+          <tr><td>失敗時の再試行</td><td>一時的なエラーによる取りこぼし</td><td>何度やっても失敗する行（人の確認に回す）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>1. LockService で同時に動かないようにする</h3>
+    <p><code>LockService.getScriptLock()</code> で取れるロックは、同じスクリプトの実行どうしで「いま誰かが処理中か」を共有する仕組みです。<code>tryLock(待つミリ秒)</code> はロックが取れたら <code>true</code>、待っても取れなければ <code>false</code> を返します。<code>waitLock()</code> は取れなかったときにエラーを出す版です。処理が終わったら <code>releaseLock()</code> で手放します（スクリプトが終われば自動でも解放されます）。</p>
+    <p>スプレッドシートに書き込んでからロックを手放す場合は、手放す前に <code>SpreadsheetApp.flush()</code> を呼んで書き込みを確定させるよう、公式のドキュメントでも案内されています。これを忘れると、次の実行が書き込み前の古い状態を読むことがあります。</p>
+
+    <h3>2. 処理済みフラグを行に持たせる</h3>
+    <p>各行に「処理状況」の列を作り、「完了」「再試行待ち」「要確認」を書き込みます。ロックを取ってから読み、処理し、書き込んでから手放す。この順番を守れば、二つの実行が同じ行を「未処理」と読むことはなくなります。</p>
+
+    <h3>3. 時間主導トリガーで「新しい行だけ」を拾う</h3>
+    <p>根本的な対策は、「変更を待って反応する」方式をやめ、時間主導トリガーで1分ごとに<strong>処理状況が空の行をすべて</strong>見に行く方式に変えることです。最後の行だけを見るのではなく、未処理の行を上から順に処理するので、同時に何件追加されても取りこぼしません。</p>
+    <p>代わりに、登録から処理まで最大で1〜2分ほどの遅れが出ます。通知や帳票の作成でこの遅れが問題になることは多くありませんが、切り替える前に利用者に伝えておきましょう。</p>
+
+    <h3>4. 失敗した行は回数を数えて再試行する</h3>
+    <p>処理に失敗した行は「再試行待ち」にして試行回数を記録し、次の回にもう一度処理します。決めた回数（たとえば3回）失敗したら「要確認」にして止め、人が原因を見ます。無限に再試行させないことが大切です。</p>
+
+    <h3>補足：フォーム送信トリガーの場合</h3>
+    <p>スプレッドシートに紐づいたフォーム送信トリガーでは、イベントの引数から送信された行の範囲（<code>e.range</code>）を受け取れます。最後の行を読む必要はないので、読み違いは起きにくくなります。それでも、同じ処理が重なって動くことへの備えとして、ロックと処理済みフラグは入れておくと安心です。</p>
+
+    <h2 id="code">サンプルコード：新しい行だけを拾う方式</h2>
+    <p>次のコードは、1分ごとに「受付」シートを上から見て、処理状況が空・「再試行待ち」の行を順に処理します。ロックで同時実行を防ぎ、処理の前に「処理中」と書いて確定させます。失敗したら試行回数を増やし、3回失敗したら「要確認」にします。前回の実行が途中で止まって「処理中」のまま残った行は、二重に処理しないよう自動では再処理せず「要確認」に回します。実際の処理（通知・帳票作成など）は <code>handleRow</code> の中に書きます。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const SPREADSHEET_ID = 'ここに対象スプレッドシートのIDを貼り付け';
+const SHEET_NAME = '受付';
+const HEADER_ROWS = 1;        // 見出しの行数
+const DATA_COLS = 5;          // A〜E列：受付の内容（A:日時 B:案件ID C:取引先 D:担当 E:内容）
+const STATUS_COL = 6;         // F列：処理状況（空・処理中・完了・再試行待ち・要確認）
+const TRIES_COL = 7;          // G列：試行回数
+const NOTE_COL = 8;           // H列：メモ（エラー内容など）
+const MAX_TRIES = 3;          // この回数失敗したら「要確認」にする
+const MAX_ROWS_PER_RUN = 30;  // 1回に処理する行数の上限
+const TIME_BUDGET_MS = 4 * 60 * 1000;  // 1回の実行で使う時間の上限
+
+// 1分ごとのトリガーから呼ばれる本体
+function processNewRows() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5 * 1000)) {
+    console.log('別の実行が処理中のため、今回は見送ります');
+    return;
+  }
+  try {
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+    const lastRow = sheet.getLastRow();
+    if (lastRow &lt;= HEADER_ROWS) {
+      return;
+    }
+    const values = sheet.getRange(HEADER_ROWS + 1, 1, lastRow - HEADER_ROWS, NOTE_COL).getValues();
+    const startedAt = Date.now();
+    let handled = 0;
+
+    for (let i = 0; i &lt; values.length; i++) {
+      const row = values[i];
+      const rowNumber = HEADER_ROWS + 1 + i;
+      const status = row[STATUS_COL - 1];
+      const tries = Number(row[TRIES_COL - 1]) || 0;
+
+      if (status === '完了' || status === '要確認') {
+        continue;
+      }
+      if (status === '処理中') {
+        // 前回の実行が途中で止まった行。外部への通知が済んでいる可能性があるので、人が確認する
+        writeResult(sheet, rowNumber, '要確認', tries, '前回の処理が途中で止まった可能性があります');
+        continue;
+      }
+      if (!row[1]) {
+        continue; // 案件IDが空＝書き込みの途中かもしれないので、次の回に見る
+      }
+      if (handled &gt;= MAX_ROWS_PER_RUN || Date.now() - startedAt &gt; TIME_BUDGET_MS) {
+        console.log('上限に達したので、残りは次の回に処理します');
+        break;
+      }
+
+      // 処理の前に「処理中」と書いて確定させる
+      writeResult(sheet, rowNumber, '処理中', tries, '');
+      try {
+        handleRow(row.slice(0, DATA_COLS), rowNumber);
+        writeResult(sheet, rowNumber, '完了', tries + 1, '');
+      } catch (err) {
+        const next = tries + 1;
+        const nextStatus = next &gt;= MAX_TRIES ? '要確認' : '再試行待ち';
+        writeResult(sheet, rowNumber, nextStatus, next, err.message);
+      }
+      handled++;
+    }
+  } finally {
+    SpreadsheetApp.flush();
+    lock.releaseLock();
+  }
+}
+
+// 1行分の実際の処理。ここを自社の処理（通知・帳票作成など）に書き換える
+function handleRow(data, rowNumber) {
+  const caseId = data[1];
+  const client = data[2];
+  if (!client) {
+    throw new Error('取引先が空です');
+  }
+  console.log(rowNumber + '行目を処理しました：' + caseId + '／' + client);
+}
+
+// 処理状況・試行回数・メモを書き込み、すぐに確定させる
+function writeResult(sheet, rowNumber, status, tries, note) {
+  sheet.getRange(rowNumber, STATUS_COL, 1, 3).setValues([[status, tries, note]]);
+  SpreadsheetApp.flush();
+}
+
+// 1分ごとのトリガーを作る（最初に1回だけ手で実行する）
+function createTrigger() {
+  const exists = ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === 'processNewRows';
+  });
+  if (exists) {
+    console.log('トリガーはすでにあります');
+    return;
+  }
+  ScriptApp.newTrigger('processNewRows').timeBased().everyMinutes(1).create();
+  console.log('1分ごとのトリガーを作りました');
+}</code></pre>
+
+    <h2 id="setup">設置手順と切り替えの注意</h2>
+    <ol>
+      <li><strong>列を足す。</strong>受付シートの右側に「処理状況」「試行回数」「メモ」の3列を足します。サンプルでは F〜H 列です。列の位置が違う場合は、先頭の定数を合わせて書き換えます。</li>
+      <li><strong>既存の行を「完了」にする。</strong>切り替えより前の行は処理済みのはずなので、処理状況の列に「完了」と入れておきます。空のままにすると、全行がもう一度処理されてしまいます。</li>
+      <li><strong>コードを貼る。</strong>［拡張機能］→［Apps Script］を開き、新しいファイルにコードを貼って <code>SPREADSHEET_ID</code> を書き換え、<code>handleRow</code> に実際の処理を書きます。</li>
+      <li><strong>テスト用のコピーで試す。</strong>スプレッドシートのコピーを作り、テスト用の行を数行まとめて貼り付けてから <code>processNewRows</code> を手で実行し、全行が「完了」になるか確かめます。わざと取引先を空にした行で「再試行待ち」→「要確認」と進むかも見ます。</li>
+      <li><strong>古いトリガーを止めてから、新しいトリガーを作る。</strong>トリガーの画面で古い変更トリガー・フォーム送信トリガーを削除し、<code>createTrigger</code> を1回実行します。両方が動いている時間があると、まさに二重処理が起きます。</li>
+    </ol>
+    <div class="note warn"><b>1分ごとのトリガーと1日の上限</b>無料の Gmail アカウントでは、トリガーで動く処理の合計時間に1日90分の上限があります（Google Workspace は1日6時間）。1分ごとに動かすと、未処理の行がない回でも1日1,440回起動します。何もない回はすぐ終わるようにしておけば多くの場合は収まりますが、処理が重い場合は5分ごとにするなど間隔を調整してください。</div>
+    <p>切り戻し（元の方式に戻す）手順も、切り替えの前に書いておきます。古いコードとトリガーの設定を控えておけば、問題が起きても数分で戻せます。GAS の変更の残し方は「<a href="/column/gas-change-history-restore.html">GAS の変更履歴を残して、元に戻せるようにする</a>」で紹介しています。</p>
+    <p>Slack ワークフローで登録された案件の重複処理を、この方式への切り替えで解決した事例を「<a href="/cases/slack-workflow-duplicate.html">Slack ワークフローの重複処理・通知漏れを解決</a>」で紹介しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>重複処理や通知漏れが続いている GAS・ワークフローの原因を調べたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/slack-workflow-duplicate.html"><span class="tag">実績</span><h3>Slack ワークフローの重複処理・通知漏れを解決</h3><p>変更を待つ方式から1分ごとに新しい行を見る方式へ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-gmail-invoice-pdf-drive.html"><span class="tag">コラム</span><h3>GAS で Gmail の請求書 PDF をドライブへ自動保存</h3><p>検索条件・ラベル・保存先の決め方とサンプルコード</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

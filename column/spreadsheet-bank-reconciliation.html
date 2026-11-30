@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>銀行明細と帳簿をスプレッドシートで突き合わせる方法（金額・日付の照合と振込手数料差引）｜Form Flow Work</title>
+<meta name="description" content="銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/spreadsheet-bank-reconciliation.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="銀行明細と帳簿をスプレッドシートで突き合わせる方法（金額・日付の照合と振込手数料差引）｜Form Flow Work">
+<meta property="og:description" content="銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/spreadsheet-bank-reconciliation.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"銀行明細と帳簿をスプレッドシートで突き合わせる"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "銀行明細と帳簿を、スプレッドシートで突き合わせる", "description": "銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/spreadsheet-bank-reconciliation.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">銀行明細と帳簿をスプレッドシートで突き合わせる</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">経理実務</span>
+    <h1>銀行明細と帳簿を、<wbr>スプレッドシートで突き合わせる</h1>
+    <p class="lead">通帳の明細と帳簿を1行ずつ見比べて、合ったものに印を付けていく。消込（けしこみ）や残高の確認で毎月発生するこの作業は、「機械で確実に合うものを先に消す」だけでも、人が見る行をかなり絞れます。照合のルールの決め方と、ずれる理由ごとの扱いをまとめます。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#why">明細と帳簿がずれる理由</a></li>
+        <li><a href="#rules">照合のルールを決める</a></li>
+        <li><a href="#sheets">シートの形をそろえる</a></li>
+        <li><a href="#code">サンプルコード</a></li>
+        <li><a href="#setup">設置手順</a></li>
+        <li><a href="#ops">結果の見方と運用</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why">明細と帳簿がずれる理由</h2>
+    <p>銀行の明細と帳簿（入金予定の一覧や出納帳）は、同じお金の動きを別々に記録したものです。それでも1行ずつ見比べると、合わない行が必ず出てきます。照合の仕組みを作る前に、経理の現場でよくあるずれ方を整理しておきます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>ずれる理由</th><th>起きること</th><th>仕組みでの扱い</th></tr></thead>
+        <tbody>
+          <tr><td>日付のずれ</td><td>期日が土日祝で前後の営業日に入金される。帳簿は請求日や予定日で付けている</td><td>日付に幅を持たせて照合する</td></tr>
+          <tr><td>振込手数料の差し引き</td><td>取引先が振込手数料を差し引いて振り込み、入金額が請求額より少ない</td><td>差額が小さいものを「要確認」として候補に出す</td></tr>
+          <tr><td>まとめ入金</td><td>複数の請求の合計が1回で振り込まれる</td><td>自動では合わせず、人が組み合わせを確認する</td></tr>
+          <tr><td>分割入金</td><td>1つの請求が2回以上に分けて振り込まれる</td><td>同上</td></tr>
+          <tr><td>同じ金額の取引が複数ある</td><td>毎月同額の取引先が複数あり、どれとどれが対応するか紛れる</td><td>日付が一番近いものを選び、名義は人が確かめる</td></tr>
+          <tr><td>記帳漏れ・計上漏れ</td><td>口座振替の手数料や利息など、帳簿に付けていない動きがある</td><td>「不一致」として残し、帳簿に追加するかを判断する</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ここから分かるのは、<strong>すべてを機械で合わせようとしない方がよい</strong>ということです。金額と日付で確実に合うものだけを自動で「一致」にし、手数料差引の可能性があるものは候補として示し、残りは人が見る。この分担にすると、照合の仕組みが間違えて消し込む事故を防ぎつつ、人が見る行を減らせます。</p>
+
+    <h2 id="rules">照合のルールを決める</h2>
+    <h3>金額は完全一致、日付は幅を持たせる</h3>
+    <p>金額は1円でも違えば別のものとして扱います。日付は、前後何日までを同じ取引とみなすかを決めます。期日の前後の土日祝をまたぐことを考えると、前後3〜5日程度にしておくことが多いです。幅を広げるほど、同じ金額の別の取引と取り違えやすくなるので、まずは狭めに始めて、結果を見ながら調整します。</p>
+    <h3>入金と出金は分けて照合する</h3>
+    <p>同じ10,000円でも、入金と出金は別のものです。区分が違うもの同士は照合しないようにします。</p>
+    <h3>1行は1行とだけ対応させる</h3>
+    <p>明細の1行は、帳簿の1行とだけ対応させます（1対1）。一度「一致」にした行は、ほかの行の照合には使いません。まとめ入金や分割入金のような「1対多」は、組み合わせの数が多くなるうえ、たまたま合計が合う別の組み合わせを拾う危険があるため、自動では扱わず人に回します。</p>
+    <h3>振込手数料の差し引きは「候補」にとどめる</h3>
+    <p>入金額が帳簿の金額より少なく、その差が決めた上限（たとえば1,000円）以内で、日付も幅の中に入っている場合は、「手数料差引の可能性あり」として黄色で示します。差額が本当に振込手数料なのか、値引きや別の差額なのかは明細だけでは分からないため、自動で「一致」にはしません。差額を支払手数料として処理するか、取引先に確認するかは、社内のルールに沿って人が決めます。</p>
+    <div class="note"><b>手数料の負担は契約次第です</b>振込手数料をどちらが負担するかは、取引先との契約や請求書の記載によって決まります。先方負担の約束なのに差し引かれていた場合は、差額を取引先に確認する必要があります。照合の仕組みは差額を見つけるところまでにして、処理の判断は人が行ってください。</div>
+
+    <h2 id="sheets">シートの形をそろえる</h2>
+    <p>スプレッドシートに「銀行明細」と「帳簿」の2枚のシートを用意し、列を次のようにそろえます。銀行のネットバンキングから出した CSV は、銀行ごとに列の並びや日付・金額の書き方が違うため、貼り付ける前にこの形に整えます。整え方は「<a href="/column/csv-cleaning-for-accounting-import.html">会計ソフトに取り込む前の CSV の整え方</a>」が参考になります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>シート</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E・F（GAS が書く）</th></tr></thead>
+        <tbody>
+          <tr><td>銀行明細</td><td>日付</td><td>摘要（振込名義など）</td><td>区分（入金・出金）</td><td>金額</td><td>照合結果・相手の行番号</td></tr>
+          <tr><td>帳簿</td><td>日付</td><td>取引先・内容</td><td>区分（入金・出金）</td><td>金額</td><td>照合結果・相手の行番号</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>銀行の明細が「出金」「入金」の2列に分かれている場合は、区分の列と金額の列に直してから貼り付けます。金額はカンマや円記号のない数値にしておきます。</p>
+    <h3>照合の前に、期間と残高をそろえる</h3>
+    <p>照合を始める前に、2つのことを確かめておきます。1つは<strong>期間</strong>です。銀行明細が11月1日〜30日なら、帳簿も同じ期間の行を用意します。ただし、日付に幅を持たせて照合するため、帳簿は前後数日分を多めに入れておくと、月末・月初をまたぐ入金も拾えます。</p>
+    <p>もう1つは<strong>残高</strong>です。「前月末の残高＋入金の合計−出金の合計＝今月末の残高」が、通帳の残高と合っているかを先に確かめます。ここが合わないときは、明細の貼り付け漏れや二重の貼り付けが起きているので、照合をしても正しい結果になりません。</p>
+
+    <h2 id="code">サンプルコード</h2>
+    <p>次のコードは、2枚のシートを読み込み、区分と金額が同じで日付が前後の幅に入る行どうしを1対1で照合します。合ったものは緑で「一致」、入金で差額が上限以内のものは黄色で「要確認（手数料差引の可能性）」、どれにも当てはまらないものは赤で「不一致」にします。人が確認して E列に「手動一致」と書いた行は、照合をやり直しても上書きせず、そのまま残します。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const BANK_SHEET = '銀行明細';
+const BOOK_SHEET = '帳簿';
+const HEADER_ROWS = 1;
+const DATE_TOLERANCE_DAYS = 3;   // 日付が前後何日まで同じ取引とみなすか
+const FEE_MAX = 1000;            // 入金がこの金額以内だけ少なければ「手数料差引の可能性」とする
+const MANUAL_MARK = '手動一致';   // 人が確認して書いた行は上書きしない
+const COLORS = { match: '#d9f2e3', check: '#fff2c2', none: '#fbd9d9', manual: '#dbe8f6' };
+const TIME_ZONE = 'Asia/Tokyo';
+
+// 照合を実行する（シートのメニューやボタンから呼ぶ）
+function reconcile() {
+  const book = SpreadsheetApp.getActive();
+  const bankSheet = book.getSheetByName(BANK_SHEET);
+  const bookSheet = book.getSheetByName(BOOK_SHEET);
+  const bank = readRows(bankSheet);
+  const ledger = readRows(bookSheet);
+
+  // 1回目：区分・金額が同じで、日付が幅に入るもの（日付が近い順に1対1で）
+  bank.forEach(function (b) {
+    if (b.result) {
+      return;
+    }
+    const target = findClosest(ledger, b, function (l) { return l.amount === b.amount; });
+    if (target) {
+      link(b, target, '一致', '');
+    }
+  });
+
+  // 2回目：入金で、帳簿より少なく、差額が FEE_MAX 以内のもの
+  bank.forEach(function (b) {
+    if (b.result || b.type !== '入金') {
+      return;
+    }
+    const target = findClosest(ledger, b, function (l) {
+      const diff = l.amount - b.amount;
+      return diff &gt; 0 &amp;&amp; diff &lt;= FEE_MAX;
+    });
+    if (target) {
+      const diff = target.amount - b.amount;
+      link(b, target, '要確認', '手数料差引の可能性（差額 ' + diff.toLocaleString('ja-JP') + '円）');
+    }
+  });
+
+  writeResults(bankSheet, bank);
+  writeResults(bookSheet, ledger);
+
+  const count = function (rows, r) { return rows.filter(function (x) { return x.result === r; }).length; };
+  SpreadsheetApp.getUi().alert(
+    '照合が終わりました。\n銀行明細：一致 ' + count(bank, '一致') + '件／要確認 ' + count(bank, '要確認') +
+    '件／不一致 ' + (bank.length - count(bank, '一致') - count(bank, '要確認') - count(bank, MANUAL_MARK)) + '件'
+  );
+}
+
+// シートを読み込んで、照合に使う形にする
+function readRows(sheet) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow &lt;= HEADER_ROWS) {
+    return [];
+  }
+  return sheet.getRange(HEADER_ROWS + 1, 1, lastRow - HEADER_ROWS, 6).getValues()
+    .map(function (row, i) {
+      const manual = row[4] === MANUAL_MARK;
+      return {
+        rowNumber: HEADER_ROWS + 1 + i,
+        date: row[0] instanceof Date ? toDayNumber(row[0]) : null,
+        type: String(row[2]).trim(),
+        amount: Number(String(row[3]).replace(/[,円¥\s]/g, '')),
+        result: manual ? MANUAL_MARK : '',       // 手動一致の行は照合済みとして扱う
+        partner: manual ? row[5] : '',
+        note: ''
+      };
+    })
+    .filter(function (r) { return r.date !== null &amp;&amp; !isNaN(r.amount); });
+}
+
+// 条件に合う未照合の行のうち、日付が一番近いものを返す
+function findClosest(candidates, base, amountMatches) {
+  let best = null;
+  let bestGap = Infinity;
+  candidates.forEach(function (c) {
+    if (c.result || c.type !== base.type || !amountMatches(c)) {
+      return;
+    }
+    const gap = Math.abs(c.date - base.date);
+    if (gap &lt;= DATE_TOLERANCE_DAYS &amp;&amp; gap &lt; bestGap) {
+      best = c;
+      bestGap = gap;
+    }
+  });
+  return best;
+}
+
+// 2つの行を対応づける
+function link(bankRow, ledgerRow, result, note) {
+  bankRow.result = result;
+  ledgerRow.result = result;
+  bankRow.partner = BOOK_SHEET + ' ' + ledgerRow.rowNumber + '行目';
+  ledgerRow.partner = BANK_SHEET + ' ' + bankRow.rowNumber + '行目';
+  bankRow.note = note;
+  ledgerRow.note = note;
+}
+
+// 結果をE・F列に書き、行に色を付ける（まとめて書き込む）
+function writeResults(sheet, rows) {
+  rows.forEach(function (r) {
+    const text = r.result === '' ? '不一致' : (r.note ? r.result + '：' + r.note : r.result);
+    const color = r.result === '一致' ? COLORS.match
+      : r.result === '要確認' ? COLORS.check
+      : r.result === MANUAL_MARK ? COLORS.manual
+      : COLORS.none;
+    r.output = [r.result === MANUAL_MARK ? MANUAL_MARK : text, r.partner];
+    r.color = color;
+  });
+  // 行番号の順に並べ、読み飛ばした行（日付や金額が空の行）は空欄のままにする
+  const lastRow = sheet.getLastRow();
+  if (lastRow &lt;= HEADER_ROWS) {
+    return;
+  }
+  const height = lastRow - HEADER_ROWS;
+  const output = [];
+  const colors = [];
+  for (let i = 0; i &lt; height; i++) {
+    output.push(['', '']);
+    colors.push(new Array(6).fill(null));
+  }
+  rows.forEach(function (r) {
+    const i = r.rowNumber - HEADER_ROWS - 1;
+    output[i] = r.output;
+    colors[i] = new Array(6).fill(r.color);
+  });
+  sheet.getRange(HEADER_ROWS + 1, 5, height, 2).setValues(output);
+  sheet.getRange(HEADER_ROWS + 1, 1, height, 6).setBackgrounds(colors);
+}
+
+// 日付を「日数」に直す（時刻やタイムゾーンの影響を受けないように日付だけで比べる）
+function toDayNumber(date) {
+  const p = Utilities.formatDate(date, TIME_ZONE, 'yyyy-MM-dd').split('-').map(Number);
+  return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000);
+}
+
+// スプレッドシートを開いたときにメニューを追加する
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('照合').addItem('銀行明細と帳簿を照合する', 'reconcile').addToUi();
+}</code></pre>
+
+    <h2 id="setup">設置手順</h2>
+    <ol>
+      <li><strong>シートを2枚用意する。</strong>「銀行明細」と「帳簿」を作り、1行目に見出しを入れます。A列は表示形式を日付に、D列は数値にしておきます。</li>
+      <li><strong>GAS を貼り付ける。</strong>［拡張機能］→［Apps Script］を開いて上のコードを貼り付け、保存します。</li>
+      <li><strong>メニューから実行する。</strong>スプレッドシートを再読み込みし、メニューの［照合］→［銀行明細と帳簿を照合する］を押します。初回は権限の確認が出るので、内容を確かめて許可します。</li>
+      <li><strong>少ない行数で確かめる。</strong>最初は1週間分程度の明細と帳簿で動かし、「一致」になった組み合わせが正しいか、手で照合した結果と見比べます。日付の幅や手数料の上限は、ここで自社の実態に合わせて調整します。</li>
+    </ol>
+    <div class="note warn"><b>元のデータはコピーで作業する</b>照合は E・F列と背景色を書き換えます。銀行から取り込んだ元のデータや、会計に使っている帳簿のシートを直接使わず、照合用のファイルにコピーしてから動かしてください。</div>
+
+    <h2 id="ops">結果の見方と運用</h2>
+    <h3>見る順番は「赤→黄」</h3>
+    <p>照合が終わったら、まず赤（不一致）の行を見ます。銀行明細側の赤は「帳簿に付けていないお金の動き」、帳簿側の赤は「予定していたのに動いていないお金」です。前者は記帳漏れや口座振替の手数料、後者は未入金や支払い忘れの可能性があります。次に黄（要確認）の差額を見て、手数料として処理するか、取引先に確認するかを決めます。</p>
+    <h3>人が合わせたものは「手動一致」と書く</h3>
+    <p>まとめ入金などで人が組み合わせを確認した行は、E列に「手動一致」、F列に相手の行を書いておきます。次に照合をやり直しても、その行はそのまま残ります。</p>
+    <h3>名義での照合を足すかどうか</h3>
+    <p>同じ金額の取引が多い場合は、明細の振込名義（カナ）と、取引先のフリガナを対応表にして照合の条件に加える方法もあります。ただし、振込名義は「カ）」「（カ」のような略し方や、親会社名での振込など、表記の揺れが大きい項目です。まずは金額と日付だけで動かし、取り違えが実際に起きているかを見てから足すかどうかを決めるのがおすすめです。</p>
+    <p>照合の結果は、入金の確認や資金繰りの把握にも使えます。出納帳から資金繰り表を作る考え方は「<a href="/column/cashflow-sheet-from-cashbook.html">複数口座の出納帳から、日繰りの資金繰り表を作る</a>」、請求一覧の期日の管理は「<a href="/column/gas-invoice-number-reminder.html">請求書番号の自動採番と、支払期日のリマインドを GAS で</a>」で紹介しています。サンプルコードの全体は、技術サンプルとして <a href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/spreadsheet_reconciliation" target="_blank" rel="noopener">GitHub（銀行明細と帳簿の自動照合）</a>でも公開しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>銀行明細と帳簿の突き合わせを、自社の口座や帳簿の形に合わせて仕組みにしたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/cashflow-sheet.html"><span class="tag">実績</span><h3>出納帳から資金繰り表を自動作成</h3><p>複数口座の出納帳から日繰り表と月次推移表を</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/csv-cleaning-for-accounting-import.html"><span class="tag">コラム</span><h3>会計ソフトに取り込む前の CSV の整え方</h3><p>全角半角・金額・日付・文字コードをそろえる</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>請求書の保存や資金繰り表など毎月の手作業を仕組みに</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

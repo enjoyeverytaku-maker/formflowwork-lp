@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経理・バックオフィスの自動化（GAS・スプレッドシート・会計クラウド）｜Form Flow Work</title>
+<meta name="description" content="請求書 PDF の保存、出納帳からの資金繰り表づくり、freee・マネーフォワードの初期設定と銀行連携など、経理の毎月の手作業を GAS とスプレッドシートで自動化します。元・税理士法人の経理担当が対応。小さな修正は1万円〜、オンラインで全国対応。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/services/accounting.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="経理・バックオフィスの自動化（GAS・スプレッドシート・会計クラウド）｜Form Flow Work">
+<meta property="og:description" content="請求書 PDF の保存、出納帳からの資金繰り表づくり、freee・マネーフォワードの初期設定と銀行連携など、経理の毎月の手作業を GAS とスプレッドシートで自動化します。元・税理士法人の経理担当が対応。小さな修正は1万円〜、オンラインで全国対応。">
+<meta property="og:url" content="https://formflowwork.com/services/accounting.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"サービス","item":"https://formflowwork.com/services/"},
+ {"@type":"ListItem","position":3,"name":"経理・バックオフィスの自動化"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service",
+ "name":"経理・バックオフィスの自動化",
+ "serviceType":"経理業務の自動化（Google Apps Script・スプレッドシート・会計クラウド）",
+ "description":"請求書メールの PDF の自動保存、出納帳からの資金繰り表の自動作成、freee・マネーフォワード クラウドの初期設定と銀行・カード連携など、経理の毎月の手作業をスプレッドシートと Google Apps Script で自動にします。",
+ "url":"https://formflowwork.com/services/accounting.html",
+ "provider":{"@type":"Organization","name":"Form Flow Work","url":"https://formflowwork.com/","founder":{"@type":"Person","name":"宇都宮 拓"}},
+ "areaServed":"JP"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"freee とマネーフォワードのどちらにも対応していますか？","acceptedAnswer":{"@type":"Answer","text":"はい。freee とマネーフォワード クラウドのどちらも対応しているツールです。掲載している実績7は、マネーフォワード クラウド会計の初期設定と連携の事例です。"}},
+ {"@type":"Question","name":"GAS で自動化すると、ソフトの購入や月額費用が増えますか？","acceptedAnswer":{"@type":"Answer","text":"Google Apps Script（GAS）は Google アカウントがあれば使える Google の仕組みで、そのために新しいソフトを買ったり月額費用を払ったりする必要はありません。お使いのスプレッドシートや Gmail、Google ドライブの中で自動にします。"}},
+ {"@type":"Question","name":"Excel のマクロ（VBA）の修正もお願いできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Excel VBA の改修も対応範囲です。既存の GAS・マクロの不具合修正や項目の追加などの小さな修正は1万円からお受けしています。"}},
+ {"@type":"Question","name":"請求書や口座の明細を見せることになりますが、大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"お借りする権限は作業に必要な範囲にとどめ、納品後は解除していただくようご案内します。ご依頼で知り得た情報はご依頼の目的以外には使いません。ご希望があれば着手前に秘密保持契約（NDA）を結びます。"}},
+ {"@type":"Question","name":"納品後は社内の担当者だけで運用できますか？","acceptedAnswer":{"@type":"Answer","text":"セットアップ手順・操作マニュアル・トラブルシューティングを必ず同梱し、IT の知識がない方でも運用できる粒度を心がけています。設定の変更をコードを触らずにできる形にすることもあります。"}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/" aria-current="page">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/services/">サービス</a></li><li aria-current="page">経理・バックオフィスの自動化</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">サービス</span>
+    <h1>経理・バックオフィスの<wbr>自動化</h1>
+    <p class="lead">メールで届いた請求書を保存する、出納帳から資金繰り表をつくる、会計ソフトに明細を取り込む。毎月決まってくり返している経理の作業を、お使いのスプレッドシートと Google Apps Script（GAS）、会計クラウドの中で自動にします。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <div class="hero-photo"><img src="/images/photo-1762831063004-bbd3ea38ba3a.jpg" alt="電卓とレシート、請求書類" fetchpriority="high"></div>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次"><b>このページの内容</b><ol>
+      <li><a href="#target">対象となる作業の例</a></li>
+      <li><a href="#approach">作り方の考え方</a></li>
+      <li><a href="#flow">進め方</a></li>
+      <li><a href="#price">料金の目安</a></li>
+      <li><a href="#cases">関連する実績</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ol></nav>
+
+    <h2 id="target">対象となる作業の例</h2>
+    <p>経理の仕事には、判断が必要な作業と、毎回同じ手順をくり返すだけの作業が混ざっています。このサービスで引き受けるのは後者です。人がやるのは判断と確認だけ、という状態を目指します。</p>
+
+    <h3>請求書・書類の受け取りと保存</h3>
+    <p>取引先から共有アドレスに届く請求書を、担当者が毎回ダウンロードしてフォルダに保存している、というご相談は多くあります。GAS で受信メールを定期的に確認し、件名や添付ファイルから請求書を見分けて、決まった Google ドライブのフォルダへ保存する仕組みにできます。判断できないメールは「要確認」に分けて、人が見るようにします。</p>
+
+    <h3>出納帳・明細からの集計表づくり</h3>
+    <p>口座ごとの出納帳から、金融機関や支援機関に出す資金繰り表を毎月手で作っている場合は、科目の対応表（どの言葉が出たらどの科目に集計するか）を用意して自動で仕分け、日繰りの表や月次の推移表をつくる形にできます。いつもの出納帳はそのまま使い続けていただけます。</p>
+
+    <h3>会計クラウドの初期設定と連携</h3>
+    <p>freee やマネーフォワード クラウドを入れたものの、連携や設定が中途半端なまま、という状態の立て直しもお受けします。勘定科目・補助科目（科目をさらに細かく分ける区分）の設計、銀行・カードなどの明細の連携、自動仕訳ルールの作成、旧データと二重に計上しないための移行方法まで含めて設計します。</p>
+
+    <h3>そのほかのくり返し作業</h3>
+    <ul>
+      <li>銀行明細と帳簿を金額・日付で突き合わせ、合わないものに色を付ける</li>
+      <li>CSV の全角・半角や日付の表記ゆれをそろえて、会計ソフトに取り込める形に整える</li>
+      <li>請求書番号の採番や、支払期日前のリマインドメール</li>
+      <li>既存の GAS や Excel マクロ（VBA）の不具合修正・項目の追加</li>
+    </ul>
+    <p>上の3つ目までは、お客様の案件ではなく技術の確認のために作ったサンプルがあり、<a href="/">トップページ</a>からコードをご覧いただけます。ここにない作業でも、毎月同じ手順をくり返しているものであれば、まずはご相談ください。</p>
+
+    <h2 id="approach">作り方の考え方</h2>
+    <h3>経理の流れを踏まえて設計する</h3>
+    <p>運営者は税理士法人で約3年、法人の記帳・決算・申告を担当していました。仕訳や締めの流れを理解したうえで、月末・年度替わりのような区切りの日も含めて、現場で無理なく回る形を考えます。たとえば資金繰り表なら、予定と実績を色分けして二重に計上しないようにする、通帳残高との差異を自動でチェックする、といった経理側の確認の手間まで含めて設計します。</p>
+
+    <h3>今のツールのまま</h3>
+    <p>新しいシステムや月額費用を増やさず、お使いのスプレッドシート・会計ソフトの中で解決することを優先します。GAS は Google アカウントがあれば使える仕組みなので、そのために新しいソフトを買う必要はありません。</p>
+
+    <h3>止まっても戻せる、社内で回せる</h3>
+    <p>変更前の状態を保存してから作業し、何をいつ変えたかを記録します。納品時には設定の手順書と操作マニュアル、元に戻す手順をお渡しします。保存先フォルダのような「あとから変わりそうな設定」は、コードを触らずに設定用のシートから変えられる形にすることもあります。</p>
+
+    <div class="note"><b>経理データの扱いについて</b>お借りするアカウントや権限は作業に必要な範囲にとどめ、納品後は解除していただくようご案内します。本番に反映する前に、テスト用のデータや「確認だけするモード」で動きを見ていただきます。ご希望があれば、着手前に秘密保持契約（NDA）を結びます。</div>
+
+    <h2 id="flow">進め方</h2>
+    <p>どの案件も同じ流れで進めます。作り始める前に、仕様書で「何を作り、何を作らないか」を確かめ合います。</p>
+    <ol>
+      <li><b>ヒアリング</b>：ヒアリングシートをお送りし、今の作業の流れ・困っていること・どうなればよいかをお聞きします。実際のファイルやサンプルデータがあれば共有をお願いします。</li>
+      <li><b>仕様の確定</b>：仕様書をお送りし、作るものと作らないものを着手前にすり合わせます。OK をいただいてから作り始めます。</li>
+      <li><b>開発・テスト</b>：テスト用のデータで確かめます。いつもの使い方だけでなく、入力ミスや月末・年度替わりの動きも確認します。</li>
+      <li><b>納品</b>：プログラム一式に、設定の手順書と操作マニュアルを付けてお渡しします。</li>
+      <li><b>アフターサポート</b>：納品後3日以内のバグ修正は無償です。追加機能・仕様変更は別途お見積りします。</li>
+    </ol>
+
+    <h2 id="price">料金の目安</h2>
+    <p>内容をお聞きしたうえで、着手前に必ずお見積りをお出しします。お見積りまでは無料です。金額は税込です。</p>
+    <div class="price-list">
+      <div class="price-row"><b>小さな修正・改修</b><span class="yen">1万円〜</span><small>既存の GAS・マクロの不具合修正、項目の追加など</small></div>
+      <div class="price-row"><b>小さな自動化</b><span class="yen">3万円〜</span><small>GAS 1本程度で完結する自動化（請求書の自動保存など）</small></div>
+      <div class="price-row"><b>業務の仕組み化</b><span class="yen">10万円〜</span><small>複数のツールをまたぐワークフローや連携の構築</small></div>
+      <div class="price-row"><b>月額保守</b><span class="yen">月2.2万円〜</span><small>月2時間までの修正・問い合わせ対応。月4時間・定期点検付きのプランもあります</small></div>
+    </div>
+
+    <h3>ご依頼の例と目安</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>ご依頼の例</th><th>費用</th><th>期間</th><th>補足</th></tr></thead>
+        <tbody>
+          <tr><td>出納帳から日繰りの資金繰り表を作成</td><td>1万円〜</td><td>1週間前後</td><td>まず基本の表をお渡しし、予定の入力や月次の推移表などは必要に応じて追加します。</td></tr>
+          <tr><td>会計ソフトの初期設定と銀行・カード連携</td><td>3万円〜</td><td>2〜3週間</td><td>勘定科目・補助科目の設計、明細の連携、自動仕訳ルールの作成まで。</td></tr>
+          <tr><td>メールで届く請求書 PDF の自動保存</td><td>3万円〜</td><td>1〜2週間</td><td>部署ごとの振り分けや、社内の方が自分で設置できる手順書を付ける場合は内容に応じて加算します。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>お見積書・仕様書は PDF でお出ししますので、社内の稟議や上長へのご説明にそのままお使いいただけます。お支払いは納品後の請求書払い（銀行振込）です。インボイス（適格請求書）の発行には対応しておりません。料金の全体は<a href="/#pricing">トップページの料金の目安</a>をご覧ください。</p>
+
+    <h2 id="cases">関連する実績</h2>
+    <p>守秘義務のため、社名・金額など特定につながる情報は伏せています。</p>
+    <div class="grid">
+      <a class="link-card" href="/cases/invoice-pdf-auto-save.html"><span class="tag">実績3｜中堅企業・経理部</span><h3>請求書 PDF をフォルダへ自動保存</h3><p>共有アドレスに届く請求書の PDF を、宛先ごとに決めたドライブのフォルダへ保存。経理部で稼働中です。</p><span class="go">実績を読む</span></a>
+      <a class="link-card" href="/cases/cashflow-sheet.html"><span class="tag">実績6｜福祉・介護サービス法人</span><h3>出納帳から資金繰り表を自動作成</h3><p>複数口座の出納帳から、日繰り資金繰り表と月次推移表を自動で作成。通帳残高との差異もチェックします。</p><span class="go">実績を読む</span></a>
+      <a class="link-card" href="/cases/cloud-accounting-setup.html"><span class="tag">実績7｜卸売・EC 事業者</span><h3>会計クラウドの初期設定と連携</h3><p>チャネル別に損益が見える科目を設計し、銀行・カード・EC モールを連携して自動仕訳ルールを作成しました。</p><span class="go">実績を読む</span></a>
+    </div>
+
+    <h2 id="faq">よくある質問</h2>
+    <div class="faq">
+      <details><summary>freee とマネーフォワードのどちらにも対応していますか？</summary><p>はい。freee とマネーフォワード クラウドのどちらも対応しているツールです。掲載している実績7は、マネーフォワード クラウド会計の初期設定と連携の事例です。</p></details>
+      <details><summary>GAS で自動化すると、ソフトの購入や月額費用が増えますか？</summary><p>Google Apps Script（GAS）は Google アカウントがあれば使える Google の仕組みで、そのために新しいソフトを買ったり月額費用を払ったりする必要はありません。お使いのスプレッドシートや Gmail、Google ドライブの中で自動にします。</p></details>
+      <details><summary>Excel のマクロ（VBA）の修正もお願いできますか？</summary><p>はい。Excel VBA の改修も対応範囲です。既存の GAS・マクロの不具合修正や項目の追加などの小さな修正は1万円からお受けしています。</p></details>
+      <details><summary>請求書や口座の明細を見せることになりますが、大丈夫ですか？</summary><p>お借りする権限は作業に必要な範囲にとどめ、納品後は解除していただくようご案内します。ご依頼で知り得た情報はご依頼の目的以外には使いません。ご希望があれば着手前に秘密保持契約（NDA）を結びます。</p></details>
+      <details><summary>納品後は社内の担当者だけで運用できますか？</summary><p>セットアップ手順・操作マニュアル・トラブルシューティングを必ず同梱し、IT の知識がない方でも運用できる粒度を心がけています。設定の変更をコードを触らずにできる形にすることもあります。</p></details>
+    </div>
+    <p>ほかのご質問は<a href="/#faq">よくある質問</a>にまとめています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>毎月くり返している経理の作業を、数行で教えてください</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/gas-gmail-invoice-pdf-drive.html"><span class="tag">コラム</span><h3>GAS で Gmail の請求書 PDF をドライブへ自動保存する</h3><p>請求書メールの PDF を Google ドライブに自動で保存する仕組みの作り方。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/cashflow-sheet-from-cashbook.html"><span class="tag">コラム</span><h3>出納帳から日繰りの資金繰り表を作る</h3><p>いつもの出納帳から、日繰りの資金繰り表をつくる方法。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/cloud-accounting-setup-subaccounts.html"><span class="tag">コラム</span><h3>会計クラウド導入時の勘定科目・補助科目の設計</h3><p>会計クラウドを入れるときに決めておきたい、勘定科目と補助科目のこと。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

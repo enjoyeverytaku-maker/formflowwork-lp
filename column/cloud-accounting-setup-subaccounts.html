@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会計クラウド導入時の勘定科目・補助科目の設計（freee・マネーフォワード クラウド会計）｜Form Flow Work</title>
+<meta name="description" content="freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行と突き合わせまで。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="会計クラウド導入時の勘定科目・補助科目の設計（freee・マネーフォワード クラウド会計）｜Form Flow Work">
+<meta property="og:description" content="freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行と突き合わせまで。">
+<meta property="og:url" content="https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"会計クラウド導入時の勘定科目・補助科目の設計"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "会計クラウドの導入で最初に決める勘定科目・補助科目", "description": "freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行と突き合わせまで。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">会計クラウド導入時の勘定科目・補助科目の設計</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">経理実務</span>
+    <h1>会計クラウドの導入で最初に決める<wbr>勘定科目・補助科目</h1>
+    <p class="lead">会計クラウドは、銀行やカードをつなげばすぐ使い始められます。ただ、科目の分け方を決めないまま連携を始めると、後から「モールごとの売上が見えない」「同じ入金が2回計上されている」といった手直しが発生します。最初に決めておくことを、記帳の実務に沿って整理します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#first">連携の前に科目を決める理由</a></li>
+        <li><a href="#words">補助科目とタグ：2つのソフトの違い</a></li>
+        <li><a href="#bank">口座別の分け方</a></li>
+        <li><a href="#ec">EC モール別の分け方</a></li>
+        <li><a href="#double">連携と CSV 取り込みの二重計上</a></li>
+        <li><a href="#migrate">旧ソフトからの残高移行</a></li>
+        <li><a href="#order">設定の順番</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="first">連携の前に科目を決める理由</h2>
+    <p>会計クラウドを入れると、銀行・カード・EC モールなどの明細を取り込み、ルールに沿って仕訳の候補を自動で作れるようになります。毎月の入力の手間は大きく減ります。</p>
+    <p>ただし、自動で作られる仕訳は、<strong>最初に決めた科目の分け方とルールのとおりにしかなりません</strong>。分け方を決めずに連携を始めると、最初の数か月分の仕訳を後から付け替えることになり、ルールも作り直しになります。記帳の実務でも、導入後の手直しは、ソフトの操作よりも「最初に科目をどう分けるか」を決めていなかったことから生じることが多いものです。</p>
+    <p>この記事では、freee 会計とマネーフォワード クラウド会計を例に、導入の最初に決めておくことを整理します。画面の名前や細かな操作は変わることがあるので、設定の際は各社のヘルプも確認してください。</p>
+
+    <h2 id="words">補助科目とタグ：2つのソフトの違い</h2>
+    <p>勘定科目の内訳を管理する仕組みは、ソフトによって違います。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>マネーフォワード クラウド会計</th><th>freee 会計</th></tr></thead>
+        <tbody>
+          <tr><td>内訳の管理</td><td>勘定科目ごとに「補助科目」を作る</td><td>補助科目の機能はなく、「取引先」「品目」「部門」「メモタグ」などのタグで管理する</td></tr>
+          <tr><td>明細から仕訳を作るルール</td><td>自動仕訳ルール</td><td>自動登録ルール（推測だけにする使い方もできる）</td></tr>
+          <tr><td>導入時の残高</td><td>開始残高（補助科目ごとに入力でき、合計が勘定科目に反映される）</td><td>開始残高（利用を始めた年度に設定する）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>freee では、取引先タグは1つの取引に1つ、品目タグは1行に1つ付けられます。メモタグは1行に複数付けられますが、一部の集計には使えません。「何で集計したいか」に応じてどのタグを使うかを決めるのが、freee での科目設計の中心になります。仕訳データを書き出すときに、どのタグを補助科目として出力するかを選ぶ設定もあります。</p>
+    <p>以下では、分け方の考え方はどちらのソフトにも共通するものとして、「補助科目（freee ではタグ）」と書きます。</p>
+
+    <h2 id="bank">口座別の分け方</h2>
+    <p>銀行口座が複数ある場合、「普通預金」を口座ごとに分けて残高を見られるようにします。マネーフォワード クラウド会計では普通預金に口座ごとの補助科目を作り、freee 会計では銀行口座やカードを「口座」として登録して、口座ごとに明細と残高を管理します。</p>
+    <p>口座別に分ける一番の理由は、<strong>月末に通帳残高と帳簿残高を口座ごとに突き合わせられる</strong>ようにすることです。普通預金が一つにまとまっていると、合計の残高が合わないときに、どの口座の何がずれているのかを探すのに時間がかかります。</p>
+    <p>名前の付け方も最初に決めておきます。「銀行名＋支店名＋口座の用途」（例：〇〇銀行 本店 振込用）のように、通帳を手に取ったときにすぐ対応がわかる名前にします。同じ銀行に複数の口座がある場合に特に効いてきます。</p>
+    <p>クレジットカードも同様に、カードごとに未払金の補助科目（freee では口座）を分けておくと、引き落とし額との突き合わせが楽になります。</p>
+
+    <h2 id="ec">EC モール別の分け方</h2>
+    <p>複数の EC モールや自社サイトで販売している場合は、チャネル（販売経路）ごとの損益が見えるように分けます。分ける対象は、売上だけでは足りません。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>勘定科目</th><th>補助科目（freee ではタグ）の例</th><th>見たいこと</th></tr></thead>
+        <tbody>
+          <tr><td>売上高</td><td>モール A／モール B／自社サイト</td><td>チャネル別の売上</td></tr>
+          <tr><td>売掛金</td><td>モール A／モール B／決済代行会社</td><td>入金待ちの残高と、入金との消し込み</td></tr>
+          <tr><td>支払手数料</td><td>モール A／モール B／決済代行会社</td><td>チャネル別の手数料率</td></tr>
+          <tr><td>広告宣伝費</td><td>モール A／モール B／その他</td><td>チャネル別の広告費</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>モールからの入金は、多くの場合、売上から手数料などを差し引いた金額で振り込まれます。入金額をそのまま売上にすると、売上も手数料も実際より小さく見え、チャネル別の損益が読めなくなります。<strong>売上と手数料はモールの売上明細から総額で計上し、銀行への入金は売掛金の回収として消し込む</strong>、という流れを最初に決めておきます。</p>
+    <p>売掛金をモールごとに分けておくと、消し込んだ後の残高がモールごとに0に近づいていくかで、計上漏れや入金漏れに気づけます。</p>
+
+    <h2 id="double">連携と CSV 取り込みの二重計上</h2>
+    <p>会計クラウドでは、銀行・カード・一部の EC モールを直接連携できる一方、連携できないサービスの明細は CSV ファイルで取り込みます。ここで起きやすいのが二重計上です。</p>
+    <h3>よくある二重計上のパターン</h3>
+    <ul>
+      <li>モールの売上明細（CSV）で売上を計上し、銀行の入金明細でもう一度売上を計上する</li>
+      <li>カードの利用明細で経費を計上し、銀行のカード引き落としでも同じ経費を計上する</li>
+      <li>口座間の資金移動を、出金側と入金側の両方で収益・費用として計上する</li>
+      <li>導入前に旧ソフトで記帳済みの期間の明細を、連携で取り込んで再び登録する</li>
+    </ul>
+    <h3>防ぎ方</h3>
+    <p>防ぐ考え方は一つで、<strong>同じ取引について「どの明細で計上するか」を一か所に決める</strong>ことです。決めた明細以外では、計上ではなく消し込み（売掛金の回収、未払金の支払、振替）として処理します。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>取引</th><th>計上する明細</th><th>もう一方の明細での処理</th></tr></thead>
+        <tbody>
+          <tr><td>モールの売上</td><td>モールの売上明細（連携または CSV）</td><td>銀行の入金：売掛金の回収</td></tr>
+          <tr><td>カードでの経費</td><td>カードの利用明細</td><td>銀行の引き落とし：未払金の支払</td></tr>
+          <tr><td>口座間の資金移動</td><td>（収益・費用にしない）</td><td>預金どうしの振替</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>この表のとおりに、自動仕訳ルール（freee では自動登録ルール）を作ります。銀行の入金明細でモールからの入金を「売上」と推測させないよう、摘要に含まれるモール名などを条件にして「売掛金」に向けるルールを用意しておくのがポイントです。freee では、対象の明細を登録せずに無視するルールも作れます。</p>
+    <p>CSV で取り込む分は、連携している分と期間や対象が重ならないかを、取り込みのたびに確認します。取り込んだ後に、補助科目ごとの残高がモールの管理画面の数字と合っているかを見る習慣をつけると、重なりにすぐ気づけます。</p>
+
+    <h2 id="migrate">旧ソフトからの残高移行</h2>
+    <p>別の会計ソフトから乗り換える場合は、旧ソフトの残高を新しいソフトの開始残高として入れます。期首から切り替えるなら前期末の貸借対照表の残高を、期の途中から切り替えるなら切り替え日までの仕訳や残高の扱いも決める必要があります。</p>
+    <p>移行で確認しておきたいのは次の点です。</p>
+    <ul>
+      <li><strong>補助科目の単位で入れる：</strong>普通預金・売掛金・買掛金などは、勘定科目の合計だけでなく、口座別・取引先別の内訳まで入れる。合計だけを入れると、後で消し込みができなくなる</li>
+      <li><strong>貸借が一致するか：</strong>開始残高は借方と貸方の合計が一致していないと保存できない（マネーフォワード クラウド会計の場合）。一致しないときは、旧ソフトの残高の写し間違いを疑う</li>
+      <li><strong>連携で取り込まれる過去の明細：</strong>口座を連携すると、切り替え日より前の明細も取り込まれることがある。旧ソフトで記帳済みの期間の明細は登録しない（無視する）と決めておく</li>
+      <li><strong>突き合わせ：</strong>移行後に、新しいソフトの残高試算表と旧ソフトの残高を科目・補助科目ごとに並べ、差異が0になることを確認する</li>
+    </ul>
+    <p>freee 会計の開始残高は、利用を始めた年度でのみ設定でき、年度を締めると設定画面が表示されなくなります。後から直すには年度締めを解除して戻す必要があるため、最初の年度のうちに突き合わせを終えておくのが安全です。</p>
+
+    <h2 id="order">設定の順番</h2>
+    <p>ここまでの内容を、実際の設定の順番に並べると次のようになります。</p>
+    <ol>
+      <li>勘定科目と補助科目（タグ）の一覧を表にして決める。名前の付け方もここで決める</li>
+      <li>口座・カードを登録し、補助科目との対応を確認する</li>
+      <li>旧ソフトの残高を開始残高として入れ、突き合わせる</li>
+      <li>「どの明細で計上するか」の表を作り、それに沿って自動仕訳ルール（自動登録ルール）を作る</li>
+      <li>銀行・カード・EC モールを連携し、連携できない分の CSV 取り込みの手順を決める</li>
+      <li>最初の1〜2か月は、自動で作られた仕訳を一件ずつ確認し、ルールを直す</li>
+    </ol>
+    <p>連携を最後に回すのは、科目とルールが決まる前に明細が取り込まれると、それを先に処理したくなって設計が後回しになるからです。最初の数週間を設計に使うほうが、結果として早く手が離れます。</p>
+    <p>卸売・EC 事業者で、チャネル別に損益が見える科目設計と、旧データと二重計上にならない移行を行った事例を「<a href="/cases/cloud-accounting-setup.html">会計クラウドの初期設定と連携</a>」で紹介しています。会計ソフトに入れる前の資金の見通しについては「<a href="/column/cashflow-sheet-from-cashbook.html">複数口座の出納帳から、日繰りの資金繰り表を作る</a>」もあわせてご覧ください。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>会計クラウドの科目設計や連携を、最初から整えておきたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/cloud-accounting-setup.html"><span class="tag">実績</span><h3>会計クラウドの初期設定と連携</h3><p>EC モール別の補助科目と二重計上しない移行</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/cashflow-sheet-from-cashbook.html"><span class="tag">コラム</span><h3>出納帳から日繰りの資金繰り表を作る</h3><p>科目の対応表・予定と実績・残高の差異チェック</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>請求書の保存や資金繰り表など毎月の手作業を仕組みに</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE と GAS で予約の受付からリマインドまでを自動にする方法｜Form Flow Work</title>
+<meta name="description" content="Google フォームで予約を受け付け、スプレッドシートに記録し、LINE で受付の確認と前日のリマインドを送る仕組みを、順を追って説明します。フォームと LINE の友だちをひも付ける方法、通数の考え方、キャンセルの扱い、作るときの注意点もまとめました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/line-reservation-auto.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="LINE と GAS で予約の受付からリマインドまでを自動にする方法｜Form Flow Work">
+<meta property="og:description" content="Google フォームで予約を受け付け、スプレッドシートに記録し、LINE で受付の確認と前日のリマインドを送る仕組みを、順を追って説明します。フォームと LINE の友だちをひも付ける方法、通数の考え方、キャンセルの扱い、作るときの注意点もまとめました。">
+<meta property="og:url" content="https://formflowwork.com/column/line-reservation-auto.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "LINE と GAS で予約の受付からリマインドまでを自動にする方法"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "LINE と GAS で予約の受付からリマインドまでを自動にする方法", "description": "Google フォームで予約を受け付け、スプレッドシートに記録し、LINE で受付の確認と前日のリマインドを送る仕組みを、順を追って説明します。フォームと LINE の友だちをひも付ける方法、通数の考え方、キャンセルの扱い、作るときの注意点もまとめました。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-reservation-auto.html", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "予約システムを契約せずに作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "Google フォーム・スプレッドシート・GAS と LINE 公式アカウントの組み合わせで、受付・記録・確認・リマインドまでは作れます。空き枠の自動表示や決済など、予約システムが得意な機能が必要な場合は、専用のサービスを使うほうが合うこともあります。"}}, {"@type": "Question", "name": "リマインドは何時に送るのがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "お客様が予定を確認しやすく、変更の連絡もしやすい時間が向いています。前日の夕方などがよく使われますが、営業時間内に変更の連絡を受けられる時間にしておくと、対応もしやすくなります。"}}, {"@type": "Question", "name": "予約の重なりも防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "フォームだけでは、同じ時間に複数の申し込みが入ることは防げません。最初は「希望を受け付けて、確定は人が連絡する」形にし、重なりを人が確かめる運用にしておくと安全です。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">LINE と GAS で予約の受付からリマインドまでを自動にする方法</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">LINE 公式アカウント</span>
+    <h1>LINE と GAS で<wbr>予約の受付から<wbr>リマインドまでを<wbr>自動にする</h1>
+    <p class="lead">電話での予約受付、手書きの予約表、前日の確認の電話。予約まわりの作業は、LINE と Google のフォーム・スプレッドシート、GAS を組み合わせると、かなりの部分を自動にできます。ただし、組み立て方にはいくつか押さえどころがあります。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<nav class="toc"><b>この記事の内容</b><ol>
+<li><a href="#flow">自動にできる範囲</a></li>
+<li><a href="#form">予約フォームを作る</a></li>
+<li><a href="#link">フォームと LINE の友だちをひも付ける</a></li>
+<li><a href="#confirm">受付の確認を送る</a></li>
+<li><a href="#remind">前日のリマインドを送る</a></li>
+<li><a href="#cancel">キャンセル・変更の扱い</a></li>
+<li><a href="#care">作るときの注意点</a></li>
+</ol></nav>
+
+<h2 id="flow">自動にできる範囲</h2>
+<p>手作業の予約管理では、次のようなことが起きがちです。</p>
+<ul>
+<li>電話と手帳の内容が食い違い、予約が重なる</li>
+<li>前日の確認の電話に時間がかかる</li>
+<li>夜間や休日に届いた予約の希望に、翌日まで気づかない</li>
+</ul>
+<p>LINE と GAS を組み合わせると、次の流れを自動にできます。</p>
+<ol>
+<li>LINE のリッチメニューから予約フォームを開いてもらう</li>
+<li>フォームの回答がスプレッドシートに記録される</li>
+<li>GAS が LINE で「受け付けました」と確認を送る</li>
+<li>前日の決まった時刻に、GAS が翌日の予約がある方へリマインドを送る</li>
+</ol>
+<p>予約を確定させるかどうかの判断（空き状況の確認など）は、最初は人が行う形にしておくと安全です。</p>
+
+<h2 id="form">予約フォームを作る</h2>
+<p>予約フォームは Google フォームで作れます。項目は、運用に必要な最小限にします。</p>
+<ul>
+<li>お名前（必須）</li>
+<li>連絡先（必須）</li>
+<li>希望の日時（第1・第2希望）</li>
+<li>希望のメニュー</li>
+<li>気になること・伝えておきたいこと（任意）</li>
+</ul>
+<p>回答はスプレッドシートに自動でたまります。シートに「確定日時」「状態（受付・確定・キャンセル）」の列を足しておくと、GAS がリマインドを送るときの基準になります。</p>
+
+<h2 id="link">フォームと LINE の友だちをひも付ける</h2>
+<p>ここが一番の押さえどころです。Google フォームの回答だけでは、<strong>回答した人がどの LINE の友だちなのかが分かりません</strong>。GAS から LINE でメッセージを送るには、その人のユーザー ID（LINE が割り当てる識別用の番号）が必要です。</p>
+<p>ひも付け方の一つは、次の流れです。</p>
+<ol>
+<li>リッチメニューの「予約する」ボタンで「予約」という言葉を送ってもらう</li>
+<li>Webhook でそれを受け取った GAS が、その人のユーザー ID をあらかじめ入れたフォームの URL を返信する（Google フォームの「事前入力した URL」を使います）</li>
+<li>フォームの回答に ID が残るので、GAS はその ID 宛てに確認やリマインドを送れる</li>
+</ol>
+<p>ID を入れる欄は、お客様が書き換えないよう説明を添えておきます。こうした仕組みには Messaging API と Webhook の設定が必要です。考え方は <a href="/column/line-webhook-gas.html">Webhook の記事</a>で説明しています。</p>
+
+<h2 id="confirm">受付の確認を送る</h2>
+<p>フォームに回答が届いたら、GAS が LINE で受付の確認を送ります。</p>
+<ul>
+<li>「〇〇様、ご予約の希望を受け付けました」</li>
+<li>「ご希望の日時：〇月〇日（〇）〇時」</li>
+<li>「確定しましたら、あらためてご連絡します」</li>
+<li>「変更・キャンセルは、この LINE からご連絡ください」</li>
+</ul>
+<p>夜にフォームを送ったお客様にも、すぐに受付の確認が届くので、「ちゃんと届いたかな」という不安を減らせます。同時に、担当者にもメールなどで知らせておくと、確認漏れを防げます。</p>
+
+<h2 id="remind">前日のリマインドを送る</h2>
+<p>GAS には、毎日決まった時刻に処理を動かす仕組み（時間主導型のトリガー）があります。これを使い、たとえば毎日夕方にスプレッドシートを見て、翌日に確定した予約がある方へリマインドを送ります。</p>
+<ul>
+<li>予約の日時</li>
+<li>場所や駐車場の案内</li>
+<li>持ち物や、事前にお願いしたいこと</li>
+<li>変更・キャンセルの連絡先と期限</li>
+</ul>
+<p>リマインドがあると、お客様がうっかり忘れることを防ぎやすくなり、来られない場合も前もって連絡をもらいやすくなります。</p>
+<p class="note warn"><b>通数を使います</b>受付の確認やリマインドのように、GAS から時間をおいて送るメッセージ（Push）は、LINE 公式アカウントの通数に数えます。月額0円のプランは月200通までなので、予約の件数が多い場合は、月に何通になるかを見積もってプランを考えます。</p>
+
+<h2 id="cancel">キャンセル・変更の扱い</h2>
+<p>キャンセルや日時の変更は、最初は LINE のチャットで受け付け、担当者がスプレッドシートの状態を直す、という運用で十分です。慣れてきたら、変更用のフォームを用意したり、GAS で状態を更新したりする方法も考えられます。</p>
+<p>大切なのは、連絡の窓口を一つにまとめることです。電話・メール・LINE・SNS のメッセージと窓口が分かれていると、見落としが起きやすくなります。「変更・キャンセルは LINE から」と決めて、案内をそろえておきます。</p>
+
+<h2 id="care">作るときの注意点</h2>
+<ul>
+<li><strong>まず確認だけする仕組みから</strong>：最初はリマインドを実際には送らず、送る予定の一覧をシートに書き出して確かめると安全です。</li>
+<li><strong>止まったときに気づける</strong>：エラーが起きたら担当者にメールが届くようにします。</li>
+<li><strong>個人情報の扱い</strong>：予約のシートを見られる人を限り、LINE で送る内容は日時や案内にとどめます。</li>
+<li><strong>手順書を残す</strong>：トリガーの設定、トークンの保管場所、シートの列の意味を書き残します。</li>
+</ul>
+
+<h2>予約のシートの列の例</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>列</th><th>内容</th><th>入るタイミング</th></tr></thead>
+<tbody>
+<tr><td>受付日時</td><td>フォームが送られた日時</td><td>自動</td></tr>
+<tr><td>LINE の ID</td><td>事前入力した URL から入る識別用の番号</td><td>自動</td></tr>
+<tr><td>お名前・連絡先</td><td>フォームの入力内容</td><td>自動</td></tr>
+<tr><td>希望日時</td><td>第1・第2希望</td><td>自動</td></tr>
+<tr><td>確定日時</td><td>空きを確かめて決めた日時</td><td>人が入力</td></tr>
+<tr><td>状態</td><td>受付・確定・キャンセル</td><td>人が入力</td></tr>
+<tr><td>リマインド送信日時</td><td>リマインドを送った日時</td><td>GAS が記入</td></tr>
+</tbody></table></div>
+<p>「リマインド送信日時」を GAS が書き込むようにしておくと、同じ方に二重に送ることを防げ、送ったかどうかも後から確かめられます。</p>
+
+<h2>前日リマインドの処理の流れ</h2>
+<ol>
+<li>毎日決まった時刻に GAS が動く</li>
+<li>シートから「状態が確定」で「確定日時が明日」で「リマインド送信日時が空」の行を探す</li>
+<li>その行の LINE の ID 宛てに、リマインドを送る</li>
+<li>送った日時を「リマインド送信日時」に書き込む</li>
+<li>途中でエラーが起きたら、担当者にメールで知らせる</li>
+</ol>
+
+<h2>よくある質問</h2>
+<h3>予約システムを契約せずに作れますか？</h3>
+<p>Google フォーム・スプレッドシート・GAS と LINE 公式アカウントの組み合わせで、受付・記録・確認・リマインドまでは作れます。空き枠の自動表示や決済など、予約システムが得意な機能が必要な場合は、専用のサービスを使うほうが合うこともあります。</p>
+<h3>リマインドは何時に送るのがよいですか？</h3>
+<p>お客様が予定を確認しやすく、変更の連絡もしやすい時間が向いています。前日の夕方などがよく使われますが、営業時間内に変更の連絡を受けられる時間にしておくと、対応もしやすくなります。</p>
+<h3>予約の重なりも防げますか？</h3>
+<p>フォームだけでは、同じ時間に複数の申し込みが入ることは防げません。最初は「希望を受け付けて、確定は人が連絡する」形にし、重なりを人が確かめる運用にしておくと安全です。</p>
+
+<h2>まとめ</h2>
+<p>導入は、次の順番が進めやすいでしょう。</p>
+<ol>
+<li>Google フォームで予約フォームを作り、リッチメニューに置く</li>
+<li>フォームと LINE の友だちをひも付ける仕組みを作る</li>
+<li>受付の確認を自動で送る</li>
+<li>前日のリマインドを自動で送る</li>
+</ol>
+<p>1と3だけでも、予約受付の手間はかなり減ります。Form Flow Work では、予約のリマインドを含む LINE の構築もお受けしています。内容は <a href="/services/line.html">LINE 公式アカウントの構築</a>のページをご覧ください。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>予約の流れを LINE で整えたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-webhook-gas.html"><span class="tag">LINE コラム</span><h3>Webhook とは何か——LINE と GAS をつなぐ仕組み</h3><p>LINE で起きたことを GAS が受け取る流れを、専門用語を減らして説明します。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-gas-automation-guide.html"><span class="tag">LINE コラム</span><h3>LINE と GAS でできること・できないこと</h3><p>GAS で作れる自動化の範囲と、無料枠の上限・準備するものを整理します。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/line.html"><span class="tag">サービス</span><h3>LINE 公式アカウントの構築</h3><p>リッチメニュー・自動返信・フォーム連携を、GAS とスプレッドシートで組み立てます。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

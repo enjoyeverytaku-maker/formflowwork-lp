@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAS の変更履歴を残して元に戻す方法（版の管理・clasp と Git・Apps Script API）｜Form Flow Work</title>
+<meta name="description" content="Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディタの「版」とプロジェクト履歴、clasp と Git での管理、Apps Script API でソースを定期的に保存するサンプルコード、社内の運用ルールまで。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/gas-change-history-restore.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="GAS の変更履歴を残して元に戻す方法（版の管理・clasp と Git・Apps Script API）｜Form Flow Work">
+<meta property="og:description" content="Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディタの「版」とプロジェクト履歴、clasp と Git での管理、Apps Script API でソースを定期的に保存するサンプルコード、社内の運用ルールまで。">
+<meta property="og:url" content="https://formflowwork.com/column/gas-change-history-restore.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"GAS の変更履歴を残して戻せるようにする"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の変更履歴を残して、元に戻せるようにする", "description": "Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディタの「版」とプロジェクト履歴、clasp と Git での管理、Apps Script API でソースを定期的に保存するサンプルコード、社内の運用ルールまで。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-change-history-restore.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">GAS の変更履歴を残して戻せるようにする</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">GAS・保守</span>
+    <h1>GAS の変更履歴を残して、<wbr>元に戻せるようにする</h1>
+    <p class="lead">業務で使っている GAS を直したいのに、壊したら戻せないのが怖くて手を付けられない。そんな状態は、変更前の状態を残す仕組みがあれば解消できます。GAS で使える方法を、手軽なものから順に紹介します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#why">GAS は「保存したら上書き」</a></li>
+        <li><a href="#versions">方法1：エディタの版とプロジェクト履歴</a></li>
+        <li><a href="#clasp">方法2：clasp と Git で管理する</a></li>
+        <li><a href="#api">方法3：Apps Script API でソースを定期保存する</a></li>
+        <li><a href="#rules">どの方法でも決めておく運用ルール</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why">GAS は「保存したら上書き」</h2>
+    <p>Google Apps Script のエディタで保存ボタンを押すと、その時点のコードで上書きされます。スプレッドシートのような細かな変更履歴を、エディタの中でさかのぼって見ることはできません。保存した直後から、トリガーで動いている処理も新しいコードで動きます。</p>
+    <p>そのため、業務で使っている GAS を直すときには「直したら動かなくなった、でも前のコードがどれだったか分からない」という事態が起こり得ます。これが怖くて、誰も手を入れられないまま古い GAS が使われ続ける、という現場は少なくありません。</p>
+    <p>対策は、<strong>変更の前の状態を、後から取り出せる場所に残しておく</strong>ことです。GAS で使える方法は大きく3つあります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>方法</th><th>手軽さ</th><th>向いている場面</th></tr></thead>
+        <tbody>
+          <tr><td>エディタの版とプロジェクト履歴</td><td>追加の準備なし</td><td>GAS が少なく、直す人も少ない</td></tr>
+          <tr><td>clasp と Git</td><td>パソコンでの準備が必要</td><td>開発に慣れた人が保守する</td></tr>
+          <tr><td>Apps Script API で定期保存</td><td>初回の設定が必要</td><td>GAS が多く、直す人が複数いる</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="versions">方法1：エディタの版とプロジェクト履歴</h2>
+    <p>GAS には「版（バージョン）」という仕組みがあります。版は、その時点のコードを固定した写しで、一度作ると変更できません。新しいデプロイを作ったときに自動で作られるほか、［デプロイ］→［デプロイを管理］から既存のデプロイを編集し、「新バージョン」を選んでデプロイしたときにも作られます。1つのプロジェクトに作れる版は200までです。</p>
+    <p>作った版は、エディタ左側の「プロジェクト履歴」から選んで中身を見られます。変更箇所を強調する切り替え（英語表示では Highlight changes）をオンにすると、今のコードと比べてどのファイルが追加・削除・変更されたかも分かります。</p>
+    <p>ただし、版から自動で元に戻すボタンはありません。戻したいときは、プロジェクト履歴で古い版を開き、コードをコピーして、エディタの同じファイルに貼り付けて保存します。</p>
+    <div class="note"><b>版を「セーブポイント」として使う</b>Web アプリとして公開していない GAS でも、直す前にデプロイを作って版を残しておけば、変更前の状態をプロジェクト履歴から取り出せます。版の説明欄に「何を直す前か」を書いておくと、後から探しやすくなります。種類は、外部に公開されない「ライブラリ」を選ぶのが無難です。</div>
+    <p>手軽な反面、版を作るのを忘れれば何も残りません。また、Web アプリやライブラリとして公開している GAS では、デプロイの作り方によって利用者が使う版が変わるため、版の作り方を誤ると本番の動きまで変わってしまいます。この場合は担当者の間で手順を決めておく必要があります。</p>
+
+    <h2 id="clasp">方法2：clasp と Git で管理する</h2>
+    <p>clasp は、Google が用意している、GAS をパソコンのコマンドラインから扱うための道具です。GAS のコードをパソコンに取り出し（pull）、パソコンで直したコードを GAS に送る（push）ことができます。パソコンに取り出したコードを Git（変更履歴を記録する道具）で管理すれば、変更のたびに「いつ、誰が、何を、なぜ」変えたかが残り、どの時点にでも戻せます。</p>
+    <p>準備と基本の流れは次のとおりです。</p>
+<pre><code># 1. Node.js を入れたうえで clasp を入れる
+npm install -g @google/clasp
+
+# 2. Google アカウントでログインする
+#    （事前に https://script.google.com/home/usersettings で Google Apps Script API をオンにしておく）
+clasp login
+
+# 3. 既存の GAS をパソコンに取り出す（スクリプトIDはエディタの［プロジェクトの設定］にある）
+clasp clone スクリプトID
+
+# 4. Git で履歴を取り始める
+git init
+git add .
+git commit -m "引き継ぎ時点のコード"
+
+# 5. 直したら、記録してから GAS に送る
+git add .
+git commit -m "締め日の判定を月末営業日に変更"
+clasp push
+
+# 6. エディタ側で誰かが直した分をパソコンに取り込む
+clasp pull</code></pre>
+    <p>注意したいのは、<code>clasp push</code> は GAS 側のコードをパソコンの内容で上書きすることです。エディタで直接直した人がいると、その変更が消えます。clasp で管理すると決めたら、「エディタで直さない」「直す前に必ず <code>clasp pull</code> する」をルールにしてください。また、<code>clasp login</code> で作られる認証情報のファイルは、Git の記録や共有のフォルダに含めないようにします。</p>
+    <p>clasp と Git は、変更の記録として最も確実な方法ですが、使う人にコマンドラインの知識が必要です。経理や総務の担当者が GAS を直す現場では、次の方法3のほうが合うことが多いです。</p>
+
+    <h2 id="api">方法3：Apps Script API でソースを定期保存する</h2>
+    <p>Apps Script API の <code>projects.getContent</code> を使うと、GAS のプロジェクトのコード一式を取り出せます。これを定期的に実行して Google ドライブに保存しておけば、誰がエディタで直しても、変更前のコードが日付付きで残ります。</p>
+    <p>次のコードは、台帳に書いた GAS（スクリプトID）のコードを1日1回取り出し、前回から変わっていたときだけ、ドライブのフォルダに日時付きの JSON ファイルとして保存します。変わったかどうかは、コードの中身から計算した値（ハッシュ値）をスクリプトプロパティに覚えておいて比べます。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const TARGET_SCRIPT_IDS = [
+  'ここに保存したいGASのスクリプトIDを1つずつ書く',
+];
+const BACKUP_FOLDER_ID = 'ここに保存先フォルダのIDを貼り付け';
+const TIME_ZONE = 'Asia/Tokyo';
+
+// トリガーから1日1回呼ばれる本体
+function backupScripts() {
+  const folder = DriveApp.getFolderById(BACKUP_FOLDER_ID);
+  const props = PropertiesService.getScriptProperties();
+  const stamp = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyyMMdd_HHmm');
+
+  for (const scriptId of TARGET_SCRIPT_IDS) {
+    const response = UrlFetchApp.fetch('https://script.googleapis.com/v1/projects/' + scriptId + '/content', {
+      headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+      muteHttpExceptions: true,
+    });
+    if (response.getResponseCode() !== 200) {
+      console.error(scriptId + ' を取得できませんでした：' + response.getResponseCode() + ' ' + response.getContentText());
+      continue;
+    }
+
+    // ファイル名とコードだけを取り出して、比べやすい形にする
+    const files = JSON.parse(response.getContentText()).files.map(function (file) {
+      return { name: file.name, type: file.type, source: file.source };
+    });
+    const body = JSON.stringify(files, null, 2);
+    const hash = Utilities.base64Encode(
+      Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, body, Utilities.Charset.UTF_8)
+    );
+
+    const key = 'hash_' + scriptId;
+    if (props.getProperty(key) === hash) {
+      console.log(scriptId + ' は前回から変更なし');
+      continue;
+    }
+    folder.createFile(scriptId + '_' + stamp + '.json', body, MimeType.PLAIN_TEXT);
+    props.setProperty(key, hash);
+    console.log(scriptId + ' を保存しました');
+  }
+}
+
+// 毎日1回（朝6時台）のトリガーを作る（最初に1回だけ手で実行する）
+function createTrigger() {
+  const exists = ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === 'backupScripts';
+  });
+  if (exists) {
+    console.log('トリガーはすでにあります');
+    return;
+  }
+  ScriptApp.newTrigger('backupScripts').timeBased().everyDays(1).atHour(6).create();
+  console.log('毎日のトリガーを作りました');
+}</code></pre>
+    <p>このコードは、API を呼ぶための権限をマニフェスト（<code>appsscript.json</code>）に書く必要があります。エディタの［プロジェクトの設定］で「appsscript.json マニフェスト ファイルをエディタで表示する」をオンにし、次のように <code>oauthScopes</code> を足します。</p>
+<pre><code>{
+  "timeZone": "Asia/Tokyo",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "STACKDRIVER",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/script.projects.readonly",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/drive"
+  ]
+}</code></pre>
+    <h3>設置手順</h3>
+    <ol>
+      <li>保存先のフォルダを Google ドライブに作り、フォルダIDを控えます。</li>
+      <li>実行するアカウントで <code>https://script.google.com/home/usersettings</code> を開き、Google Apps Script API をオンにします。</li>
+      <li>新しい GAS のプロジェクトを作ってコードを貼り、先頭の定数を書き換えます。対象の GAS のスクリプトIDは、それぞれのエディタの［プロジェクトの設定］にあります。</li>
+      <li>マニフェストに <code>oauthScopes</code> を足して保存し、<code>backupScripts</code> を手で実行して権限を許可します。フォルダに JSON ファイルができれば成功です。</li>
+      <li><code>createTrigger</code> を1回実行して、毎日のトリガーを作ります。</li>
+    </ol>
+    <div class="note warn"><b>うまく取得できないとき</b>実行するアカウントが、対象の GAS を閲覧できる権限を持っている必要があります。403 などのエラーが返る場合は、①ユーザー設定で Apps Script API がオンになっているか、②対象の GAS が共有されているかを確認してください。それでも取得できない場合は、この GAS を標準の Google Cloud プロジェクトに紐づけ、そのプロジェクトで Apps Script API を有効にすると解決することがあります（組織の設定によって必要かどうかが変わります）。</div>
+    <p>戻すときは、保存した JSON から該当ファイルの <code>source</code> の中身を取り出して、エディタに貼り付けます。差分を画面で確かめたり、承認を経てから戻したりする仕組みまで作ると、エンジニアでない担当者でも変更を管理できるようになります。</p>
+
+    <h2 id="rules">どの方法でも決めておく運用ルール</h2>
+    <p>道具を入れても、使い方が決まっていなければ履歴は残りません。次の4つを、GAS を直す人の間で決めておきます。</p>
+    <ul>
+      <li><strong>直す前に残す：</strong>版を作る、<code>clasp pull</code> してコミットする、保存の処理を手で1回動かす、のどれかを必ず先にやる</li>
+      <li><strong>何を直したかを書く：</strong>版の説明、コミットのメッセージ、台帳などに「何を・なぜ」を一行で残す</li>
+      <li><strong>本番の前に試す：</strong>テスト用のスプレッドシートのコピーで動かしてから、本番に反映する</li>
+      <li><strong>戻し方を書いておく：</strong>どの方法で、どこから前のコードを取り出し、どう戻すかを手順書にしておく</li>
+    </ul>
+    <p>あわせて、どの GAS がどこにあり、誰がオーナーで、何のトリガーで動いているかを一覧にしておくと、変更の管理と引き継ぎの両方が楽になります。引き継ぎの観点は「<a href="/column/gas-handover-checklist.html">前任者が作った GAS を引き継ぐときのチェックリスト</a>」で詳しく説明しています。</p>
+    <p>ソースの取得・差分表示・セーブ・ワンクリックでの復元・変更の承認をブラウザだけでできる仕組みを、お客様の Google Cloud 上に作った事例を「<a href="/cases/gas-savepoint.html">GAS の変更を「セーブ」して戻せる仕組み</a>」で紹介しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>社内の GAS を安心して直せるよう、変更の管理を整えたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/gas-savepoint.html"><span class="tag">実績</span><h3>GAS の変更を「セーブ」して戻せる仕組み</h3><p>差分の確認・セーブ・復元をブラウザだけで</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-handover-checklist.html"><span class="tag">コラム</span><h3>前任者の GAS を引き継ぐときのチェックリスト</h3><p>トリガーの持ち主・プロパティ・権限・実行ログ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

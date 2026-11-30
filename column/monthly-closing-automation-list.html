@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月次決算で自動化しやすい作業・しにくい作業の見分け方（証憑回収・明細取り込み・照合・資料作成）｜Form Flow Work</title>
+<meta name="description" content="月次決算の作業を、自動化しやすいものと人が残るものに分ける考え方を経理実務の視点で解説。証憑の回収、明細の取り込み、仕訳、照合、月次の決算整理、資料作成ごとの見立てと、見分けるための4つの問い、手を付ける順番をまとめます。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/monthly-closing-automation-list.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="月次決算で自動化しやすい作業・しにくい作業の見分け方（証憑回収・明細取り込み・照合・資料作成）｜Form Flow Work">
+<meta property="og:description" content="月次決算の作業を、自動化しやすいものと人が残るものに分ける考え方を経理実務の視点で解説。証憑の回収、明細の取り込み、仕訳、照合、月次の決算整理、資料作成ごとの見立てと、見分けるための4つの問い、手を付ける順番をまとめます。">
+<meta property="og:url" content="https://formflowwork.com/column/monthly-closing-automation-list.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"月次決算で自動化しやすい作業・しにくい作業"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "月次決算の作業を、自動にしやすいものとしにくいものに分ける", "description": "月次決算の作業を、自動化しやすいものと人が残るものに分ける考え方を経理実務の視点で解説。証憑の回収、明細の取り込み、仕訳、照合、月次の決算整理、資料作成ごとの見立てと、見分けるための4つの問い、手を付ける順番をまとめます。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/monthly-closing-automation-list.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">月次決算で自動化しやすい作業・しにくい作業</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">経理実務</span>
+    <h1>月次決算の作業を、<wbr>自動にしやすいものと<wbr>しにくいものに分ける</h1>
+    <p class="lead">月次決算を早くしたいとき、どの作業から仕組みにするかで結果が大きく変わります。手順を言葉にできる作業は自動にしやすく、判断や相手の返事を待つ作業は人が残ります。締めの作業を書き出して、向き不向きを見分ける方法を順に説明します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#why">全部を自動にしようとしない</a></li>
+        <li><a href="#list">まず月次の作業を書き出す</a></li>
+        <li><a href="#test">見分けるための4つの問い</a></li>
+        <li><a href="#each">作業ごとの見立て</a></li>
+        <li><a href="#hard">自動にしにくい作業の共通点</a></li>
+        <li><a href="#order">手を付ける順番</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why">全部を自動にしようとしない</h2>
+    <p>月次決算を早くしたい、担当者の負担を減らしたい。そう考えて自動化を検討すると、つい「月次決算そのもの」を自動にする方法を探しがちです。ですが、月次決算は性質の違う作業の集まりです。決まった場所から決まった形のデータを取ってくる作業もあれば、取引の中身を見て処理を決める作業もあります。</p>
+    <p>前者は仕組みに置き換えやすく、後者は人が判断するしかありません。この二つを分けずに「まとめて自動に」しようとすると、例外の多い作業に時間を取られて、効果の出やすい作業まで手が回らなくなります。</p>
+    <p>この記事では、税理士法人で法人の記帳・決算・申告を担当し、いまは事業会社で月次決算に関わっている立場から、自動にしやすい作業としにくい作業の見分け方をまとめます。特定の会計ソフトの操作ではなく、作業の性質に注目した考え方です。</p>
+
+    <h2 id="list">まず月次の作業を書き出す</h2>
+    <p>最初にやることは、締めの作業を順番に書き出すことです。担当者の頭の中にある手順を、一行ずつ表にします。会社によって違いはありますが、おおむね次のような流れになります。</p>
+    <ol>
+      <li><strong>証憑の回収：</strong>請求書・領収書・経費精算の申請を集める</li>
+      <li><strong>明細の取り込み：</strong>銀行口座・クレジットカード・EC モールなどの明細を会計ソフトに入れる</li>
+      <li><strong>仕訳：</strong>取り込んだ明細や証憑から仕訳を起こす</li>
+      <li><strong>照合：</strong>預金残高、売掛金・買掛金の残高、未払金などを突き合わせる</li>
+      <li><strong>月次の決算整理：</strong>前払費用・未払費用、減価償却費など、月割りで計上するものを入れる</li>
+      <li><strong>資料作成：</strong>試算表から月次の報告資料や部門別の表を作る</li>
+      <li><strong>確認と報告：</strong>前月や予算と比べて、大きく動いた数字の理由を確かめる</li>
+    </ol>
+    <p>書き出すときは、作業名だけでなく「どこから何を取ってきて、どこに入れるか」「毎月何件くらいあるか」「誰を待つ必要があるか」も一緒に書いておきます。この三つが、後で自動にできるかどうかを判断する材料になります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>作業</th><th>どこから → どこへ</th><th>件数（月）</th><th>待つ相手</th></tr></thead>
+        <tbody>
+          <tr><td>請求書の回収</td><td>メール・郵送 → 共有フォルダ</td><td>例：40件</td><td>取引先、各部署</td></tr>
+          <tr><td>カード明細の取り込み</td><td>カード会社のサイト → 会計ソフト</td><td>例：150行</td><td>なし</td></tr>
+          <tr><td>売掛金の消込</td><td>入金明細 → 請求一覧</td><td>例：60件</td><td>営業担当（不明入金）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>件数の欄は、自社の実際の数を入れてください。件数が多く、待つ相手がいない作業ほど、自動にしたときの効果が分かりやすくなります。</p>
+
+    <h2 id="test">見分けるための4つの問い</h2>
+    <p>書き出した作業の一つひとつに、次の4つの問いを当てていきます。</p>
+    <h3>1. 手順を言葉で書けるか</h3>
+    <p>「件名に『請求書』が入っていて PDF が付いていたら、宛先ごとのフォルダに保存する」のように、条件と処理を文章で書ける作業は自動にしやすい作業です。反対に、「中身を見て、内容に応じて科目を決める」「相手に事情を聞いてから処理を決める」といった作業は、条件を書き切れません。</p>
+    <h3>2. 入ってくるデータの形が毎月同じか</h3>
+    <p>銀行やカードの明細は、毎月同じ列の並びで出てきます。こうしたデータは扱いやすい一方、取引先ごとに様式が違う請求書 PDF から金額を読み取る作業は、形がそろわないため手間がかかります。形がそろわない場合は、そろえる工程（入力フォームを用意する、決まった様式で出してもらう）を先に考えます。</p>
+    <h3>3. 間違えたときに気づけるか</h3>
+    <p>自動にした処理が間違えたとき、それに気づける仕組みがあるかどうかは大事な判断材料です。預金の照合のように、最後に通帳残高と合うかどうかで確かめられる作業は、自動にしても安心して任せられます。気づく手段がない作業は、自動にする前に確認の手段を作る必要があります。</p>
+    <h3>4. 量と頻度が見合うか</h3>
+    <p>年に一度しかない作業や、月に数件しかない作業は、仕組みを作る手間と保守の手間のほうが大きくなりがちです。毎月必ず発生し、件数が多い作業から順に考えるのが基本です。</p>
+    <div class="note"><b>4つとも当てはまる作業から</b>手順を言葉で書けて、データの形がそろっていて、間違いに気づけて、量が多い。この4つがそろう作業が、最初に自動にする候補です。一つでも欠ける場合は、欠けている部分を先に整えるか、人の作業として残します。</div>
+
+    <h2 id="each">作業ごとの見立て</h2>
+    <p>月次の主な作業について、自動にしやすい部分と人が残る部分を整理すると、次のようになります。同じ作業の中でも、部分によって向き不向きが分かれる点に注目してください。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>作業</th><th>自動にしやすい部分</th><th>人が残る部分</th></tr></thead>
+        <tbody>
+          <tr><td>証憑の回収</td><td>メールで届く請求書 PDF の保存、申請フォームからの受け付け、未提出者へのリマインド</td><td>届いていない請求書の催促、紙で届いた証憑の扱い、内容の確認</td></tr>
+          <tr><td>明細の取り込み</td><td>銀行・カードの明細連携、CSV の形をそろえて取り込む作業</td><td>連携が切れていないかの確認、同じ明細を二重に取り込んでいないかの確認</td></tr>
+          <tr><td>仕訳</td><td>毎月同じ相手・同じ内容の取引（家賃、通信費、定額の利用料など）</td><td>初めての取引、内容によって科目が変わる取引、按分が必要な取引</td></tr>
+          <tr><td>照合</td><td>金額と日付が一致するものの突き合わせ、差額の一覧化</td><td>一致しなかったものの理由を調べること</td></tr>
+          <tr><td>月次の決算整理</td><td>金額が決まっている月割り計上（年払いの保険料の按分など）</td><td>見積もりが入るもの（賞与の見込みなど）、金額の妥当性の判断</td></tr>
+          <tr><td>資料作成</td><td>試算表からの転記、前月比・予算比の計算、グラフの更新</td><td>数字が動いた理由のコメント、経営者への説明</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>証憑の回収は「集める」と「確かめる」を分ける</h3>
+    <p>証憑の回収は、時間がかかるわりに自動にできる部分が限られる作業です。メールで届く請求書を所定のフォルダに保存するところまでは、Google Apps Script（GAS）などで自動にできます。具体的な作り方は「<a href="/column/gas-gmail-invoice-pdf-drive.html">GAS で Gmail の請求書 PDF をドライブへ自動保存する</a>」で紹介しています。</p>
+    <p>ただ、届いた請求書の金額が正しいか、発注した内容と合っているかを確かめるのは人の仕事です。また、メールで受け取った請求書は、電子帳簿保存法の「電子取引」としてデータのまま保存する決まりがあります。保存の仕方は「<a href="/column/dencho-invoice-pdf-storage.html">メールで届いた請求書 PDF を、電子帳簿保存法に沿って保存する</a>」にまとめました。</p>
+    <h3>照合は「一致したもの」を機械に任せる</h3>
+    <p>照合は、自動化の効果が出やすい作業です。入金明細と請求一覧を金額と日付で突き合わせると、多くの行は機械的に一致します。人が見るのは一致しなかった行だけ、という形にできれば、確認の時間はかなり減ります。</p>
+    <p>ここでの注意点は、<strong>「一致しなかったもの」を必ず一覧に残す</strong>ことです。振込手数料が差し引かれた入金、複数の請求をまとめた入金、名義が違う入金などは、機械では判断できません。こうした行を黙って飛ばす仕組みにすると、売掛金の残高がずれたまま何か月も気づかないことになります。</p>
+    <h3>資料作成は、形を固定してから</h3>
+    <p>月次の報告資料は、毎月同じ形で作るなら自動にしやすい作業です。ただし、報告先から「今月はこの数字も見たい」と言われるたびに形が変わる資料は、先に形を固めないと仕組みにしても使われなくなります。まず数か月は手で作り、毎月必ず見る数字が決まってから自動にするほうが、結果として早く進みます。</p>
+
+    <h2 id="hard">自動にしにくい作業の共通点</h2>
+    <p>自動にしにくい作業には、いくつか共通点があります。</p>
+    <ul>
+      <li><strong>判断が入る：</strong>科目の決定、按分の割合、見積もりの金額など、根拠を考えて決める作業</li>
+      <li><strong>例外が多い：</strong>取引先ごと、月ごとに扱いが変わり、ルールを書くたびに新しい例外が出てくる作業</li>
+      <li><strong>相手がいる：</strong>取引先や社内の他部署に確認・催促が必要で、返事を待つ作業</li>
+      <li><strong>税務の判断にかかわる：</strong>経費になるかどうか、消費税の区分など、誤ると申告に影響する判断</li>
+    </ul>
+    <p>こうした作業は無理に自動にせず、<strong>人が判断しやすいように材料をそろえる</strong>ことを目指します。たとえば、科目の判断が必要な取引だけを一覧にして担当者に回す、前月と同じ取引先・同じ金額なら前月の処理を候補として表示する、といった形です。判断そのものは人が行い、判断に必要な情報を集める部分だけを仕組みにします。</p>
+    <p>税務の判断にかかわる部分は、社内のルールとして決め、迷うものは顧問税理士に確認する流れにしておくのが安全です。仕組みが判断を代わりにする形にすると、誤りがあったときに誰も気づけません。</p>
+
+    <h2 id="order">手を付ける順番</h2>
+    <p>見分けができたら、次の順で進めるのがおすすめです。</p>
+    <ol>
+      <li><strong>締めの日程表を作る：</strong>どの作業が何日目に終わっていれば締まるかを書き、遅れやすい作業を特定する</li>
+      <li><strong>待ち時間の長い作業を先に動かす：</strong>証憑の回収のように相手を待つ作業は、リマインドや提出期限の明確化で前倒しする</li>
+      <li><strong>照合に差額の欄を作る：</strong>預金・売掛金の照合で、差額が一目で分かる表を用意する</li>
+      <li><strong>件数の多い定型作業を一つ自動にする：</strong>請求書の保存や明細の整形など、4つの問いに当てはまるものから一つだけ</li>
+      <li><strong>一か月回して、確認の手間を測る：</strong>自動にした結果を人が確かめる時間も含めて、本当に楽になったかを見る</li>
+    </ol>
+    <p>一度に複数を自動にすると、うまくいかなかったときにどこが原因か分からなくなります。一つずつ足し、毎月の締めで問題なく回ることを確かめてから次に進みます。</p>
+    <p>会計ソフト側の明細連携や科目の分け方を整えたい場合は「<a href="/column/cloud-accounting-setup-subaccounts.html">会計クラウドの導入で最初に決める勘定科目・補助科目</a>」、関数で済むか GAS を書くかで迷う場合は「<a href="/column/spreadsheet-vs-gas-vs-tool.html">関数・GAS・有料ツールのどれで解決するか</a>」もあわせてご覧ください。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>自社の月次の作業のうち、どこから仕組みにできるか一緒に整理したい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/dencho-invoice-pdf-storage.html"><span class="tag">コラム</span><h3>メールの請求書 PDF を電子帳簿保存法に沿って保存する</h3><p>検索と改ざん防止の要件、ファイル名とフォルダの付け方</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/spreadsheet-vs-gas-vs-tool.html"><span class="tag">コラム</span><h3>関数・GAS・有料ツールのどれで解決するか</h3><p>費用・保守・引き継ぎの観点で選ぶ目安</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>請求書の保存や資金繰り表など毎月の手作業を仕組みに</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小さな会社の経費精算・支払申請の承認フローの作り方（スプレッドシート・Slack／証憑の紐づけ・締め日）｜Form Flow Work</title>
+<meta name="description" content="小さな会社の経費精算・支払申請の承認フローを、スプレッドシートと Slack で回すときの設計を解説。申請の種類の分け方、承認者ごとの確認項目、申請IDによる証憑の紐づけ、電子取引の保存、締め日と支払日、申請台帳の列、作る前の確認表まで。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/expense-approval-flow-small-company.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="小さな会社の経費精算・支払申請の承認フローの作り方（スプレッドシート・Slack／証憑の紐づけ・締め日）｜Form Flow Work">
+<meta property="og:description" content="小さな会社の経費精算・支払申請の承認フローを、スプレッドシートと Slack で回すときの設計を解説。申請の種類の分け方、承認者ごとの確認項目、申請IDによる証憑の紐づけ、電子取引の保存、締め日と支払日、申請台帳の列、作る前の確認表まで。">
+<meta property="og:url" content="https://formflowwork.com/column/expense-approval-flow-small-company.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"小さな会社の経費精算・支払申請の承認フロー"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "小さな会社の経費精算・支払申請の承認フローを設計する", "description": "小さな会社の経費精算・支払申請の承認フローを、スプレッドシートと Slack で回すときの設計を解説。申請の種類の分け方、承認者ごとの確認項目、申請IDによる証憑の紐づけ、電子取引の保存、締め日と支払日、申請台帳の列、作る前の確認表まで。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/expense-approval-flow-small-company.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">小さな会社の経費精算・支払申請の承認フロー</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">ワークフロー</span>
+    <h1>小さな会社の経費精算・<wbr>支払申請の承認フローを設計する</h1>
+    <p class="lead">経費精算や支払の申請を、紙やチャットのやり取りで回していると、件数が増えたところで承認の記録や領収書の行方が分からなくなります。スプレッドシートと Slack で仕組みにする前に、誰が・いつ・何を確認するかを決めておくことを順にまとめます。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#why">小さな会社の承認フローで起きること</a></li>
+        <li><a href="#kinds">申請の種類を分ける</a></li>
+        <li><a href="#who">誰が・何を確認するかを分ける</a></li>
+        <li><a href="#evidence">証憑の紐づけ</a></li>
+        <li><a href="#deadline">締め日と支払日</a></li>
+        <li><a href="#build">スプレッドシートと Slack で組む形</a></li>
+        <li><a href="#start">始める前の確認表</a></li>
+      </ol>
+    </nav>
+
+    <p>社員が立て替えた経費の精算や、取引先への支払の申請。小さな会社では、紙の申請書や、チャットでの「これ払っておいてください」で回していることも多いと思います。人数が少ないうちはそれで回りますが、件数が増えると、承認したかどうか分からない、領収書がどれか分からない、締めに間に合わない、ということが起きはじめます。</p>
+    <p>この記事では、経費精算と支払申請の承認フローを、スプレッドシートと Slack で回す前提で、作る前に決めておくことをまとめます。ポイントは「誰が・いつ・何を確認するか」をはっきりさせることです。</p>
+
+    <h2 id="why">小さな会社の承認フローで起きること</h2>
+    <p>承認フローがあいまいなときに、経理の現場でよく起きるのは次のようなことです。</p>
+    <ul>
+      <li>上長は「承認した」つもりでも、記録がチャットに流れて後から探せない</li>
+      <li>承認者が内容を見ずに承認し、経理が科目や金額の誤りを見つけて差し戻す</li>
+      <li>申請と領収書が別々に届き、どの申請の領収書か分からない</li>
+      <li>締め日を過ぎた申請が後から出てきて、月次の数字が確定しない</li>
+      <li>同じ支払が二度申請され、二重に振り込みそうになる</li>
+    </ul>
+    <p>これらは、仕組みの機能が足りないというより、<strong>決めごとが決まっていない</strong>ことから起きます。ツールを作る前に、決めごとを先に整理します。</p>
+
+    <h2 id="kinds">申請の種類を分ける</h2>
+    <p>最初に、どんな申請を扱うかを分けます。小さな会社なら、まずは次の2つで十分なことが多いです。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>申請</th><th>中身</th><th>お金の流れ</th></tr></thead>
+        <tbody>
+          <tr><td>経費精算</td><td>社員が立て替えた交通費・消耗品費などを会社が払い戻す</td><td>会社 → 社員</td></tr>
+          <tr><td>支払申請</td><td>取引先からの請求書に基づいて、会社が取引先に支払う</td><td>会社 → 取引先</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>この2つは、確認することも支払の流れも違うので、申請の入口（フォーム）を分けておくと後が楽です。出張の事前申請や、一定額以上の購入の事前承認（稟議）が必要な会社は、それも別の種類として扱います。</p>
+    <p>申請の項目は、経理が仕訳を起こすのに必要なものから決めます。日付、金額、支払先、内容（何のための支出か）、部署やプロジェクト、領収書・請求書の添付。項目を増やしすぎると申請する人の負担になるので、仕訳と確認に使わない項目は入れません。</p>
+
+    <h2 id="who">誰が・何を確認するかを分ける</h2>
+    <p>承認フローでいちばん大事なのは、<strong>承認する人ごとに、何を確認するのかを決めておく</strong>ことです。全員が同じものを何となく見る形にすると、結局誰も見ていない、ということになりがちです。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>役割</th><th>確認すること</th><th>確認しなくてよいこと</th></tr></thead>
+        <tbody>
+          <tr><td>上長（一次承認）</td><td>業務に必要な支出か。金額が妥当か。事前の承認が必要なものは取れているか</td><td>科目、税区分</td></tr>
+          <tr><td>経理（確認）</td><td>証憑があるか。金額・日付・支払先が証憑と一致するか。科目・税区分。二重申請でないか</td><td>業務上の必要性の判断</td></tr>
+          <tr><td>決裁者（最終承認）</td><td>一定額以上の支出や、予算外の支出の可否</td><td>細かな記載の確認</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>小さな会社では、上長と決裁者が同じ人（社長）になることも多いでしょう。その場合でも、<strong>「業務の必要性を見る人」と「証憑と記載を見る人」を分ける</strong>ことは守ったほうが安全です。お金の支出を一人で申請・承認・支払まで完結できる形は、誤りにも不正にも気づけません。</p>
+    <p>金額によって承認の段階を変える場合は、境目の金額を決めて表にしておきます。「5万円以上は社長の承認」のように、誰が見ても判断がぶれない基準にします。</p>
+    <h3>差し戻しの扱い</h3>
+    <p>差し戻しのルールも決めておきます。差し戻されたら申請し直すのか、同じ申請を直して再提出するのか。どこまで直してよいのか。このあたりは「<a href="/column/slack-workflow-approval.html">Slack ワークフローで申請・承認を作る前に決めること</a>」で詳しく扱っています。</p>
+
+    <h2 id="evidence">証憑の紐づけ</h2>
+    <p>経理として一番困るのは、承認済みの申請に対応する領収書や請求書がどれか分からないことです。紐づけのやり方を決めておきます。</p>
+    <h3>申請IDを振る</h3>
+    <p>申請ごとに、重複しない番号（申請ID）を振ります。例として「EX-2026-11-0001」（経費精算）、「PY-2026-11-0001」（支払申請）のように、種類と年月と連番を組み合わせると、見ただけで何の申請か分かります。証憑のファイル名や、会計ソフトの仕訳の摘要にもこの番号を入れておけば、後から行き来できます。</p>
+    <h3>証憑の受け取り方を決める</h3>
+    <ul>
+      <li><strong>データで受け取った領収書・請求書：</strong>申請フォームから添付してもらい、決まったフォルダに申請IDを付けて保存する</li>
+      <li><strong>紙の領収書：</strong>原本の提出先と期限を決める。申請IDを書いた封筒や台紙に貼って提出してもらうなど</li>
+    </ul>
+    <p>メールやウェブサイトから受け取った領収書・請求書のデータは、電子帳簿保存法の「電子取引」にあたり、データのまま保存する必要があります。従業員が立て替えて受け取ったデータも、会社としての電子取引にあたるとされています（国税庁「電子帳簿保存法一問一答【電子取引関係】」問12）。保存の仕方は「<a href="/column/dencho-invoice-pdf-storage.html">メールで届いた請求書 PDF を、電子帳簿保存法に沿って保存する</a>」をご覧ください。紙の領収書をスキャンして原本を廃棄したい場合は、別の要件（スキャナ保存）があるため、顧問税理士に確認してから運用を決めてください。</p>
+    <h3>インボイスの確認</h3>
+    <p>消費税の仕入税額控除を受けるには、原則として、登録番号など必要な事項が記載された請求書等の保存が必要です。経理の確認項目に「登録番号の記載があるか」を入れておくと、後からまとめて確かめる手間が減ります。少額の取引などには経過措置や特例もあるため、自社でどう扱うかは顧問税理士にご確認ください。</p>
+
+    <h2 id="deadline">締め日と支払日</h2>
+    <p>締め日を決めないと、月次の数字がいつまでも確定しません。経費精算と支払申請のそれぞれについて、次の日付を決めます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>日付</th><th>経費精算の例</th><th>支払申請の例</th></tr></thead>
+        <tbody>
+          <tr><td>申請の締め日</td><td>翌月3営業日目まで</td><td>請求書を受け取ってから3営業日以内</td></tr>
+          <tr><td>承認の期限</td><td>締め日の翌営業日まで</td><td>支払日の5営業日前まで</td></tr>
+          <tr><td>支払日</td><td>給与と同時、または月1回の決まった日</td><td>取引先との契約で決まった日</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>表の日付は一例です。自社の月次決算の日程から逆算して決めてください。月次の締めを何日目に終えたいかが決まっていれば、申請の締め日はそこから自然に決まります。</p>
+    <p>締め日を過ぎた申請をどう扱うかも決めておきます。「翌月の精算に回す」と決めておけば、経理は締めた月を開け直さずに済みます。支払申請は、取引先への支払期日に関わるため、締め日を過ぎたものは経理に個別に連絡する、といった例外の扱いを決めておきます。</p>
+    <p>決めた日付は、申請の数日前に Slack でリマインドを送るようにすると、出し忘れが減ります。</p>
+
+    <h2 id="build">スプレッドシートと Slack で組む形</h2>
+    <p>決めごとが整理できたら、仕組みに落とします。有料の経費精算ツールを使わない場合、たとえば次のような形で組めます。</p>
+    <ol>
+      <li><strong>申請：</strong>Slack のワークフロー、または Google フォームから申請する。証憑のファイルも一緒に受け付ける</li>
+      <li><strong>記録：</strong>申請の内容をスプレッドシートの「申請台帳」に1行ずつ記録し、申請IDを振る</li>
+      <li><strong>承認：</strong>承認者に Slack で通知し、承認・差し戻しのボタンで回答してもらう。回答した人と日時を台帳に記録する</li>
+      <li><strong>経理の確認：</strong>経理が台帳で証憑・金額・科目を確認し、「確認済み」にする</li>
+      <li><strong>支払・計上：</strong>確認済みのものを支払の一覧にまとめ、振込や会計ソフトへの入力に使う</li>
+    </ol>
+    <p>申請台帳には、少なくとも次の列を用意しておきます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>列</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>申請ID・申請日時・申請者</td><td>申請の特定</td></tr>
+          <tr><td>日付・金額・支払先・内容</td><td>仕訳と確認</td></tr>
+          <tr><td>証憑のファイルへのリンク</td><td>証憑との紐づけ</td></tr>
+          <tr><td>状態（申請中・承認済み・差し戻し・確認済み・支払済み）</td><td>今どこにあるかの把握</td></tr>
+          <tr><td>承認者・承認日時、確認者・確認日時</td><td>誰がいつ見たかの記録</td></tr>
+          <tr><td>支払日・計上月</td><td>締めとの対応</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>台帳の「状態」の列を見れば、どの申請がどこで止まっているかが分かります。承認が止まっているものだけを抜き出して、毎朝承認者に知らせる、といった使い方もできます。</p>
+    <div class="note warn"><b>同じ申請を二度処理しない</b>Slack のワークフローやフォームから GAS で台帳に記録する仕組みでは、申請が集中したときに同じ申請を二重に記録したり、別の行を処理したりすることがあります。支払に関わる仕組みでは特に注意が必要です。原因と対策は「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」で説明しています。台帳の側でも、同じ支払先・同じ金額・同じ日付の申請があれば経理に知らせるようにしておくと、二重払いを防げます。</div>
+    <p>台帳の編集権限は、経理と管理者に絞ります。申請者や承認者が台帳を直接書き換えられると、承認の記録が意味をなさなくなります。</p>
+
+    <h2 id="start">始める前の確認表</h2>
+    <p>最後に、作る前に決めておくことを一覧にします。すべて埋まってから作り始めると、作り直しが少なくなります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>決めること</th><th>決めた内容</th></tr></thead>
+        <tbody>
+          <tr><td>扱う申請の種類と、それぞれの項目</td><td></td></tr>
+          <tr><td>承認の段階と、金額の境目</td><td></td></tr>
+          <tr><td>承認者ごとの確認項目</td><td></td></tr>
+          <tr><td>差し戻しの扱い</td><td></td></tr>
+          <tr><td>申請IDの付け方</td><td></td></tr>
+          <tr><td>証憑の受け取り方と保存先（データ・紙）</td><td></td></tr>
+          <tr><td>申請の締め日・承認の期限・支払日</td><td></td></tr>
+          <tr><td>締め日を過ぎた申請の扱い</td><td></td></tr>
+          <tr><td>台帳を編集できる人</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>この表を埋める過程で、社内のルールが実はあいまいだった、ということに気づくことも少なくありません。仕組みを作ることは、ルールを決め直すきっかけにもなります。部署ごとの申請・承認を共通の仕組みで回した事例は「<a href="/cases/approval-workflow-base.html">申請・承認ワークフローの基盤構築</a>」で紹介しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>経費精算や支払申請の流れを、自社のルールに合わせて仕組みにしたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/approval-workflow-base.html"><span class="tag">実績</span><h3>申請・承認ワークフローの基盤構築</h3><p>共通の申請フォームと申請IDで部署別の承認へ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/slack-workflow-approval.html"><span class="tag">コラム</span><h3>Slack で申請・承認の仕組みを作る前に決めること</h3><p>申請の種類・承認の段階・差し戻しのルール</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

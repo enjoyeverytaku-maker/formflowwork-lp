@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slackワークフローの重複処理・通知漏れを原因から直した事例｜Form Flow Work</title>
+<meta name="description" content="Slack の登録フォームとスプレッドシート・GAS で回していた案件登録で、登録が集中すると重複処理・通知漏れ・二重通知が起きていた事例。ログから原因を特定し、1分ごとに新しい行を確認する方式とロック・再試行で直しました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/cases/slack-workflow-duplicate.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="Slackワークフローの重複処理・通知漏れを原因から直した事例｜Form Flow Work">
+<meta property="og:description" content="Slack の登録フォームとスプレッドシート・GAS で回していた案件登録で、登録が集中すると重複処理・通知漏れ・二重通知が起きていた事例。ログから原因を特定し、1分ごとに新しい行を確認する方式とロック・再試行で直しました。">
+<meta property="og:url" content="https://formflowwork.com/cases/slack-workflow-duplicate.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://formflowwork.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "実績",
+   "item": "https://formflowwork.com/cases/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Slack ワークフローの重複処理・通知漏れを解決"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Slackワークフローの重複処理・通知漏れを原因から直した事例",
+ "description": "Slack の登録フォームとスプレッドシート・GAS で回していた案件登録で、登録が集中すると重複処理・通知漏れ・二重通知が起きていた事例。ログから原因を特定し、1分ごとに新しい行を確認する方式とロック・再試行で直しました。",
+ "datePublished": "2026-11-30",
+ "dateModified": "2026-11-30",
+ "author": {
+  "@type": "Person",
+  "name": "宇都宮 拓"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Form Flow Work",
+  "url": "https://formflowwork.com/"
+ },
+ "mainEntityOfPage": "https://formflowwork.com/cases/slack-workflow-duplicate.html",
+ "image": "https://formflowwork.com/images/ogp.png",
+ "inLanguage": "ja"
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/" aria-current="page">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/cases/">実績</a></li><li aria-current="page">Slack ワークフローの重複処理・通知漏れを解決</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">実績1｜社内ワークフロー</span>
+    <h1>Slack ワークフローの<wbr>重複処理・通知漏れを、<wbr>原因から直した事例</h1>
+    <p class="lead">案件の登録が重なった日に限って、同じ案件が二度処理される。通知が来ない、または二回来る。中堅企業の管理部門で起きていたこの不具合を、ログから原因を突き止めて仕組みごと直した事例です。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <figure class="hero-photo"><img src="/images/photo-1575909812264-6902b55846ad.jpg" alt="白いデスクのモニター"></figure>
+  </div>
+
+  <article class="narrow prose">
+<div class="table-scroll"><table>
+<tr><th>業種・部門</th><td>中堅企業・管理部門</td></tr>
+<tr><th>ご依頼の内容</th><td>Slack ワークフローで起きていた重複処理・通知漏れの原因調査と修正</td></tr>
+<tr><th>使った技術</th><td>Google Apps Script / Slack Workflow Builder / Slack API / kintone REST API（連携版）</td></tr>
+<tr><th>結果</th><td>応急処置を即日で本番反映。kintone 連携版の構築・テストまで行い、継続のご依頼につながりました</td></tr>
+</table></div>
+<nav class="toc" aria-label="このページの目次"><b>このページの内容</b><ol>
+<li><a href="#situation">どんな状況だったか</a></li>
+<li><a href="#cause">なぜ起きていたか・何を確かめたか</a></li>
+<li><a href="#solution">どう直したか</a></li>
+<li><a href="#result">結果</a></li>
+<li><a href="#checklist">似た状況の会社が確認するとよい点</a></li>
+<li><a href="#stack">使った技術</a></li>
+</ol></nav>
+
+<h2 id="situation">どんな状況だったか</h2>
+<p>この会社では、営業の方が Slack の登録フォームから案件を登録すると、その内容がスプレッドシートに1行追加され、Google Apps Script（GAS。Google のツールを自動で動かす仕組み）が帳票を作って担当者に Slack で知らせる、という流れで業務が回っていました。</p>
+<p>普段は問題なく動いていましたが、<strong>案件の登録が集中すると、同じ案件が重複して処理される</strong>ことがありました。あわせて、通知が届かない「通知漏れ」と、同じ通知が二回届く「二重通知」も起きていました。実際のデータを確かめると、数千件のうち100件を超える重複が見つかりました。</p>
+<p>こうした不具合は「毎回」ではなく「ときどき」起きるため、気づいた人が手で消したり、通知が来なかった案件を個別に確認したりして、その場をしのぎがちです。しのげてしまう分、原因に手が付かないまま件数だけが積み上がっていきます。</p>
+
+<h2 id="cause">なぜ起きていたか・何を確かめたか</h2>
+<p>最初に行ったのは、推測で直すのではなく、<strong>ログ（処理の記録）を分析すること</strong>でした。どの行がいつ処理され、どの通知がいつ送られたかを並べて見ていくと、重複や漏れは偶然ではなく、仕組みの作りから来ていることが分かりました。</p>
+<p>原因は、<strong>行が一度に追加されると、処理が本来とは別の行を読んでしまう構造</strong>にありました。元の仕組みは、スプレッドシートの「変更を待って反応する」方式で動いていました。この方式は、登録が1件ずつゆっくり来るあいだは正しく動きます。ところが、ほぼ同じタイミングで何行も追加されると、それぞれの処理が「自分が担当すべき行」を取り違え、ある行は二度処理され、ある行は誰にも処理されない、ということが起こります。重複・通知漏れ・二重通知の三つは、別々の不具合ではなく、同じ原因から出ていた症状でした。</p>
+<div class="note"><b>一般的な話として</b>「変更があったら動く」作りは手軽な反面、変更が同時に重なったときの順番や、どの行を対象にするかの決め方が弱点になりやすいものです。件数が少ないうちは表に出ず、利用が増えてから表に出てくるのが特徴です。</div>
+
+<h2 id="solution">どう直したか</h2>
+<p>直し方は二段階です。まず被害を止める応急処置を即日で本番に反映し、そのうえで仕組みの方式そのものを変えました。</p>
+<p>中心となる変更は、<strong>「変更を待って反応する」方式から「1分ごとに新しい行を見に行く」方式への切り替え</strong>です。直した後の流れは次のとおりです。</p>
+<ol>
+<li>Slack の登録フォームから案件を登録する</li>
+<li>スプレッドシートに1行追加される</li>
+<li>GAS が<strong>1分ごと</strong>に、まだ処理していない新しい行だけを確認する。同時に二つの処理が動かないようロック（鍵）をかけ、失敗した行は次の回に自動で再試行する</li>
+<li>テンプレートから帳票を作成し、帳票の URL と処理状況を行に記録する</li>
+<li>Slack で担当者に通知する</li>
+</ol>
+<p>処理状況を行ごとに記録しておくことで、「どの行が済んでいて、どの行がまだか」が表を見れば分かるようになります。失敗した行も、記録をもとに次の回で拾い直されます。</p>
+<p>また、同じ「案件ID＋取引先」の登録が来た場合は、処理を止めずに<strong>営業担当の方へ Slack の DM でお知らせする</strong>形にしました。本当に二重に登録されたのか、意図して登録し直したのかを、システムが勝手に決めず、登録した本人に確かめてもらう考え方です。</p>
+<p>あわせて、万一のときに元の状態へ戻せるよう<strong>切り戻し手順書</strong>も作成しました。動いている仕組みに手を入れるときは、戻し方が決まっていることが安心材料になります。</p>
+
+<h2 id="result">結果</h2>
+<p>応急処置を即日で本番反映しました。その後、kintone 連携版の構築・テストまで行い、継続のご依頼につながりました。</p>
+
+<h2 id="checklist">似た状況の会社が確認するとよい点</h2>
+<p>ここからは、この事例に限らない一般的な確認ポイントです。次のどれかに当てはまる場合、同じ種類の問題が隠れている可能性があります。</p>
+<ul>
+<li>登録や申請が「同じ時間帯に集中する」日がある（月末・締め日・朝一番など）</li>
+<li>重複や通知漏れが「ときどき」起き、そのたびに人が手で直している</li>
+<li>仕組みが「変更があったら動く」作りになっているか、作った人以外が説明できない</li>
+<li>どの行が処理済みで、どの行が未処理かを、表を見ただけで判別できない</li>
+<li>処理に失敗したとき、誰も気づかないまま終わってしまう</li>
+<li>重複を見つけたとき、自動で消すのか・人に知らせるのかが決まっていない</li>
+<li>修正した後に問題が出たら、元に戻す手順が用意されていない</li>
+</ul>
+<p>二重実行や重複処理の一般的な原因と対策は、コラム「<a href="/column/gas-duplicate-run-lock.html">GAS の二重実行・重複処理の原因と対策</a>」でも詳しく書いています。</p>
+
+<h3>当てはまったときの最初の一歩</h3>
+<p>まずは、重複や通知漏れが<strong>いつ起きたか</strong>を数件分メモしておくことをおすすめします。登録が集中した日や時間帯と重なっていれば、同時に動いたことが原因の候補になります。あわせて、仕組みがどのきっかけで動いているか（フォームの送信・表の変更・決まった時刻など）を確かめると、原因の見当が付けやすくなります。</p>
+<p>直すときは、いきなり作り替えるより、この事例のように<strong>被害を止める応急処置</strong>と<strong>方式の見直し</strong>を分けて考えると、業務を止めずに進められます。どちらの場合も、直す前の状態に戻す手順を先に用意しておくと安心です。</p>
+
+<h2 id="stack">使った技術</h2>
+<div class="table-scroll"><table>
+<tr><th>技術</th><th>この事例での役割</th></tr>
+<tr><td>Google Apps Script</td><td>1分ごとに新しい行を確認し、帳票の作成・処理状況の記録・再試行を行う</td></tr>
+<tr><td>Slack Workflow Builder</td><td>案件の登録フォーム</td></tr>
+<tr><td>Slack API</td><td>担当者への通知と、重複時の営業担当への DM</td></tr>
+<tr><td>kintone REST API</td><td>kintone 連携版で使用</td></tr>
+</table></div>
+<p class="note"><b>掲載について</b>守秘義務のため、社名・金額など特定につながる情報は伏せています。ここに書いている内容は、トップページの「実績」に載せている範囲のものです。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>「たまに重複する」「通知が来ないことがある」仕組みはありませんか</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認・通知の流れを Slack・kintone・スプレッドシートで仕組みにし、動いている仕組みの修正・保守もお受けします。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-duplicate-run-lock.html"><span class="tag">コラム</span><h3>GAS の二重実行・重複処理の原因と対策</h3><p>同じ処理が二度動く・重複して登録される原因と、ロックや処理済みの印で防ぐ方法をまとめています。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/slack-workflow-approval.html"><span class="tag">コラム</span><h3>Slack で申請・承認の仕組みを作る前に決めること</h3><p>Slack のワークフローで業務を回す前に、決めておくと後で困らない点を整理しています。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE 公式アカウントと GAS でできること・できないこと｜Form Flow Work</title>
+<meta name="description" content="LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリマインドなどを自動にできます。作れるものの例、向かないこと、準備するもの、無料枠の上限、作った後に気をつけることを整理しました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/line-gas-automation-guide.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="LINE 公式アカウントと GAS でできること・できないこと｜Form Flow Work">
+<meta property="og:description" content="LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリマインドなどを自動にできます。作れるものの例、向かないこと、準備するもの、無料枠の上限、作った後に気をつけることを整理しました。">
+<meta property="og:url" content="https://formflowwork.com/column/line-gas-automation-guide.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "LINE 公式アカウントと GAS でできること・できないこと"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "LINE 公式アカウントと GAS でできること・できないこと", "description": "LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリマインドなどを自動にできます。作れるものの例、向かないこと、準備するもの、無料枠の上限、作った後に気をつけることを整理しました。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-gas-automation-guide.html", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "プログラミングの経験がなくても GAS は使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "決まったものを手順どおりに設置するだけなら、経験がなくてもできることがあります。ただ、エラーが起きたときに原因を探したり、仕組みを変えたりするにはプログラムを読む必要があります。自分で作らない場合でも、手順書と元に戻す方法を受け取っておくと安心です。"}}, {"@type": "Question", "name": "GAS はいつまで無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "GAS は Google アカウントがあれば追加の費用なしで使える仕組みとして提供されています。将来の提供条件は Google の判断によるため、上限の数字を含め、公式のドキュメントをときどき確認しておくと安心です。"}}, {"@type": "Question", "name": "LINE の仕様が変わったら、作った仕組みは止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "Messaging API の仕様が変わると、修正が必要になることがあります。LINE Developers のお知らせに目を通す担当を決めておく、保守を依頼する、などの備えをしておきます。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">LINE 公式アカウントと GAS でできること・できないこと</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">LINE 公式アカウント</span>
+    <h1>LINE 公式アカウントと GAS で<wbr>できること・<wbr>できないこと</h1>
+    <p class="lead">LINE 公式アカウントの管理画面だけでもできることは多いのですが、「記録を残す」「決まった時刻に送る」「ほかのサービスとつなぐ」となると、外の仕組みが必要になります。その一つが GAS です。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<nav class="toc"><b>この記事の内容</b><ol>
+<li><a href="#manager">管理画面だけでできる範囲</a></li>
+<li><a href="#gas">GAS と組み合わせるとできること</a></li>
+<li><a href="#not">GAS が向かないこと</a></li>
+<li><a href="#prep">準備するもの</a></li>
+<li><a href="#limit">知っておきたい上限と通数</a></li>
+<li><a href="#after">作った後に気をつけること</a></li>
+</ol></nav>
+
+<h2 id="manager">管理画面だけでできる範囲</h2>
+<p>まず、GAS を使わなくてもできることを確認しておきます。LINE 公式アカウントの管理画面（LINE Official Account Manager）では、次の設定ができます。</p>
+<ul>
+<li>あいさつメッセージ（友だち追加のときの自動メッセージ）</li>
+<li>応答メッセージ（決まったキーワードへの自動返信）</li>
+<li>リッチメニュー（トーク画面下のボタンのメニュー）</li>
+<li>メッセージ配信・ステップ配信・絞り込み配信</li>
+<li>1対1のチャット</li>
+</ul>
+<p>これらは「あらかじめ決めた内容を、決めた条件で返す・送る」ものです。お店の案内を自動で返したい、友だち追加後に順番にメッセージを送りたい、という程度なら、管理画面で足ります。</p>
+
+<h2 id="gas">GAS と組み合わせるとできること</h2>
+<p>GAS（Google Apps Script）は、Google のスプレッドシートや Gmail、カレンダーを自動で動かすための、Google が用意している仕組みです。LINE の Messaging API（外の仕組みとつなぐための窓口）と組み合わせると、次のようなことができます。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>やりたいこと</th><th>仕組みの例</th></tr></thead>
+<tbody>
+<tr><td>友だち追加・ブロックを記録する</td><td>LINE からの知らせ（Webhook）を GAS が受け取り、日時と ID をスプレッドシートに書く</td></tr>
+<tr><td>フォームの申し込みを担当者に知らせる</td><td>Google フォームの回答をきっかけに、記録と通知を行う</td></tr>
+<tr><td>予約の前日にリマインドを送る</td><td>毎日決まった時刻に GAS が予約表を見て、翌日の予約がある人に送る</td></tr>
+<tr><td>届いた内容によって返事を変える</td><td>メッセージの内容やスプレッドシートの情報をもとに、返す文面を選ぶ</td></tr>
+<tr><td>予約をカレンダーに入れる</td><td>受け付けた予約を Google カレンダーに登録する</td></tr>
+</tbody></table></div>
+<p>共通するのは、<strong>LINE のトークの中だけで終わらせず、記録や予定として残せる</strong>ことです。あとから件数を数えたり、過去の申し込みを探したりしやすくなります。</p>
+
+<h2 id="not">GAS が向かないこと</h2>
+<p>一方で、GAS で作るのが向かないこともあります。</p>
+<ul>
+<li><strong>配信の出し分けや反応の分析を、画面で細かく扱いたい</strong>：作れなくはありませんが、作り込みが大きくなります。こうした使い方が中心なら、拡張ツールのほうが合うことがあります。</li>
+<li><strong>大量の友だちに、頻繁に個別の処理をする</strong>：GAS には1日あたりの上限があるため、規模が大きいと別の仕組みを考える必要があります。</li>
+<li><strong>担当者が画面の操作だけで仕組みを変えたい</strong>：文言の変更などはスプレッドシートから行えるように作れますが、仕組みそのものの変更はプログラムの修正になります。</li>
+</ul>
+<p>拡張ツールとの比べ方は <a href="/column/lstep-vs-gas.html">Lステップと GAS 連携の比べ方</a>で詳しく書いています。</p>
+
+<h2 id="prep">準備するもの</h2>
+<ul>
+<li><strong>LINE 公式アカウント</strong>：管理画面の設定から Messaging API の利用を有効にします。有効にすると、LINE Developers（開発者向けの管理画面）に Messaging API のチャネルが作られます。現在は、LINE Developers 側から直接チャネルを作る方法は廃止され、公式アカウント側で有効にする流れになっています。</li>
+<li><strong>チャネルアクセストークン</strong>：GAS から LINE にメッセージを送るときに使う、合言葉のようなものです。外に漏れないよう、プログラムの中に直接書かず、スクリプトのプロパティなどに保管します。</li>
+<li><strong>Google アカウントとスプレッドシート</strong>：GAS のプログラムと、記録用のスプレッドシートを置きます。会社で使う場合は、担当者個人ではなく、会社で管理するアカウントで作っておくと引き継ぎが楽です。</li>
+<li><strong>Webhook の URL</strong>：届いたメッセージなどを受け取る場合は、GAS をウェブアプリとして公開し、その URL を LINE Developers に登録します。仕組みは <a href="/column/line-webhook-gas.html">Webhook の記事</a>で説明しています。</li>
+</ul>
+
+<h2 id="limit">知っておきたい上限と通数</h2>
+<h3>GAS の上限</h3>
+<p>GAS は無料で使えますが、上限があります。Google の公式ドキュメントによると、一般の Google アカウントでは外部への通信が1日20,000回、時刻などで自動実行する処理の合計が1日90分、1回の実行は6分までです（Google Workspace のアカウントでは一部の上限が大きくなります）。友だちが数十〜数百人の規模で、記録やリマインドに使う程度なら、上限に近づくことはあまりありません。</p>
+<h3>LINE の通数</h3>
+<p>GAS から送るメッセージも、LINE 公式アカウントの通数の対象です。公式の説明では、こちらから送る Push などは通数に数え、届いたメッセージへの返信（Reply）は数えません。たとえば前日リマインドを毎日自動で送ると、その分だけ月の通数を使います。月額0円のプランは月200通までなので、リマインドの件数が多い場合はプランも合わせて考えます。</p>
+
+<h2 id="after">作った後に気をつけること</h2>
+<ul>
+<li><strong>止まったときに気づけるようにする</strong>：エラーが起きたら担当者にメールが届くようにする、記録が一定時間増えていなければ確認する、など。</li>
+<li><strong>変更の履歴を残す</strong>：プログラムを直す前の状態を保存しておき、問題があれば戻せるようにします。</li>
+<li><strong>手順書を残す</strong>：トークンの保管場所、トリガー（自動実行）の設定、スプレッドシートの列の意味などを書き残します。</li>
+<li><strong>トークンの扱い</strong>：担当者が替わるときや、外部に漏れた疑いがあるときは、新しいものに取り替えます。</li>
+</ul>
+<p>GAS で作る仕組みは、月額費用がかからない代わりに、作った人がいなくなると誰も直せなくなりやすいものです。最初から「社内の人が見て分かる形」で残しておくことが、長く使うためのいちばんの備えです。</p>
+
+<h2>作る前に決めておくこと</h2>
+<ul>
+<li><strong>記録の形</strong>：スプレッドシートにどんな列を作るか（日時・ユーザー ID・名前・状態など）。後から列を増やすと、プログラムの修正が必要になることがあります</li>
+<li><strong>どこまでを自動にするか</strong>：受付の確認だけか、予約の確定まで自動にするか。人が判断する部分を残すと、行き違いが起きにくくなります</li>
+<li><strong>試し方</strong>：いきなりお客様に送らず、担当者のスマートフォンだけに送る「試しの状態」で動きを確かめてから切り替えます</li>
+<li><strong>止め方</strong>：問題が起きたときに、自動の送信をすぐ止められるようにしておきます（トリガーを止める手順など）</li>
+</ul>
+<p>この4つを先に決めておくと、作る途中で迷うことが減り、作った後に社内で説明するときにも役立ちます。</p>
+
+<h2>よくある質問</h2>
+<h3>プログラミングの経験がなくても GAS は使えますか？</h3>
+<p>決まったものを手順どおりに設置するだけなら、経験がなくてもできることがあります。ただ、エラーが起きたときに原因を探したり、仕組みを変えたりするにはプログラムを読む必要があります。自分で作らない場合でも、手順書と元に戻す方法を受け取っておくと安心です。</p>
+<h3>GAS はいつまで無料で使えますか？</h3>
+<p>GAS は Google アカウントがあれば追加の費用なしで使える仕組みとして提供されています。将来の提供条件は Google の判断によるため、上限の数字を含め、公式のドキュメントをときどき確認しておくと安心です。</p>
+<h3>LINE の仕様が変わったら、作った仕組みは止まりますか？</h3>
+<p>Messaging API の仕様が変わると、修正が必要になることがあります。LINE Developers のお知らせに目を通す担当を決めておく、保守を依頼する、などの備えをしておきます。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>GAS で作れるかどうか、相談する</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-webhook-gas.html"><span class="tag">LINE コラム</span><h3>Webhook とは何か——LINE と GAS をつなぐ仕組み</h3><p>LINE で起きたことを GAS が受け取る流れを、専門用語を減らして説明します。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/lstep-vs-gas.html"><span class="tag">LINE コラム</span><h3>Lステップと GAS 連携の比べ方</h3><p>月額ツールと GAS で作る仕組みを、費用・機能・運用の手間の3つで比べます。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-reservation-auto.html"><span class="tag">LINE コラム</span><h3>LINE と GAS で予約の受付とリマインドを自動にする</h3><p>フォーム受付・記録・確認メッセージ・前日リマインドを順に組み立てます。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

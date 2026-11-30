@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前任者が作った GAS を引き継ぐときのチェックリスト（トリガー・オーナー・権限）｜Form Flow Work</title>
+<meta name="description" content="前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/gas-handover-checklist.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="前任者が作った GAS を引き継ぐときのチェックリスト（トリガー・オーナー・権限）｜Form Flow Work">
+<meta property="og:description" content="前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/gas-handover-checklist.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"前任者の GAS を引き継ぐときのチェックリスト"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "前任者が作った GAS を引き継ぐときのチェックリスト", "description": "前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-handover-checklist.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">前任者の GAS を引き継ぐときのチェックリスト</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">GAS・保守</span>
+    <h1>前任者が作った GAS を<wbr>引き継ぐときのチェックリスト</h1>
+    <p class="lead">担当者が異動・退職したあと、毎朝届いていた通知が来なくなった。GAS ではよくあることです。理由の多くは、仕組みが「作った人のアカウント」に結びついていることにあります。引き継ぎの前に何を確認し、どの順で移せばよいかをまとめます。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#why">退職・異動で GAS が止まる理由</a></li>
+        <li><a href="#check">引き継ぎのチェックリスト</a></li>
+        <li><a href="#code">確認に使えるサンプルコード</a></li>
+        <li><a href="#steps">止めずに引き継ぐ手順</a></li>
+        <li><a href="#after">引き継いだ後に残しておくもの</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why">退職・異動で GAS が止まる理由</h2>
+    <p>GAS は、コードそのものよりも「誰のアカウントで動いているか」に強く結びついています。前任者がいなくなった途端に止まるのは、たいてい次のどれかです。</p>
+    <h3>トリガーは作った人のアカウントで動く</h3>
+    <p>決まった時間に動く、フォームの送信で動く、といったトリガー（インストール型トリガー）は、<strong>作った人のアカウントの権限で動きます</strong>。ほかの人が編集者としてスクリプトを開いても、別のアカウントが作ったトリガーは画面に表示されません。そのため、引き継いだ人がエディタを開いても「トリガーがあること自体に気づけない」ことがよくあります。作った人のアカウントが停止・削除されれば、そのトリガーは動かなくなります。</p>
+    <h3>ファイルのオーナーが前任者のまま</h3>
+    <p>スプレッドシートに付属する GAS は、そのスプレッドシートのオーナーのものです。単独の GAS ファイルも、前任者のマイドライブにあればオーナーは前任者です。アカウントが削除されるときにオーナーが移されていないと、ファイルごと使えなくなるおそれがあります。</p>
+    <h3>設定値やパスワードが前任者の手元にある</h3>
+    <p>API キーや Slack の Webhook の URL などは、コードではなく「スクリプトプロパティ」に保存されていることが多く、エディタのコードを読んでも見えません。また、外部サービスのトークンが前任者の個人アカウントで発行されていると、そのアカウントの停止とともに使えなくなります。</p>
+    <h3>メールの送信元や通知先が前任者</h3>
+    <p>GAS から送るメールは、動かしているアカウントから送られます。トリガーを作り直すと、取引先や社内に届くメールの差出人が変わります。エラーのお知らせメールも、トリガーを作った人に届きます。前任者宛てのエラー通知は、もう誰も読んでいません。</p>
+
+    <h2 id="check">引き継ぎのチェックリスト</h2>
+    <p>前任者がまだ在籍しているうちに、一緒に画面を見ながら確認するのが理想です。GAS が複数ある場合は、1本ずつこの表を埋めていきます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>分類</th><th>確認すること</th><th>どこで見るか</th></tr></thead>
+        <tbody>
+          <tr><td>所在</td><td>GAS の一覧（名前・置き場所・何をするものか・誰が使っているか）</td><td>前任者への聞き取り、script.google.com の一覧</td></tr>
+          <tr><td>オーナー</td><td>GAS と、付属しているスプレッドシート・フォルダのオーナー</td><td>ドライブの共有設定</td></tr>
+          <tr><td>トリガー</td><td>種類（時間・変更・フォーム送信など）、実行する関数、間隔、作った人</td><td>前任者のアカウントでエディタのトリガー画面、または script.google.com の［マイトリガー］</td></tr>
+          <tr><td>設定値</td><td>スクリプトプロパティのキーと、値の出どころ（どこで発行したか）</td><td>エディタの［プロジェクトの設定］</td></tr>
+          <tr><td>権限</td><td>実行時に許可している範囲（Gmail・ドライブ・外部への通信など）</td><td><code>appsscript.json</code>、初回実行時の確認画面</td></tr>
+          <tr><td>外部の連携</td><td>Slack・kintone・会計ソフトなどのトークンと、その発行者</td><td>スクリプトプロパティ、各サービスの管理画面</td></tr>
+          <tr><td>公開の設定</td><td>Web アプリとして公開しているか、「次のユーザーとして実行」の設定</td><td>［デプロイ］→［デプロイを管理］</td></tr>
+          <tr><td>依存先</td><td>ライブラリ、拡張サービス、紐づけた Google Cloud プロジェクト</td><td>エディタ左側のライブラリ・サービス、［プロジェクトの設定］</td></tr>
+          <tr><td>実行の記録</td><td>最近エラーが出ていないか、いつから出ているか</td><td>エディタ左側の［実行数］</td></tr>
+          <tr><td>入出力</td><td>読み書きしているシート・フォルダ・ラベル、送信先のメール・チャンネル</td><td>コード、前任者への聞き取り</td></tr>
+          <tr><td>文書</td><td>手順書・仕様のメモ、止まったときの対処法、戻し方</td><td>前任者への聞き取り</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>実行の記録は長く残らない</b>エディタの［実行数］に表示される記録は、長期間の保存を前提にしたものではありません。引き継ぎの時点で直近のエラーを確認し、気になるものは控えておきましょう。継続して記録を残したい場合は、処理の結果をスプレッドシートに書き残す形にしておくと確実です。</div>
+
+    <h2 id="code">確認に使えるサンプルコード</h2>
+    <p>次のコードは、このスクリプトに設定されているトリガーと、スクリプトプロパティのキーの一覧をログに出します。プロパティの値は出しません（値には API キーなどが含まれることがあるため）。<code>ScriptApp.getProjectTriggers()</code> が返すのは<strong>実行した人自身が作ったトリガーだけ</strong>なので、前任者のアカウントで実行してもらうと、前任者のトリガーを確認できます。引き継ぐ人のアカウントでも実行し、両方の結果を比べてください。</p>
+<pre><code>// ===== 設定 =====
+const SHOW_PROPERTY_VALUES = false;  // true にすると値も表示する（共有の画面では使わない）
+
+// トリガーとスクリプトプロパティの一覧をログに出す
+function listTriggersAndProperties() {
+  const me = Session.getEffectiveUser().getEmail();
+  console.log('実行したアカウント：' + me);
+
+  const triggers = ScriptApp.getProjectTriggers();
+  console.log('このアカウントが作ったトリガー：' + triggers.length + '件');
+  triggers.forEach(function (t) {
+    console.log([
+      '関数=' + t.getHandlerFunction(),
+      '種類=' + t.getEventType(),
+      '発生元=' + t.getTriggerSource(),
+      'ID=' + t.getUniqueId(),
+    ].join('　'));
+  });
+
+  const props = PropertiesService.getScriptProperties().getProperties();
+  const keys = Object.keys(props);
+  console.log('スクリプトプロパティ：' + keys.length + '件');
+  keys.forEach(function (key) {
+    console.log(key + (SHOW_PROPERTY_VALUES ? ' = ' + props[key] : ''));
+  });
+}</code></pre>
+    <h3>設置手順</h3>
+    <ol>
+      <li>引き継ぐ GAS のエディタを開き、新しいスクリプトファイルを作ってコードを貼り付け、保存します。</li>
+      <li>関数の選択で <code>listTriggersAndProperties</code> を選んで［実行］し、画面下の実行ログに一覧が出ることを確認します。</li>
+      <li>前任者にも同じ GAS を開いて実行してもらい、トリガーの一覧を控えます。</li>
+      <li>確認が終わったら、このファイルは削除して構いません。</li>
+    </ol>
+    <p>トリガーの種類は、時間主導なら <code>CLOCK</code>、スプレッドシートの変更なら <code>ON_CHANGE</code>、フォーム送信なら <code>ON_FORM_SUBMIT</code> のように表示されます。</p>
+
+    <h2 id="steps">止めずに引き継ぐ手順</h2>
+    <p>確認が済んだら、次の順で移します。順番を守ると、「止まる時間」と「二重に動く時間」の両方を避けられます。</p>
+    <ol>
+      <li><strong>今の状態を残す：</strong>コード一式とトリガー・プロパティの一覧を保存しておく（戻し方は「<a href="/column/gas-change-history-restore.html">GAS の変更履歴を残して、元に戻せるようにする</a>」を参照）</li>
+      <li><strong>オーナーを移す：</strong>GAS と付属のファイル・フォルダのオーナーを、引き継ぐ人か共有の管理用アカウントに移す（組織の設定によっては管理者の操作が必要）</li>
+      <li><strong>外部のトークンを発行し直す：</strong>前任者の個人アカウントで発行したものは、引き継ぐ側で発行し直してスクリプトプロパティを書き換える</li>
+      <li><strong>新しいアカウントで手動実行する：</strong>引き継ぐアカウントで一度実行し、権限の確認画面で許可して、正しく動くことを確かめる</li>
+      <li><strong>トリガーを入れ替える：</strong>前任者のトリガーを削除してから、引き継ぐアカウントで同じ設定のトリガーを作る。両方が動いていると、同じ処理が二重に走る</li>
+      <li><strong>数日は結果を見る：</strong>実行の記録と出力（保存されたファイル、届いた通知）を確認する。メールの差出人が変わることを、受け取る側に伝えておく</li>
+    </ol>
+    <div class="note warn"><b>トリガーは個人のアカウントに置かない</b>引き継ぐ人の個人アカウントでトリガーを作ると、次の異動・退職で同じことが起きます。可能であれば、業務用の共有アカウント（管理用アカウント）でトリガーを作り、そのアカウントのログイン情報とエラー通知の受け取り先を、チームで管理する形にしてください。</div>
+    <p>前任者がすでに退職していてアカウントも停止されている場合は、トリガーの一覧を確認できません。この場合は、コードの中の関数の名前と、前任者が作った仕組みが「いつ・何をしていたか」の記憶（毎朝届いていた通知など）から、どのトリガーが必要だったかを推定して作り直します。</p>
+
+    <h2 id="after">引き継いだ後に残しておくもの</h2>
+    <p>次の引き継ぎを楽にするために、最低限これだけは文書にして、GAS と同じ場所に置いておきます。</p>
+    <ul>
+      <li>GAS の一覧（何をするものか、置き場所、オーナー、トリガーの種類と間隔、作ったアカウント）</li>
+      <li>スクリプトプロパティのキーの一覧と、それぞれの値をどこで発行したか（値そのものは書かない）</li>
+      <li>止まったときに最初に見る場所と、よくあるエラーの対処法</li>
+      <li>変更の残し方と、元に戻す手順</li>
+    </ul>
+    <p>引き継ぎをきっかけに、重複処理や通知漏れといった以前からの不具合が見つかることもあります。その場合は「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」もあわせてご覧ください。前任の方が作った GAS の修正・引き継ぎ・月額保守は、「<a href="/services/workflow.html">社内ワークフローの構築・保守</a>」でお受けしています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>前任者の GAS を引き継いだが、中身がわからず困っている方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/gas-change-history-restore.html"><span class="tag">コラム</span><h3>GAS の変更履歴を残して戻せるようにする</h3><p>版の管理・clasp と Git・API での取得</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-duplicate-run-lock.html"><span class="tag">コラム</span><h3>GAS の二重実行・重複処理の原因と対策</h3><p>ロックと処理済みフラグで同じ行を二度処理しない</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

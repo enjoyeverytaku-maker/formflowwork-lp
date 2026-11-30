@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出納帳から日繰りの資金繰り表をスプレッドシートで作る考え方（複数口座対応）｜Form Flow Work</title>
+<meta name="description" content="口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換え、口座間振替などの二重計上の防ぎ方、通帳残高との差異チェックまで、作る前に決めることをまとめます。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/cashflow-sheet-from-cashbook.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="出納帳から日繰りの資金繰り表をスプレッドシートで作る考え方（複数口座対応）｜Form Flow Work">
+<meta property="og:description" content="口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換え、口座間振替などの二重計上の防ぎ方、通帳残高との差異チェックまで、作る前に決めることをまとめます。">
+<meta property="og:url" content="https://formflowwork.com/column/cashflow-sheet-from-cashbook.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"出納帳から日繰りの資金繰り表を作る"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "複数口座の出納帳から、日繰りの資金繰り表を作る", "description": "口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換え、口座間振替などの二重計上の防ぎ方、通帳残高との差異チェックまで、作る前に決めることをまとめます。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/cashflow-sheet-from-cashbook.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">出納帳から日繰りの資金繰り表を作る</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">経理実務</span>
+    <h1>複数口座の出納帳から、<wbr>日繰りの資金繰り表を作る</h1>
+    <p class="lead">金融機関に出す資金繰り表を、毎月出納帳から手で書き写していませんか。出納帳はすでに毎日つけているのですから、仕訳のルールさえ決めれば、資金繰り表はそこから組み立てられます。この記事では、作る前に決めておくことを経理の実務に沿って説明します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#why">出納帳から作ると何が楽になるか</a></li>
+        <li><a href="#shape">表の形を先に決める</a></li>
+        <li><a href="#map">科目の対応表で仕分ける</a></li>
+        <li><a href="#plan">予定と実績を置き換える</a></li>
+        <li><a href="#double">二重計上を防ぐ</a></li>
+        <li><a href="#check">通帳残高との差異チェック</a></li>
+        <li><a href="#start">小さく始める順番</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why">出納帳から作ると何が楽になるか</h2>
+    <p>資金繰り表を手で作っている現場では、出納帳を見ながら入金と出金を項目ごとに拾い、日付の列に書き写す作業を毎月くり返しています。口座が3つあれば3冊分です。書き写しには時間がかかり、写し間違いもあり、金融機関や支援機関に出す直前に慌てて合わせることになりがちです。</p>
+    <p>出納帳は、日付・摘要・入金額・出金額という、資金繰り表に必要な情報をすでに持っています。足りないのは「この行はどの項目に入るか」という仕分けのルールだけです。そのルールを表にしておけば、資金繰り表は出納帳から組み立てられます。担当者の仕事は、書き写しから、仕分けのルールの手入れと数字の確認に変わります。</p>
+    <p>この記事では、Google スプレッドシートで作る前提で、作る前に決めておくことを順に説明します。Excel でも考え方は同じです。</p>
+
+    <h2 id="shape">表の形を先に決める</h2>
+    <p>最初に、出来上がりの資金繰り表の形を決めます。提出先から様式を指定されている場合はそれに合わせ、指定がなければ次のような日繰りの形が扱いやすいです。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>行</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>前日繰越（A）</td><td>前の日の差引過不足。月初は手入力の残高</td></tr>
+          <tr><td>収入の項目</td><td>売上の入金、給付金・補助金の入金、借入など</td></tr>
+          <tr><td>収入合計（B）</td><td>収入の項目の合計</td></tr>
+          <tr><td>支出の項目</td><td>仕入・外注、人件費、家賃・リース、税金・社会保険、返済など</td></tr>
+          <tr><td>支出合計（C）</td><td>支出の項目の合計</td></tr>
+          <tr><td>差引過不足（A＋B－C）</td><td>その日の終わりの残高。翌日の繰越になる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>列は日付です。1日から月末まで並べ、月ごとにシートを分けると、過去の月を後から直してしまう事故を防げます。別に「月次推移表」を作り、各月の収入・支出の合計と月末残高を並べておくと、提出用にも経営の確認用にも使えます。</p>
+    <p>ここで決めておきたいのが、<strong>項目の粒度</strong>です。項目を細かくしすぎると仕分けのルールが増えて手入れが大変になり、粗すぎると資金が足りなくなる理由が読めません。会計の勘定科目をそのまま使う必要はなく、「お金の出入りの性質で分ける」と考えると決めやすくなります。たとえば税金と社会保険は、支払時期が決まっていて金額も大きいので、まとめて一つの項目にしても独立させておく価値があります。</p>
+
+    <h2 id="map">科目の対応表で仕分ける</h2>
+    <p>出納帳の各行をどの項目に入れるかは、「科目の対応表」で決めます。摘要に含まれるキーワードと、入れる先の項目を1行ずつ書いた表です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>キーワード（摘要に含まれる語）</th><th>入出金</th><th>集計する項目</th></tr></thead>
+        <tbody>
+          <tr><td>国保連</td><td>入金</td><td>給付費の入金</td></tr>
+          <tr><td>振込 利用料</td><td>入金</td><td>利用料の入金</td></tr>
+          <tr><td>給与</td><td>出金</td><td>人件費・給与</td></tr>
+          <tr><td>リース</td><td>出金</td><td>家賃・リース代</td></tr>
+          <tr><td>口座振替 社会保険</td><td>出金</td><td>税金・社会保険</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>出納帳の摘要は、つける人によって書き方が揺れます。「㈱」と「株式会社」、全角と半角などです。対応表のキーワードは短く、揺れにくい部分（取引先名の一部や、通帳に印字される定型の語）を選ぶのがコツです。</p>
+    <p>どのキーワードにも当てはまらない行は、<strong>勝手に「その他」に入れず、「未分類」として目立たせます</strong>。その他に吸い込ませると、本来は返済や税金として見るべき出金が埋もれ、資金繰り表の読み方が変わってしまいます。未分類が出たら、対応表に1行足して仕分け直す。これを数か月続けると、未分類はほとんど出なくなります。</p>
+    <p>キーワードが重なる場合（「振込」と「振込 利用料」など）は、長いキーワード、または表の上の行を優先する、と決めておきます。ルールを決めずに作ると、同じ行が二つの項目に入って合計が合わなくなります。</p>
+
+    <h2 id="plan">予定と実績を置き換える</h2>
+    <p>資金繰り表の役目は、これから先の残高を見ることです。そのため、まだ起きていない入出金を「予定」として入れる必要があります。毎月決まった日に決まった額が出ていく家賃や給与、入金日が決まっている売上などです。</p>
+    <p>ここで起きやすいのが、予定を入れた日に実際の入出金が出納帳に記帳され、<strong>予定と実績の両方が数えられてしまう</strong>ことです。防ぐには、日付ごとに「その日の実績が出納帳に入ったら、その日の予定は使わない」というルールにします。具体的には次のどちらかです。</p>
+    <ul>
+      <li><strong>日付で切り替える：</strong>出納帳を最後に記帳した日（同期した日）までは実績だけを使い、それより後の日は予定だけを使う</li>
+      <li><strong>行ごとに消し込む：</strong>予定の行ごとに「実績あり」の印を付け、印の付いた予定は集計から外す</li>
+    </ul>
+    <p>運用が簡単なのは日付で切り替える方法です。出納帳を同期するたびに、その日までの予定が実績に置き換わっていきます。予定と実績は、色を変えて表示しておくと、表を見た人がどこまでが確定した数字かを一目で区別できます。</p>
+    <p>予定額と実績額がずれた場合（給与が予定より多かったなど）は、置き換えの時点で差が出ます。このずれ自体が、翌月の予定を見直す材料になります。</p>
+
+    <h2 id="double">二重計上を防ぐ</h2>
+    <p>複数口座の出納帳を合算するときに、もう一つ気をつけたいのが口座間の資金移動です。A 口座から B 口座へ100万円を移すと、A の出納帳には出金100万円、B の出納帳には入金100万円が記帳されます。どちらも項目に入れると、収入も支出も100万円ずつ水増しされます。全体の残高は変わりませんが、収入・支出の合計が実態より大きく見え、表を読む人に誤解を与えます。</p>
+    <p>対応表に「口座間振替」という項目を作り、資金移動は収入・支出のどちらにも入れずに集計から外します。摘要に相手の口座名を書く、といった出納帳側の書き方のルールも合わせて決めておくと、仕分けが安定します。</p>
+    <p>同じ考え方で、現金の引き出し（預金から現金への移動）や、カードの引き落とし（明細はカード会社からの請求として一本にまとまる）も、二重に数えていないか確認しておきます。</p>
+
+    <h2 id="check">通帳残高との差異チェック</h2>
+    <p>資金繰り表の数字が信頼されるかどうかは、最後に残高が合うかどうかで決まります。月末（または同期した日）の差引過不足と、通帳の残高を口座ごとに並べ、差額を出す欄を作っておきます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>口座</th><th>資金繰り表の残高</th><th>通帳の残高</th><th>差額</th></tr></thead>
+        <tbody>
+          <tr><td>A 銀行 普通</td><td>出納帳から計算</td><td>手入力</td><td>0 なら一致</td></tr>
+          <tr><td>B 銀行 普通</td><td>出納帳から計算</td><td>手入力</td><td>0 なら一致</td></tr>
+          <tr><td>合計</td><td>—</td><td>—</td><td>0 なら一致</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>差額が出たときに疑う順番は、経験上だいたい決まっています。</p>
+    <ol>
+      <li>月初の残高（手入力）が前月末の通帳残高と合っているか</li>
+      <li>出納帳に記帳漏れ・二重記帳がないか（通帳と1行ずつ突き合わせる）</li>
+      <li>未分類の行が集計から漏れていないか</li>
+      <li>口座間振替を片方だけ外していないか</li>
+    </ol>
+    <p>差額の欄があるだけで、「どこかで合わない」が「どの口座で、いくら合わない」に変わり、確認の時間がかなり短くなります。決算や月次の締めでも、残高の突き合わせは最初に見るところです。資金繰り表でも同じ習慣を持たせておくと、提出先への説明にも自信が持てます。</p>
+
+    <h2 id="start">小さく始める順番</h2>
+    <p>最初からすべてを自動にする必要はありません。次の順で、一つずつ足していくのがおすすめです。</p>
+    <ol>
+      <li>口座ごとの出納帳の形（列の並び）をそろえる</li>
+      <li>科目の対応表を作り、出納帳の行を項目に仕分けて日ごとに合計する（スプレッドシートの <code>SUMIFS</code> 関数でも作れます）</li>
+      <li>通帳残高との差異チェックの欄を足す</li>
+      <li>予定の入力欄と、予定と実績の切り替えを足す</li>
+      <li>月次推移表を足す</li>
+    </ol>
+    <p>行数が多くなったり、月ごとのシートを毎月作るのが手間になったりしたら、Google Apps Script で仕分けとシートの作成を自動にする段階です。いつもの出納帳はそのままに、同期のボタン一つで日繰り表が更新される形にできます。</p>
+    <p>福祉・介護サービス法人で、複数口座の出納帳から日繰り表と月次推移表を自動で作った事例を「<a href="/cases/cashflow-sheet.html">出納帳から資金繰り表を自動作成</a>」で紹介しています。会計ソフト側の科目の分け方については「<a href="/column/cloud-accounting-setup-subaccounts.html">会計クラウドの導入で最初に決める勘定科目・補助科目</a>」もあわせてご覧ください。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>いまの出納帳から資金繰り表を作れるか、一度見てほしい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/cashflow-sheet.html"><span class="tag">実績</span><h3>出納帳から資金繰り表を自動作成</h3><p>複数口座の出納帳から日繰り表と月次推移表を</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/cloud-accounting-setup-subaccounts.html"><span class="tag">コラム</span><h3>会計クラウド導入時の勘定科目・補助科目の設計</h3><p>口座別・EC モール別の分け方と二重計上の防ぎ方</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>請求書の保存や資金繰り表など毎月の手作業を仕組みに</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

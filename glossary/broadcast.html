@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一斉配信（メッセージ配信）とは——通数の数え方と使い方｜Form Flow Work</title>
+<meta name="description" content="LINE 公式アカウントの一斉配信（メッセージ配信）とは、友だち全員、または絞り込んだ相手に同じメッセージを送る機能です。できること、通数の数え方とプランごとの上限、GAS から送る場合の注意点、配信のコツを説明します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/glossary/broadcast.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="一斉配信（メッセージ配信）とは——通数の数え方と使い方｜Form Flow Work">
+<meta property="og:description" content="LINE 公式アカウントの一斉配信（メッセージ配信）とは、友だち全員、または絞り込んだ相手に同じメッセージを送る機能です。できること、通数の数え方とプランごとの上限、GAS から送る場合の注意点、配信のコツを説明します。">
+<meta property="og:url" content="https://formflowwork.com/glossary/broadcast.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "用語集", "item": "https://formflowwork.com/glossary/"}, {"@type": "ListItem", "position": 3, "name": "一斉配信（メッセージ配信）とは——通数の数え方と使い方"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "一斉配信（メッセージ配信）とは", "description": "LINE 公式アカウントの一斉配信（メッセージ配信）とは、友だち全員、または絞り込んだ相手に同じメッセージを送る機能です。できること、通数の数え方とプランごとの上限、GAS から送る場合の注意点、配信のコツを説明します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/glossary/broadcast.html", "inLanguage": "ja", "about": {"@type": "DefinedTerm", "name": "一斉配信（メッセージ配信）", "description": "LINE 公式アカウントの友だち全員、または絞り込んだ相手に同じメッセージを送る機能。", "inDefinedTermSet": "https://formflowwork.com/glossary/"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/glossary/">用語集</a></li><li aria-current="page">一斉配信（メッセージ配信）とは——通数の数え方と使い方</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">用語集</span>
+    <h1>一斉配信とは</h1>
+    <p class="lead">LINE 公式アカウントの友だち全員、または条件で絞り込んだ相手に、同じメッセージを送る機能です。管理画面では「メッセージ配信」として設定します。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<h2>できること</h2>
+<ul>
+<li>友だち全員へのお知らせ（休業日・季節のご案内・新しいメニューなど）</li>
+<li>条件で絞り込んだ配信：性別・年代などの属性や、条件に当てはまる人をまとめた「オーディエンス」で絞る</li>
+<li>テキスト・画像・クーポン・リッチメッセージ（画像とリンクを組み合わせたもの）などの送信</li>
+<li>日時を予約しての配信</li>
+<li>配信後の開封やクリックの確認</li>
+</ul>
+<p>属性は LINE の利用状況などから推定された情報です。正確な名簿として使うのではなく、大まかな絞り込みに使うと考えておきます。</p>
+
+<h2>通数とプランごとの上限</h2>
+<p>配信したメッセージは、LINE 公式アカウントの通数に数えます。通数は「送った回数 × 送った相手の人数」です。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>プラン</th><th>月額固定費</th><th>無料メッセージ通数</th><th>上限を超えた配信</th></tr></thead>
+<tbody>
+<tr><td>コミュニケーションプラン</td><td>0円</td><td>200通</td><td>できない</td></tr>
+<tr><td>ライトプラン</td><td>5,000円（税別）</td><td>5,000通</td><td>できない</td></tr>
+<tr><td>スタンダードプラン</td><td>15,000円（税別）</td><td>30,000通</td><td>できる（追加料金）</td></tr>
+</tbody></table></div>
+<p>たとえば友だちが50人なら、月額0円のプランで全員への配信が月4回までできる計算です。スタンダードプランの追加料金は、2026年10月1日から月20万通まで1通3円、それを超えた分は1通2.5円（いずれも税別）に改定されています。最新の内容は <a href="https://www.lycbiz.com/jp/service/line-official-account/plan" rel="noopener">LINE ヤフー for Business「料金プラン」</a> でご確認ください（2026年11月30日に確認）。</p>
+
+<h2>GAS から送る場合も通数に数える</h2>
+<p>「GAS と Messaging API を使えば、通数の上限を気にせず配信できる」という説明を見かけることがありますが、公式の説明では、Messaging API でこちらから送るメッセージ（Push・Multicast・Broadcast・Narrowcast）も通数に数えます。数えないのは、届いたメッセージへの返信（Reply）、応答メッセージ、あいさつメッセージ、チャットです。</p>
+<p>GAS を使う利点は通数の節約ではなく、スプレッドシートの記録をもとに、関係する人だけに正確に送り分けられることにあります。</p>
+
+<h2>配信のコツ</h2>
+<ul>
+<li>送る時間は、読む人がスマートフォンを手に取りやすい時間から考える</li>
+<li>通知に出る最初の一文で、何の話かが分かるようにする</li>
+<li>1回の配信は1つのテーマ・1つの行動に絞る</li>
+<li>送る内容があるときに送る。多すぎるとブロックの原因になる</li>
+</ul>
+<p>詳しくは <a href="/column/line-ichiji-haishin-kouka.html">一斉配信を読んでもらうための7つの工夫</a>をご覧ください。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>配信の組み立てを相談したい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-ichiji-haishin-kouka.html"><span class="tag">LINE コラム</span><h3>LINE の一斉配信を読んでもらう7つの工夫</h3><p>配信の時間・冒頭の一文・通数の節約など、読まれる配信の組み立て方です。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-pricing-plan-2026.html"><span class="tag">LINE コラム</span><h3>LINE 公式アカウントの料金プラン【2026年版】</h3><p>3つのプランの違いと、通数に数えるもの・数えないものを公式情報で整理します。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/glossary/step-delivery.html"><span class="tag">用語集</span><h3>ステップ配信とは</h3><p>友だち追加などをきっかけに、決めた順番でメッセージを送る機能です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

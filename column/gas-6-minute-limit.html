@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAS の「6分の実行時間制限」に引っかかるときの対処（まとめて読み書き・分割実行・続きから再開）｜Form Flow Work</title>
+<meta name="description" content="Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/gas-6-minute-limit.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="GAS の「6分の実行時間制限」に引っかかるときの対処（まとめて読み書き・分割実行・続きから再開）｜Form Flow Work">
+<meta property="og:description" content="Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。">
+<meta property="og:url" content="https://formflowwork.com/column/gas-6-minute-limit.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"GAS の6分の実行時間制限への対処"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の「6分の実行時間制限」に引っかかるときの対処", "description": "Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-6-minute-limit.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">GAS の6分の実行時間制限への対処</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">GAS・保守</span>
+    <h1>GAS の「6分の実行時間制限」に<wbr>引っかかるときの対処</h1>
+    <p class="lead">データが少ないうちは動いていた GAS が、行が増えてから途中で止まるようになった。原因の多くは、1回の実行は6分までという Google Apps Script（GAS）の制限です。まず書き方を見直し、それでも足りなければ処理を分けて続きから再開する。この順で対処方法を説明します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#limit">どんな制限か</a></li>
+        <li><a href="#find">どこで時間がかかっているかを調べる</a></li>
+        <li><a href="#batch">対処1：セルをまとめて読み書きする</a></li>
+        <li><a href="#reduce">対処2：繰り返しの中の重い処理を減らす</a></li>
+        <li><a href="#resume">対処3：分けて実行し、続きから再開する</a></li>
+        <li><a href="#daily">1日の合計時間にも上限がある</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="limit">どんな制限か</h2>
+    <p>Google Apps Script（GAS）には、1回の実行で使える時間の上限があります。Google の公式の上限表では、無料の Google アカウントでも Google Workspace でも「1回の実行につき6分」です。6分を超えると、処理はその時点で打ち切られ、実行ログには最大実行時間を超えた旨のエラー（英語の表示では <code>Exceeded maximum execution time</code>）が出ます。</p>
+    <p>実行時間にかかわる主な上限を、公式の上限表からまとめます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>無料の Google アカウント</th><th>Google Workspace</th></tr></thead>
+        <tbody>
+          <tr><td>1回の実行時間</td><td>6分</td><td>6分</td></tr>
+          <tr><td>カスタム関数（セルに書く自作の関数）の実行時間</td><td>30秒</td><td>30秒</td></tr>
+          <tr><td>トリガーで動いた処理の合計時間</td><td>1日90分</td><td>1日6時間</td></tr>
+          <tr><td>1つのスクリプトで1人が作れるトリガー</td><td>20個</td><td>20個</td></tr>
+          <tr><td>UrlFetchApp（外部への通信）の回数</td><td>1日20,000回</td><td>1日100,000回</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>途中で打ち切られて困るのは、<strong>どこまで処理したかが分からなくなる</strong>ことです。前半の行は処理済み、後半は未処理、という状態でもう一度最初から動かすと、前半が二重に処理されます。対処を考えるときは、速くすることと合わせて、途中で止まっても安全にやり直せる形にすることが大切です。</p>
+
+    <h2 id="find">どこで時間がかかっているかを調べる</h2>
+    <p>GAS のエディタの左側にある［実行数］の画面で、過去の実行ごとの所要時間と状態（完了・失敗・タイムアウトなど）を確認できます。いつから時間が延びたか、データの量に比例して延びているかを見ると、原因の見当が付きます。</p>
+    <p>処理の中のどこが遅いかは、区切りごとに経過時間をログに出すと分かります。</p>
+<pre><code>// 区切りごとに経過時間をログに出す例
+function measureSample() {
+  const startedAt = Date.now();
+  const sheet = SpreadsheetApp.getActive().getSheetByName('明細');
+  const values = sheet.getDataRange().getValues();
+  console.log('読み込み：' + (Date.now() - startedAt) + 'ミリ秒');
+
+  // …ここで計算や書き込みを行う…
+  console.log('全体：' + (Date.now() - startedAt) + 'ミリ秒');
+}</code></pre>
+    <p>時間がかかる原因としてよくあるのは、次の対処1と対処2で説明する「繰り返しの中で毎回スプレッドシートや外部とやり取りしている」書き方です。まずここを直し、それでも足りないときに対処3の分割実行を考えます。</p>
+
+    <h2 id="batch">対処1：セルをまとめて読み書きする</h2>
+    <p>GAS からスプレッドシートを読み書きする1回1回には、それなりの時間がかかります。1行ずつ <code>getValue()</code> で読んで <code>setValue()</code> で書くと、行数の2倍の回数だけやり取りが発生します。Google の公式ドキュメントのベストプラクティスでも、読み書きはまとめて行うよう案内されています。</p>
+    <h3>遅い書き方</h3>
+<pre><code>// 1行ずつ読んで、1行ずつ書く（行数が増えると遅くなる）
+function slowVersion() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName('明細');
+  const lastRow = sheet.getLastRow();
+  for (let r = 2; r &lt;= lastRow; r++) {
+    const amount = sheet.getRange(r, 3).getValue();     // C列：金額
+    const rate = sheet.getRange(r, 4).getValue();       // D列：率
+    sheet.getRange(r, 5).setValue(Math.round(amount * rate));  // E列に書く
+  }
+}</code></pre>
+    <h3>速い書き方</h3>
+<pre><code>// まとめて読み、配列で計算して、まとめて書く
+function fastVersion() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName('明細');
+  const lastRow = sheet.getLastRow();
+  if (lastRow &lt; 2) {
+    return;
+  }
+  const values = sheet.getRange(2, 3, lastRow - 1, 2).getValues();   // C〜D列を一度に読む
+  const results = values.map(function (row) {
+    return [Math.round(row[0] * row[1])];
+  });
+  sheet.getRange(2, 5, results.length, 1).setValues(results);        // E列に一度に書く
+}</code></pre>
+    <p>同じように、繰り返しの中の <code>appendRow()</code> は、書く行を配列にためておいて最後に <code>setValues()</code> で1回書く形に、セルの色付けは <code>setBackgrounds()</code> でまとめて付ける形に変えられます。</p>
+
+    <h2 id="reduce">対処2：繰り返しの中の重い処理を減らす</h2>
+    <h3>探す処理を「対応表」に置き換える</h3>
+    <p>明細の各行について、マスタのシートから取引先名を探す、といった処理を二重の繰り返しで書くと、明細とマスタの件数の掛け算の回数だけ比較が発生します。最初にマスタを読み込んで「コード → 名前」の対応表（オブジェクトや <code>Map</code>）を作っておけば、各行は1回で引けます。</p>
+<pre><code>// マスタを対応表にしてから引く
+function lookupWithMap() {
+  const book = SpreadsheetApp.getActive();
+  const master = book.getSheetByName('取引先マスタ').getDataRange().getValues();  // A:コード B:名前
+  const nameByCode = new Map(master.slice(1).map(function (row) { return [String(row[0]), row[1]]; }));
+
+  const sheet = book.getSheetByName('明細');
+  const lastRow = sheet.getLastRow();
+  if (lastRow &lt; 2) {
+    return;
+  }
+  const codes = sheet.getRange(2, 2, lastRow - 1, 1).getValues();   // B列：取引先コード
+  const names = codes.map(function (row) { return [nameByCode.get(String(row[0])) || '（マスタにない）']; });
+  sheet.getRange(2, 6, names.length, 1).setValues(names);           // F列に取引先名を書く
+}</code></pre>
+    <h3>外部とのやり取りを減らす</h3>
+    <p>繰り返しの中でメールの送信や外部の API の呼び出し、ドライブのファイルの検索を行うと、1回ごとに待ち時間がかかります。1日1通のまとめメールにする、API にまとめて渡せる形（複数件の登録など）を使う、といった形で回数を減らします。外部の API を複数呼ぶ必要がある場合は、<code>UrlFetchApp.fetchAll()</code> で複数のリクエストをまとめて送る方法もあります。<code>Utilities.sleep()</code> で待つ時間も実行時間に含まれる点に注意してください。</p>
+
+    <h2 id="resume">対処3：分けて実行し、続きから再開する</h2>
+    <p>書き方を直しても、扱うデータが多ければ6分に収まらないことがあります。その場合は、処理を区切りのよい単位に分け、時間が残り少なくなったら<strong>どこまで終わったかを保存して一度終わり、少し後に続きから再開</strong>する形にします。</p>
+    <ul>
+      <li><strong>どこまで終わったか</strong>は、スクリプトプロパティ（プロジェクトに保存できる値）に「次に処理する行番号」として保存します。</li>
+      <li><strong>保存するのは、書き込みが終わった後</strong>にします。書き込みの前に保存すると、書き込みの途中で止まったときに、その分が抜け落ちます。</li>
+      <li><strong>続きの実行</strong>は、1回だけ動くトリガー（<code>timeBased().after(ミリ秒)</code>）を作って予約します。予約した続きのトリガーは、動いたら削除します。残しておくと、1人あたり20個のトリガーの上限に近づいていきます。</li>
+      <li><strong>使う時間の上限</strong>は6分ぎりぎりにせず、4分半ほどにします。1つの区切りの処理にかかる時間の分だけ余裕を残すためです。</li>
+    </ul>
+
+    <h3>サンプルコード</h3>
+    <p>次のコードは、「明細」シートの行を500行ずつ読み込んで1行ごとの処理を行い、結果をまとめて書き込みます。区切りごとに「次に処理する行番号」をスクリプトプロパティに保存し、4分半を過ぎたら1分後に続きを動かすトリガーを予約して終わります。続きの実行は保存した行から再開し、最後の行まで終わったら進み具合を消して終了します。最初は <code>startProcessing</code> を手で実行します。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const SHEET_NAME = '明細';
+const HEADER_ROWS = 1;
+const INPUT_COLS = 4;                 // A〜D列を読む
+const RESULT_COL = 5;                 // E列に結果を書く
+const CHUNK_ROWS = 500;               // 1回にまとめて読み書きする行数
+const TIME_BUDGET_MS = 4.5 * 60 * 1000;   // 1回の実行で使う時間の上限（6分より短く）
+const RESUME_AFTER_MS = 60 * 1000;    // 続きを何ミリ秒後に動かすか
+const PROGRESS_KEY = 'MEISAI_NEXT_ROW';   // 進み具合を保存するプロパティ名
+
+// 最初に手で実行する。進み具合を先頭に戻して処理を始める
+function startProcessing() {
+  deleteResumeTriggers();
+  PropertiesService.getScriptProperties().setProperty(PROGRESS_KEY, String(HEADER_ROWS + 1));
+  processInChunks();
+}
+
+// 予約したトリガーから呼ばれる。まず自分を呼んだトリガーを片付けてから続きを行う
+function resumeProcessing() {
+  deleteResumeTriggers();
+  processInChunks();
+}
+
+// 本体：保存した行から、時間の許す限り区切りごとに処理する
+function processInChunks() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10 * 1000)) {
+    console.log('別の実行が処理中のため、今回は見送ります');
+    return;
+  }
+  try {
+    const props = PropertiesService.getScriptProperties();
+    let next = Number(props.getProperty(PROGRESS_KEY));
+    if (!next) {
+      console.log('処理中の作業はありません');
+      return;
+    }
+    const startedAt = Date.now();
+    const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+    const lastRow = sheet.getLastRow();
+
+    while (next &lt;= lastRow) {
+      if (Date.now() - startedAt &gt; TIME_BUDGET_MS) {
+        ScriptApp.newTrigger('resumeProcessing').timeBased().after(RESUME_AFTER_MS).create();
+        console.log(next + '行目から続きを予約しました');
+        return;
+      }
+      const count = Math.min(CHUNK_ROWS, lastRow - next + 1);
+      const values = sheet.getRange(next, 1, count, INPUT_COLS).getValues();
+      const results = values.map(function (row) { return [handleRow(row)]; });
+      sheet.getRange(next, RESULT_COL, count, 1).setValues(results);
+      SpreadsheetApp.flush();                                   // 書き込みを確定させてから
+      next += count;
+      props.setProperty(PROGRESS_KEY, String(next));            // 進み具合を保存する
+    }
+    props.deleteProperty(PROGRESS_KEY);
+    console.log('最後の行まで処理しました');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 1行分の処理。ここを自社の処理に書き換える（例：C列の金額とD列の率を掛ける）
+function handleRow(row) {
+  if (row[2] === '' || row[3] === '') {
+    return '';
+  }
+  return Math.round(Number(row[2]) * Number(row[3]));
+}
+
+// 続きの実行用に予約したトリガーを削除する
+function deleteResumeTriggers() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'resumeProcessing') {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+}</code></pre>
+    <p>この形は、同じ行を何度処理しても結果が変わらない処理（計算して書き込むなど）に向いています。メールの送信や外部への登録のように、二度行うと困る処理を分割する場合は、行ごとに「処理済み」の印を付け、印のない行だけを処理するようにします。考え方は「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」で説明しています。</p>
+    <div class="note"><b>続きのトリガーの時刻は目安です</b>1回だけ動くトリガーは、指定した時間ちょうどではなく、少し遅れて動くことがあります。数分の遅れが問題にならない処理で使ってください。また、処理の途中でシートの行を並べ替えたり削除したりすると、保存した行番号がずれます。分割して動いている間は、シートの行を動かさない運用にします。</div>
+
+    <h2 id="daily">1日の合計時間にも上限がある</h2>
+    <p>1回の実行が6分以内でも、トリガーで動いた処理の合計時間には、無料の Google アカウントで1日90分、Google Workspace で1日6時間の上限があります。1分ごとのトリガーで毎回数十秒かかる処理を動かしていると、無料のアカウントでは上限に近づきます。上限を超えると、その日はトリガーの処理が動かなくなります。</p>
+    <ul>
+      <li>トリガーの間隔を、業務に必要な頻度まで延ばす（1分ごと → 10分ごとなど）</li>
+      <li>毎回すべての行を見ずに、新しい行や更新された行だけを処理する</li>
+      <li>何もすることがないときは、すぐに終わるようにする（最初に件数を確かめて0件なら終了）</li>
+    </ul>
+    <h3>カスタム関数は30秒まで</h3>
+    <p>セルに <code>=自作の関数(A2)</code> のように書くカスタム関数は、1回30秒が上限です。カスタム関数の中で外部の API を呼んだり、別のシートを大量に読んだりすると、上限に当たってエラーになったり、シートの再計算のたびに何度も動いたりします。重い処理はカスタム関数にせず、メニューやトリガーから動かす通常の関数にして、結果を値としてセルに書き込む形に変えるのがおすすめです。</p>
+    <p>データが増えて止まるようになった GAS は、書き方の見直しだけで済むことも、仕組みの作り直しが必要なこともあります。前任の方が作った GAS で、どこから手を付けるべきか分からない場合は、「<a href="/column/gas-handover-checklist.html">前任者の GAS を引き継ぐときのチェックリスト</a>」で現状を整理するところから始めるのがおすすめです。kintone のように件数の多い外部のデータを扱う場合の注意は「<a href="/column/gas-kintone-rest-api.html">GAS から kintone のレコードを読み書きする</a>」でも触れています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>途中で止まるようになった GAS を、データが増えても止まらない形に直したい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/gas-duplicate-run-lock.html"><span class="tag">コラム</span><h3>GAS の二重実行・重複処理の原因と対策</h3><p>ロックと処理済みフラグで同じ行を二度処理しない</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-handover-checklist.html"><span class="tag">コラム</span><h3>前任者の GAS を引き継ぐときのチェックリスト</h3><p>トリガーの持ち主・プロパティ・権限・実行ログ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

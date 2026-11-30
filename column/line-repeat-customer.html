@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE で来店後のフォローを続ける仕組み——ステップ配信と来店記録の使い方｜Form Flow Work</title>
+<meta name="description" content="一度来てくださったお客様との連絡が途切れないよう、LINE 公式アカウントで来店後のフォローを仕組みにする方法をまとめました。ステップ配信でできること・できないこと、来店記録とスプレッドシートを使ったしばらく来ていない方への連絡、次回予約への導線を説明します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/line-repeat-customer.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="LINE で来店後のフォローを続ける仕組み——ステップ配信と来店記録の使い方｜Form Flow Work">
+<meta property="og:description" content="一度来てくださったお客様との連絡が途切れないよう、LINE 公式アカウントで来店後のフォローを仕組みにする方法をまとめました。ステップ配信でできること・できないこと、来店記録とスプレッドシートを使ったしばらく来ていない方への連絡、次回予約への導線を説明します。">
+<meta property="og:url" content="https://formflowwork.com/column/line-repeat-customer.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "LINE で来店後のフォローを続ける仕組み——ステップ配信と来店記録の使い方"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "LINE で来店後のフォローを続ける仕組み", "description": "一度来てくださったお客様との連絡が途切れないよう、LINE 公式アカウントで来店後のフォローを仕組みにする方法をまとめました。ステップ配信でできること・できないこと、来店記録とスプレッドシートを使ったしばらく来ていない方への連絡、次回予約への導線を説明します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-repeat-customer.html", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ステップ配信を来店のたびにやり直すことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "ステップ配信の開始条件には、友だち追加のほか「オーディエンス」を使えます。ただ、来店のたびに最初から送り直す、といった細かな動きは、来店記録と GAS を組み合わせたほうが組み立てやすい場合があります。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">LINE で来店後のフォローを続ける仕組み——ステップ配信と来店記録の使い方</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">LINE 公式アカウント</span>
+    <h1>LINE で来店後の<wbr>フォローを続ける<wbr>仕組み</h1>
+    <p class="lead">一度来てくださったお客様が、その後なかなか来なくなる。理由を聞いてみると、不満があったわけではなく「忘れていた」「きっかけがなかった」ということも少なくありません。LINE は、そのきっかけを作る道具として使えます。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<nav class="toc"><b>この記事の内容</b><ol>
+<li><a href="#why">足が遠のく理由の多くは「きっかけがない」</a></li>
+<li><a href="#step">ステップ配信で来店後の連絡を自動にする</a></li>
+<li><a href="#limit">ステップ配信だけでは届かないこと</a></li>
+<li><a href="#sleep">しばらく来ていない方への連絡</a></li>
+<li><a href="#next">次の予約につなげる導線</a></li>
+</ol></nav>
+
+<h2 id="why">足が遠のく理由の多くは「きっかけがない」</h2>
+<p>お客様が来なくなる理由は、さまざまです。</p>
+<ul>
+<li>次の予約を取らずに帰り、そのまま日が経った</li>
+<li>忙しくて後回しにしているうちに、時期を逃した</li>
+<li>ほかのお店の案内が目に入った</li>
+<li>お店のことを思い出すきっかけがなかった</li>
+</ul>
+<p>このうち、仕組みで手当てできるのは「思い出すきっかけ」の部分です。LINE はお客様のスマートフォンに直接届くので、ちょうどよい時期に一言届けることで、そのきっかけを作れます。</p>
+
+<h2 id="step">ステップ配信で来店後の連絡を自動にする</h2>
+<p>LINE 公式アカウントのステップ配信は、決めたきっかけから何日後にどのメッセージを送るかを、あらかじめ設定しておく機能です。公式マニュアルでは、開始の条件として「友だち追加」か「オーディエンス（条件に当てはまる人のまとまり）」を選べるとされています。月額0円のプランでも使えます。</p>
+<p>たとえば、友だち追加を来店時にしてもらう流れなら、次のような設計ができます。</p>
+<ul>
+<li>当日〜翌日：来店のお礼と、自宅でのケアなど役に立つ一言</li>
+<li>1〜2週間後：その後の様子を気にかけるメッセージ</li>
+<li>次の来店の目安の少し前：「そろそろ〇〇の時期です」と予約の案内</li>
+<li>目安を過ぎたころ：押しつけない形で「いつでもご相談ください」</li>
+</ul>
+<p>大切なのは、売り込みばかりにしないことです。役に立つ情報や気遣いの一言を中心にすると、受け取る側の負担が軽くなり、ブロックされにくくなります。</p>
+<p class="note"><b>通数について</b>ステップ配信で送るメッセージは、LINE 公式アカウントの通数に数えます。友だちが増えるほど使う通数も増えるので、プランの上限と合わせて設計します。</p>
+
+<h2 id="limit">ステップ配信だけでは届かないこと</h2>
+<p>ステップ配信は「友だち追加から何日後」のように、きっかけからの日数で動きます。そのため、次のようなことは苦手です。</p>
+<ul>
+<li>2回目、3回目の来店日を基準に送ること</li>
+<li>「最後の来店から3か月が過ぎた人」に送ること</li>
+<li>メニューごとに違う時期に送ること（カラーとカットで目安が違う、など）</li>
+</ul>
+<p>LINE 公式アカウントには、来店日やメニューを記録する機能はありません。こうした送り分けをしたい場合は、来店の記録を別に持っておく必要があります。</p>
+
+<h2 id="sleep">しばらく来ていない方への連絡</h2>
+<p>来店の記録をスプレッドシートで持っている場合は、GAS（Google Apps Script）と組み合わせて、「最後の来店から一定期間が過ぎた方」を毎日自動で探し、LINE で連絡することができます。そのためには、スプレッドシートの記録とその人の LINE がひも付いている必要があります。予約を LINE 経由のフォームで受け付けるなどして、最初からひも付けておくのが確実です（<a href="/column/line-reservation-auto.html">予約の自動化の記事</a>で説明しています）。</p>
+<p>しばらく来ていない方へのメッセージは、通常の配信と内容を変えます。</p>
+<ul>
+<li>季節の話題から入る：「寒くなってきましたが、お変わりありませんか」</li>
+<li>変わったことを伝える：「メニューを少し見直しました」</li>
+<li>短く、押しつけない：2〜3行で、予約の入口を添える程度に</li>
+</ul>
+<p>何度も送り続けると負担になるので、送る回数の上限も決めておきます。</p>
+
+<h2 id="next">次の予約につなげる導線</h2>
+<p>フォローの連絡より確実なのは、来店のときに次の予約を決めてもらうことです。LINE はその後押しにも使えます。</p>
+<ul>
+<li>リッチメニューに「予約する」ボタンを目立つように置く</li>
+<li>来店後のメッセージに、予約フォームへのリンクを入れる</li>
+<li>予約が入ったら、前日にリマインドを送る（通数を使います）</li>
+</ul>
+<p>帰り道や自宅で「次はいつにしよう」と思ったときに、すぐ予約できる入口があるかどうかで、行動に移しやすさは変わります。</p>
+
+<h2>メッセージの例</h2>
+<pre><code>〇〇さん、先日はご来店ありがとうございました。
+その後、いかがお過ごしですか。
+
+前回から2か月ほど経ちました。
+気になるところがあれば、いつでもご相談ください。
+ご予約は下のメニューの「予約する」からどうぞ。</code></pre>
+<p>相手の名前と、前回からの期間に触れると、一斉に送ったお知らせとは違う、自分に向けた連絡だと感じてもらいやすくなります。名前を差し込むには、表示名を使う方法と、スプレッドシートの記録を使う方法があります。</p>
+
+<h2>効果の見方</h2>
+<p>フォローの仕組みを作ったら、しばらくしてから効果を確かめます。管理画面ではメッセージの開封やクリックを、来店の記録があればその後の予約の有無を見られます。送った人と送らなかった人、送る時期を変えた場合などを比べると、自分のお店に合った時期や文面が分かってきます。</p>
+
+<h2>来店記録とひも付けるときの考え方</h2>
+<p>しばらく来ていない方に連絡するには、「その人が最後にいつ来たか」と「その人の LINE」がつながっている必要があります。つなぎ方には、たとえば次のような方法があります。</p>
+<ul>
+<li><strong>予約を LINE 経由で受け付ける</strong>：予約フォームに LINE のユーザー ID が入る形にしておけば、予約の記録がそのまま来店の記録になります</li>
+<li><strong>来店時に LINE で一言送ってもらう</strong>：受付で「LINE で『来店』と送ってください」とお願いし、GAS が日時とともに記録する</li>
+<li><strong>今の顧客台帳に LINE の ID の列を足す</strong>：上のどちらかの方法で ID を受け取り、台帳と照らし合わせる</li>
+</ul>
+<p>どの方法でも、お客様の名前や来店の記録を扱うことになります。記録を見られる人を限ること、プライバシーポリシーに利用目的を書いておくことも、あわせて準備します。</p>
+
+<h2>送りすぎないための決めごと</h2>
+<ul>
+<li>同じ方に送る連絡は、間隔と回数の上限を決めておく</li>
+<li>ブロックされた方は、送る対象から外れるようにしておく</li>
+<li>「連絡は不要」と言われた方は、記録に印を付けて送らない</li>
+</ul>
+<p>フォローは、相手にとってうれしい頻度であることが前提です。送る側の都合で回数を増やすと、かえって関係が途切れる原因になります。</p>
+
+<h2>よくある質問</h2>
+<h3>ステップ配信を来店のたびにやり直すことはできますか？</h3>
+<p>ステップ配信の開始条件には、友だち追加のほか「オーディエンス」を使えます。ただ、来店のたびに最初から送り直す、といった細かな動きは、来店記録と GAS を組み合わせたほうが組み立てやすい場合があります。</p>
+
+<h2>まとめ</h2>
+<p>来店後のフォローは、ステップ配信で「来店直後から一定期間」を自動にし、それ以降は来店記録をもとに必要な方にだけ連絡する、という二段構えで考えると整理しやすくなります。どちらも、売り込みより「思い出すきっかけ」を届けることが中心です。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>来店後のフォローを仕組みにしたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-step-delivery-scenario.html"><span class="tag">LINE コラム</span><h3>ステップ配信のシナリオ設計5段階</h3><p>友だち追加から相談の申し込みまでを、5つの段階で設計する手順です。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-reservation-auto.html"><span class="tag">LINE コラム</span><h3>LINE と GAS で予約の受付とリマインドを自動にする</h3><p>フォーム受付・記録・確認メッセージ・前日リマインドを順に組み立てます。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/glossary/step-delivery.html"><span class="tag">用語集</span><h3>ステップ配信とは</h3><p>友だち追加などをきっかけに、決めた順番でメッセージを送る機能です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

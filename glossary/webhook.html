@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webhook とは——LINE で起きたことを知らせる仕組み｜Form Flow Work</title>
+<meta name="description" content="Webhook とは、LINE で友だち追加やメッセージの受信などが起きたとき、決めておいた宛先へ知らせを送る仕組みです。GAS と組み合わせた処理の流れ、Webhook がないとできないこと、設定に必要なもの、気をつけたい点を説明します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/glossary/webhook.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="Webhook とは——LINE で起きたことを知らせる仕組み｜Form Flow Work">
+<meta property="og:description" content="Webhook とは、LINE で友だち追加やメッセージの受信などが起きたとき、決めておいた宛先へ知らせを送る仕組みです。GAS と組み合わせた処理の流れ、Webhook がないとできないこと、設定に必要なもの、気をつけたい点を説明します。">
+<meta property="og:url" content="https://formflowwork.com/glossary/webhook.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "用語集", "item": "https://formflowwork.com/glossary/"}, {"@type": "ListItem", "position": 3, "name": "Webhook とは——LINE で起きたことを知らせる仕組み"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Webhook とは", "description": "Webhook とは、LINE で友だち追加やメッセージの受信などが起きたとき、決めておいた宛先へ知らせを送る仕組みです。GAS と組み合わせた処理の流れ、Webhook がないとできないこと、設定に必要なもの、気をつけたい点を説明します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/glossary/webhook.html", "inLanguage": "ja", "about": {"@type": "DefinedTerm", "name": "Webhook", "description": "LINE で友だち追加やメッセージの受信などが起きたとき、決めておいた宛先（URL）へ知らせを送る仕組み。", "inDefinedTermSet": "https://formflowwork.com/glossary/"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/glossary/">用語集</a></li><li aria-current="page">Webhook とは——LINE で起きたことを知らせる仕組み</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">用語集</span>
+    <h1>Webhook とは</h1>
+    <p class="lead">LINE で何かが起きたとき（友だち追加、メッセージの受信、ブロックなど）に、LINE が決めておいた宛先（URL）へ「こんなことがありました」と知らせを送る仕組みです。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<h2>流れ</h2>
+<ol>
+<li>お客様が LINE でメッセージを送る（または友だち追加する）</li>
+<li>LINE が、登録された宛先（GAS で作った URL など）へ知らせを送る</li>
+<li>GAS が知らせを読んで、記録・返事・通知などを行う</li>
+</ol>
+<p>LINE は「何が起きたか」を伝えるだけで、何をするかは受け取った側（GAS）が決めます。知らせには、出来事の種類、送り主の ID、日時、メッセージの本文などが入っています。</p>
+
+<h2>Webhook がないとできないこと</h2>
+<p>Webhook を使わない場合、GAS は LINE で何かが起きたことを知る方法がありません。管理画面の応答メッセージのように「決まった言葉に決まった返事」はできますが、次のようなことは Webhook が必要です。</p>
+<ul>
+<li>友だち追加やメッセージを、スプレッドシートに記録する</li>
+<li>届いた内容やスプレッドシートの情報をもとに返事を変える</li>
+<li>問い合わせが届いたことを担当者に知らせる</li>
+</ul>
+<p>届いたメッセージへの返信（Reply）は、LINE 公式アカウントの通数に数えません。</p>
+
+<h2>設定に必要なもの</h2>
+<ul>
+<li>LINE 公式アカウントで Messaging API を有効にする（管理画面の設定から。有効にすると LINE Developers にチャネルが作られます）</li>
+<li>知らせを受け取るプログラム（GAS をウェブアプリとして公開し、URL を発行する）</li>
+<li>LINE Developers で、その URL を Webhook の宛先として登録し、利用をオンにする</li>
+<li>返事を送るためのチャネルアクセストークン</li>
+</ul>
+
+<h2>気をつけたいこと</h2>
+<ul>
+<li>管理画面の応答メッセージと GAS の両方が同じ言葉に返事をすると、二重に届くことがある</li>
+<li>GAS のプログラムを直したら、公開し直さないと反映されない。URL が変わった場合は LINE Developers の登録も直す</li>
+<li>URL とトークンは社外に出さない</li>
+<li>止まってもお客様からは「返事が来ない」としか見えないため、エラーに気づける仕組みを入れておく</li>
+</ul>
+<p>詳しい説明は <a href="/column/line-webhook-gas.html">Webhook とは何か——LINE と GAS をつなぐ仕組み</a>をご覧ください。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>LINE とスプレッドシートをつなぎたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-webhook-gas.html"><span class="tag">LINE コラム</span><h3>Webhook とは何か——LINE と GAS をつなぐ仕組み</h3><p>LINE で起きたことを GAS が受け取る流れを、専門用語を減らして説明します。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/glossary/gas.html"><span class="tag">用語集</span><h3>GAS（Google Apps Script）とは</h3><p>スプレッドシートや Gmail を自動で動かす、Google の仕組みです。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-gas-automation-guide.html"><span class="tag">LINE コラム</span><h3>LINE と GAS でできること・できないこと</h3><p>GAS で作れる自動化の範囲と、無料枠の上限・準備するものを整理します。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

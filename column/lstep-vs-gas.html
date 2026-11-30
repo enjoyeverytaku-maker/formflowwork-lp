@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lステップと GAS 連携の比べ方——費用・機能・運用の手間｜Form Flow Work</title>
+<meta name="description" content="LINE 公式アカウントを広げる方法として、Lステップのような拡張ツールを契約するやり方と、GAS とスプレッドシートで組み立てるやり方があります。公式サイトで確認できる料金と、機能・運用の手間の違いから、どちらが合うかを考える材料をまとめました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/lstep-vs-gas.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="Lステップと GAS 連携の比べ方——費用・機能・運用の手間｜Form Flow Work">
+<meta property="og:description" content="LINE 公式アカウントを広げる方法として、Lステップのような拡張ツールを契約するやり方と、GAS とスプレッドシートで組み立てるやり方があります。公式サイトで確認できる料金と、機能・運用の手間の違いから、どちらが合うかを考える材料をまとめました。">
+<meta property="og:url" content="https://formflowwork.com/column/lstep-vs-gas.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "Lステップと GAS 連携の比べ方——費用・機能・運用の手間"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Lステップと GAS 連携の比べ方——費用・機能・運用の手間", "description": "LINE 公式アカウントを広げる方法として、Lステップのような拡張ツールを契約するやり方と、GAS とスプレッドシートで組み立てるやり方があります。公式サイトで確認できる料金と、機能・運用の手間の違いから、どちらが合うかを考える材料をまとめました。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/lstep-vs-gas.html", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "後から GAS からLステップに移ることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。ただし、GAS で作った記録（スプレッドシートの友だちの一覧など）をそのまま移せるとは限らないため、移るときに何を引き継ぐかを確かめる必要があります。最初から記録の形を整理しておくと、移るときの手間が減ります。"}}, {"@type": "Question", "name": "GAS 連携でも、管理画面のステップ配信やリッチメニューは使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。管理画面の機能はそのまま使い、足りないところだけ GAS で補う、という組み合わせが一般的です。ただし、管理画面の応答メッセージと GAS の返事が同じ言葉に重ならないよう、役割を決めておきます。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">Lステップと GAS 連携の比べ方——費用・機能・運用の手間</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">LINE 公式アカウント</span>
+    <h1>Lステップと GAS 連携の<wbr>比べ方</h1>
+    <p class="lead">LINE 公式アカウントの自動化を考えると、拡張ツールの名前と、GAS で作る方法の両方に行き当たります。どちらが優れているかではなく、何をしたいか・誰が運用するかで向き不向きが分かれます。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<nav class="toc"><b>この記事の内容</b><ol>
+<li><a href="#what">2つのやり方の違い</a></li>
+<li><a href="#cost">費用の比べ方</a></li>
+<li><a href="#func">機能の比べ方</a></li>
+<li><a href="#ops">運用の手間の比べ方</a></li>
+<li><a href="#choose">向いているケース</a></li>
+</ol></nav>
+
+<h2 id="what">2つのやり方の違い</h2>
+<p><strong>拡張ツール（Lステップなど）</strong>は、LINE 公式アカウントとつないで使う有料・無料のサービスです。顧客の分類（タグ）、条件による配信の出し分け、ボタンごとの反応の集計などを、専用の管理画面で設定できます。</p>
+<p><strong>GAS 連携</strong>は、Google が用意している GAS（Google Apps Script）で小さなプログラムを書き、LINE の Messaging API とつなぐやり方です。友だち追加や届いたメッセージを受け取り、スプレッドシートへの記録や、決まった時刻の送信などを行います。</p>
+<p>どちらも、LINE 公式アカウントそのものの利用料（月額0円のプランから）は別にかかります。この点は共通です。</p>
+
+<h2 id="cost">費用の比べ方</h2>
+<p>Lステップの公式サイトの料金表（2026年11月30日に確認）では、次のプランが案内されています。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Lステップのプラン</th><th>月額（税込）</th><th>月間配信数</th></tr></thead>
+<tbody>
+<tr><td>フリープラン</td><td>0円</td><td>200通まで</td></tr>
+<tr><td>スタートプラン</td><td>5,000円</td><td>5,000通まで</td></tr>
+<tr><td>スタンダードプラン</td><td>21,780円</td><td>30,000通まで</td></tr>
+<tr><td>プロプラン</td><td>32,780円</td><td>50,000通まで</td></tr>
+</tbody></table></div>
+<p>同じ料金表には、LINE 公式アカウントの利用料は別料金と書かれています。最新の内容は <a href="https://linestep.jp/lp/01/plan.html" rel="noopener">Lステップの料金ページ</a>でご確認ください。</p>
+<p>GAS 連携の場合、GAS を使うための月額費用はかかりません。かかるのは、最初に仕組みを作る手間（自分で作る時間、または構築費）です。ただし GAS には、1日に外部へ通信できる回数や、1回の実行時間などの上限があります。一般の Google アカウントでは、外部への通信が1日20,000回、1回の実行は6分まで、といった上限です（<a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener">Google の公式ドキュメント</a>）。小さなお店や事務所の使い方で問題になることは多くありませんが、上限があることは知っておきます。</p>
+<p>費用を比べるときは、月額だけでなく「何年使うか」「作る手間を誰が負担するか」「変えたくなったときに誰が直すか」まで含めて考えると、判断を誤りにくくなります。</p>
+
+<h2 id="func">機能の比べ方</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>やりたいこと</th><th>拡張ツール</th><th>GAS 連携</th></tr></thead>
+<tbody>
+<tr><td>顧客をタグで分類し、条件で配信を出し分ける</td><td>管理画面で設定できる</td><td>スプレッドシートで作れるが、作り込みが必要</td></tr>
+<tr><td>ボタンごとの反応の集計</td><td>機能として用意されていることが多い</td><td>自分で記録と集計の仕組みを作る</td></tr>
+<tr><td>フォームの回答をスプレッドシートに残す</td><td>ツールの機能や連携による</td><td>Google フォーム・スプレッドシートと直接つなげる</td></tr>
+<tr><td>Google カレンダーや Gmail との連携</td><td>ツールの連携機能による</td><td>Google のサービスと直接つなげる</td></tr>
+<tr><td>自社の決まりに合わせた細かな処理</td><td>ツールの機能の範囲で</td><td>プログラムで自由に書ける</td></tr>
+</tbody></table></div>
+<p>おおまかに言うと、<strong>配信の出し分けや分析を画面で細かく扱いたいなら拡張ツール</strong>、<strong>Google のサービスとつないで記録や通知を自動にしたいなら GAS</strong> が得意です。</p>
+<p>なお、友だち追加をきっかけにメッセージを順番に送る「ステップ配信」や、属性による「絞り込み配信」は、LINE 公式アカウントの管理画面でも標準で使えます。ステップ配信を使うためだけに拡張ツールが必要、というわけではありません。</p>
+
+<h2 id="ops">運用の手間の比べ方</h2>
+<p>見落としやすいのが、作った後の運用です。</p>
+<ul>
+<li><strong>拡張ツール</strong>：画面で設定を変えられるので、担当者が操作を覚えれば社内で回せます。一方で、ツールの仕様変更や料金改定の影響を受けます。</li>
+<li><strong>GAS 連携</strong>：文言などをスプレッドシートから変えられるように作っておけば、日々の変更は社内でできます。仕組みそのものを変えるときはプログラムの修正が必要になるため、手順書や、元に戻す方法を残しておくことが大切です。</li>
+</ul>
+<p>どちらの場合も、「誰が設定を変えられるか」「止まったときに誰が気づくか」を決めておかないと、作った人がいなくなったときに困ります。</p>
+
+<h2 id="choose">向いているケース</h2>
+<h3>拡張ツールが向いているケース</h3>
+<ul>
+<li>友だちが多く、配信の出し分けを細かく設計したい</li>
+<li>ボタンや配信ごとの反応を見ながら改善を続けたい</li>
+<li>社内に、ツールの操作を担当できる人がいる</li>
+</ul>
+<h3>GAS 連携が向いているケース</h3>
+<ul>
+<li>予約や問い合わせを、スプレッドシートに記録して管理したい</li>
+<li>Google フォーム・カレンダー・Gmail を日常的に使っている</li>
+<li>毎月のツール代をかけず、必要な機能だけを作りたい</li>
+</ul>
+<p>最初は LINE 公式アカウントの標準機能と GAS で必要な部分だけを作り、配信の出し分けや分析が本格的に必要になったら拡張ツールを検討する、という順番も現実的です。</p>
+<p>Form Flow Work の LINE 公式アカウントの構築は、有料の拡張ツールを使わず、GAS とスプレッドシートで組み立てています。内容は <a href="/services/line.html">LINE 公式アカウントの構築</a>のページにまとめています。</p>
+
+<h2>年単位で比べてみる</h2>
+<p>月額の費用は、年単位にすると違いが分かりやすくなります。先ほどの Lステップの料金表の金額で計算すると、ツールの利用料だけで次のようになります（LINE 公式アカウントの利用料は別）。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Lステップのプラン</th><th>月額（税込）</th><th>1年分</th><th>3年分</th></tr></thead>
+<tbody>
+<tr><td>スタートプラン</td><td>5,000円</td><td>60,000円</td><td>180,000円</td></tr>
+<tr><td>スタンダードプラン</td><td>21,780円</td><td>261,360円</td><td>784,080円</td></tr>
+<tr><td>プロプラン</td><td>32,780円</td><td>393,360円</td><td>1,180,080円</td></tr>
+</tbody></table></div>
+<p>GAS 連携の場合はこの部分がかからない代わりに、最初に作る費用と、仕組みを変えるときの修正の費用がかかります。どちらが得かは、使いたい機能と期間で変わります。拡張ツールなら機能の追加や改善がツール側で続いていく、という利点もあるので、金額だけでなく「その機能が自分に必要か」もあわせて考えます。</p>
+
+<h2>決める前に確かめておきたいこと</h2>
+<p>どちらにするかを決める前に、次の点を書き出してみると、自分に合うほうが見えてきます。</p>
+<ol>
+<li><strong>やりたいことの一覧</strong>：自動返信、予約の受付、リマインド、配信の出し分け、反応の集計など、優先順に並べる</li>
+<li><strong>友だちの数と、配信の回数</strong>：今と1年後の見込み。LINE 公式アカウントのプランにも関わります</li>
+<li><strong>今使っている道具</strong>：Google のスプレッドシートやカレンダーを日常的に使っているか</li>
+<li><strong>運用する人</strong>：画面の操作を覚えて設定を変える人がいるか、仕組みは外に任せたいか</li>
+<li><strong>使う期間</strong>：月額の費用と、最初に作る費用を、何年分で比べるか</li>
+</ol>
+<p>上の1で「配信の出し分け」「反応の集計」が上位に来るなら拡張ツール、「記録」「予約」「Google のサービスとの連携」が上位に来るなら GAS 連携、というのが一つの目安です。両方が必要な場合は、まず標準の機能でできる範囲を確かめ、足りないところから順に考えます。</p>
+
+<h2>よくある質問</h2>
+<h3>後から GAS からLステップに移ることはできますか？</h3>
+<p>できます。ただし、GAS で作った記録（スプレッドシートの友だちの一覧など）をそのまま移せるとは限らないため、移るときに何を引き継ぐかを確かめる必要があります。最初から記録の形を整理しておくと、移るときの手間が減ります。</p>
+<h3>GAS 連携でも、管理画面のステップ配信やリッチメニューは使えますか？</h3>
+<p>使えます。管理画面の機能はそのまま使い、足りないところだけ GAS で補う、という組み合わせが一般的です。ただし、管理画面の応答メッセージと GAS の返事が同じ言葉に重ならないよう、役割を決めておきます。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>自分の場合はどちらが合うか、相談する</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-gas-automation-guide.html"><span class="tag">LINE コラム</span><h3>LINE と GAS でできること・できないこと</h3><p>GAS で作れる自動化の範囲と、無料枠の上限・準備するものを整理します。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-kouchiku-daikou-hiyou.html"><span class="tag">LINE コラム</span><h3>LINE 公式アカウントにかかる費用の内訳</h3><p>利用料・ツール代・構築費を分けて考え、自分で設定する場合との比べ方を整理します。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/glossary/gas.html"><span class="tag">用語集</span><h3>GAS（Google Apps Script）とは</h3><p>スプレッドシートや Gmail を自動で動かす、Google の仕組みです。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

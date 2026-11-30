@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel のマクロ（VBA）が急に動かなくなったときの確認ポイント（ブロック表示・参照設定・64ビット・退職）｜Form Flow Work</title>
+<meta name="description" content="先月まで動いていた Excel のマクロ（VBA）が急に動かないときの確認ポイント。インターネットから取得したファイルのマクロのブロック、参照設定の MISSING、64ビット版 Office、ファイルの場所や CSV の列の変化、作った人の退職まで、Microsoft の公式情報をもとに解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/excel-vba-macro-troubleshooting.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="Excel のマクロ（VBA）が急に動かなくなったときの確認ポイント（ブロック表示・参照設定・64ビット・退職）｜Form Flow Work">
+<meta property="og:description" content="先月まで動いていた Excel のマクロ（VBA）が急に動かないときの確認ポイント。インターネットから取得したファイルのマクロのブロック、参照設定の MISSING、64ビット版 Office、ファイルの場所や CSV の列の変化、作った人の退職まで、Microsoft の公式情報をもとに解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/excel-vba-macro-troubleshooting.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"Excel のマクロが急に動かなくなったときの確認ポイント"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Excel のマクロが急に動かなくなったときの確認ポイント", "description": "先月まで動いていた Excel のマクロ（VBA）が急に動かないときの確認ポイント。インターネットから取得したファイルのマクロのブロック、参照設定の MISSING、64ビット版 Office、ファイルの場所や CSV の列の変化、作った人の退職まで、Microsoft の公式情報をもとに解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/excel-vba-macro-troubleshooting.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">Excel のマクロが急に動かなくなったときの確認ポイント</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">ワークフロー</span>
+    <h1>Excel のマクロが<wbr>急に動かなくなったときの<wbr>確認ポイント</h1>
+    <p class="lead">毎月の集計に使っているマクロが、誰も触っていないのに急に動かない。そんなときの原因は、マクロの外側にあることがほとんどです。表示されるメッセージと最近の変化から、確認する順番に沿って原因を絞り込む方法をまとめます。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#first">最初に確かめる3つのこと</a></li>
+        <li><a href="#block">「セキュリティ リスク」と出てマクロが動かない</a></li>
+        <li><a href="#ref">参照設定のエラー（MISSING）</a></li>
+        <li><a href="#bit">64ビット版の Office で動かない</a></li>
+        <li><a href="#place">ファイルの場所・名前・シートが変わった</a></li>
+        <li><a href="#person">作った人が退職・異動した</a></li>
+        <li><a href="#prevent">次に止まったときのために残しておくこと</a></li>
+      </ol>
+    </nav>
+
+    <p>先月まで普通に動いていた Excel のマクロ（VBA）が、今月になって急に動かない。ボタンを押しても何も起きない、見たことのないエラーが出る。毎月の集計や帳票作りをマクロに頼っている現場では、締めの直前にこうなると本当に困ります。</p>
+    <p>マクロ自体を誰も触っていないのに動かなくなった場合、原因はマクロの外側、つまり Office の設定、パソコンの環境、ファイルの置き場所、読み込んでいるデータの形の変化にあることが多いです。この記事では、確認する順番に沿って、Microsoft の公式ドキュメントで確認できることを中心にまとめます。</p>
+
+    <h2 id="first">最初に確かめる3つのこと</h2>
+    <p>原因を探す前に、次の3つを確かめておくと、その後の切り分けが早くなります。</p>
+    <ol>
+      <li><strong>何が表示されているか：</strong>エラーメッセージや、画面上部の黄色・赤色の帯（バナー）の文言をそのまま控える。スクリーンショットでも構いません</li>
+      <li><strong>いつから、誰の環境で動かないか：</strong>全員なのか、特定の人のパソコンだけなのか。特定の人だけなら、その人の環境の違い（Office のバージョン、ファイルの開き方）を疑います</li>
+      <li><strong>最近変わったこと：</strong>パソコンの入れ替え、Office の更新、ファイルの保存場所の移動、読み込むデータの様式の変更、担当者の交代</li>
+    </ol>
+    <p>作業に入る前に、<strong>ファイルのコピーを取っておく</strong>ことも忘れないでください。原因を探す途中で設定やコードを変えて、元の状態が分からなくなるのを防ぐためです。</p>
+
+    <h2 id="block">「セキュリティ リスク」と出て<wbr>マクロが動かない</h2>
+    <p>ファイルを開いたときに、画面の上部に「セキュリティ リスク」という帯（バナー）が出て、マクロが実行されないことがあります。これは、インターネットから取得したファイルに含まれるマクロを、Office が既定でブロックするようになったためです。Microsoft の公式ドキュメントでは、Windows 版の Excel・Word・PowerPoint・Access などが対象で、Microsoft 365 の更新チャネルごとに2022年から順に適用されたと説明されています。Mac 版や Web 版の Office は対象外です。</p>
+    <h3>どんなファイルがブロックされるか</h3>
+    <p>Windows は、インターネットから取得したファイルに「Mark of the Web（MOTW）」という印を付けます。ブラウザでダウンロードしたファイルや、メールの添付ファイルを保存したものが典型です。この印が付いたファイルのマクロがブロックされます。</p>
+    <p>経理の現場で起きやすいのは、次のような場面です。</p>
+    <ul>
+      <li>取引先や本社から、マクロ付きの集計ファイルをメールで受け取った</li>
+      <li>以前は社内のファイルサーバーに置いていたファイルを、メールやブラウザ経由でやり取りするようになった</li>
+      <li>ネットワーク共有のファイルを、IP アドレスで指定して開いている</li>
+    </ul>
+    <p>最後のケースは、社内のファイルでも、その場所が「信頼済みサイト」や「ローカル イントラネット」として扱われていないとブロックされることがある、と Microsoft のドキュメントに書かれています。</p>
+    <h3>信頼できるファイルの場合の解除方法</h3>
+    <p>出どころが確かなファイルであれば、個別にブロックを解除できます。ファイルを右クリックして［プロパティ］を開き、［全般］タブの下にある［許可する］（Microsoft のドキュメントでは「ブロック解除」と表記）のチェックを入れて［OK］を押します。これでファイルから MOTW が外れ、次に開いたときにマクロが動くようになります。</p>
+    <p>毎月同じ種類のファイルを受け取る場合は、パソコン上の特定のフォルダを Excel の「信頼できる場所」に登録し、そこに保存してから開く方法もあります。ただし、信頼できる場所に置いたファイルはマクロのブロックが行われないため、その場所に誰がファイルを置けるかは慎重に管理する必要があります。ネットワーク上の場所を信頼できる場所にすることは、Microsoft は推奨していません。</p>
+    <div class="note warn"><b>出どころの分からないファイルは解除しない</b>マクロのブロックは、マクロを悪用したウイルスやランサムウェアを防ぐための仕組みです。送り主に心当たりがない、普段と違う経路で届いた、というファイルは解除せずに、社内のシステム担当者に相談してください。会社で管理しているパソコンでは、管理者のポリシーで解除できない設定になっていることもあります。</div>
+    <p>OneDrive や SharePoint に置いたファイルは、ブラウザでダウンロードして開くと MOTW が付くことがある一方、［デスクトップ アプリで開く］で開いた場合や、OneDrive の同期クライアントで同期したファイルには MOTW が付かないと説明されています。開き方を変えるだけで解決する場合もあります。</p>
+
+    <h2 id="ref">参照設定のエラー（MISSING）</h2>
+    <p>マクロを実行すると「コンパイル エラー：プロジェクトまたはライブラリが見つかりません」と表示される場合は、<strong>参照設定</strong>を確認します。参照設定とは、マクロが Excel 以外の機能（Outlook でのメール送信、Word の操作、外部のライブラリなど）を使うために、そのライブラリを読み込む設定です。</p>
+    <p>確認の手順は次のとおりです。</p>
+    <ol>
+      <li>Excel で Alt＋F11 を押して VBA の編集画面（VBE）を開く</li>
+      <li>メニューの［ツール］→［参照設定］を開く</li>
+      <li>チェックが入っている項目のうち、先頭に「MISSING」（日本語の画面では「参照不可」）と付いているものを探す</li>
+    </ol>
+    <p>Microsoft のドキュメントでは、見つからない参照があると、それが解決されるまでコードを実行できないとされています。見つからない参照は、正しい場所のファイルを指定し直すか、使っていないものであればチェックを外して解除します。</p>
+    <p>このエラーは、マクロを作った人のパソコンと、使う人のパソコンで、入っているソフトやバージョンが違うときに起きやすいものです。たとえば、作った人のパソコンにしか入っていないライブラリを参照していた、パソコンの入れ替えで Office のバージョンが変わった、という場合です。</p>
+
+    <h2 id="bit">64ビット版の Office で動かない</h2>
+    <p>パソコンを入れ替えたら、マクロを開いた時点でエラーが出るようになった、という場合は、Office が32ビット版から64ビット版に変わったことが原因かもしれません。Microsoft のドキュメントによると、Office 2019 と Microsoft 365 からは64ビット版が既定です。</p>
+    <p>古いマクロの中には、Windows の機能を直接呼び出すための <code>Declare</code> という宣言を使っているものがあります。64ビット版の Office では、この <code>Declare</code> 文に <code>PtrSafe</code> というキーワードが必要で、ない場合はエラーになります。さらに、ポインターやハンドルを扱う変数の型も64ビットに対応したもの（<code>LongPtr</code> など）に直す必要があるとされています。<code>PtrSafe</code> を付け足すだけではエラーは消えても正しい値が返らないことがあるため、この修正は内容を理解したうえで行う必要があります。</p>
+    <p>コードの先頭付近に <code>Declare</code> で始まる行があるかどうかを、VBE の検索（Ctrl＋F）で探すと、該当するかどうかの見当がつきます。</p>
+
+    <h2 id="place">ファイルの場所・名前・シートが変わった</h2>
+    <p>エラーが出ずに、何も起きない・結果がおかしい、という場合は、マクロが読みに行くファイルやシートが変わっていないかを疑います。業務で使うマクロは、次のような前提をコードの中に直接書いていることがよくあります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>コードに書かれがちな前提</th><th>変わるきっかけ</th></tr></thead>
+        <tbody>
+          <tr><td>読み込むファイルの保存場所（C:\Users\…や共有フォルダのパス）</td><td>パソコンの入れ替え、ユーザー名の変更、共有フォルダの移行</td></tr>
+          <tr><td>ファイル名やシート名</td><td>ファイル名に日付を入れる運用への変更、シート名の書き換え</td></tr>
+          <tr><td>列の位置（「C列が金額」など）</td><td>システムから出力する CSV の列が増えた・並びが変わった</td></tr>
+          <tr><td>データの最終行の探し方</td><td>途中に空行が入った、合計行が追加された</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>特に多いのが、会計ソフトや販売管理システムから出力する CSV の列の並びが、システムの更新で変わったケースです。マクロは前と同じ列を読んでいるので、エラーにはならずに違う数字を集計してしまいます。毎月の集計結果を前月と見比べて、桁が違う・ゼロになっている項目がないかを確かめる習慣があると、こうした変化に早く気づけます。</p>
+    <p>コードの中でパスやシート名を探すには、VBE で Ctrl＋F を押し、「検索する場所」を［カレント プロジェクト］にして、「\」や「Sheets(」「Worksheets(」などの語で検索すると見つけやすくなります。</p>
+
+    <h2 id="person">作った人が退職・異動した</h2>
+    <p>マクロを作った人がいなくなった後に止まると、原因が分かっても直せる人がいない、という状態になりがちです。この場合は、慌ててコードを書き換える前に、次の順で現状を整理します。</p>
+    <ol>
+      <li><strong>ファイルを保全する：</strong>今のファイルをコピーし、日付を付けて保管する</li>
+      <li><strong>何をするマクロかを書き出す：</strong>どのボタンを押すと、何を読み込み、何を作るのか。使っている人に聞きながら、入力と出力を一覧にする</li>
+      <li><strong>外部とのつながりを洗い出す：</strong>読み込むファイルのパス、参照設定、メール送信の有無、パスワードの有無</li>
+      <li><strong>止まると困る時期を確認する：</strong>月次の締め、給与計算、請求書の発行など、いつまでに動いていないと困るか</li>
+    </ol>
+    <p>VBA プロジェクトにパスワードがかかっていて中身が見られない場合は、前任者や社内の管理者に確認するのが先です。勝手にパスワードを外そうとするのは避けてください。</p>
+    <p>考え方は GAS の引き継ぎと共通する部分が多いので、「<a href="/column/gas-handover-checklist.html">前任者が作った GAS を引き継ぐときのチェックリスト</a>」も参考になります。マクロを今後も使い続けるか、スプレッドシートや別の仕組みに置き換えるかの判断については「<a href="/column/spreadsheet-vs-gas-vs-tool.html">関数・GAS・有料ツールのどれで解決するか</a>」で扱っています。</p>
+
+    <h2 id="prevent">次に止まったときのために残しておくこと</h2>
+    <p>一度直したら、同じことで困らないように、次のものを残しておきます。</p>
+    <ul>
+      <li><strong>使い方のメモ：</strong>どのファイルを、どこに置いて、どのボタンを押すか。1ページで構いません</li>
+      <li><strong>前提の一覧：</strong>コードの中に書かれているパス・シート名・列の位置。できれば設定用のシートに移し、コードを触らずに変えられるようにする</li>
+      <li><strong>動いていたときのファイル：</strong>直す前と直した後のファイルを、日付を付けて保管する</li>
+      <li><strong>確認の方法：</strong>結果が正しいかを確かめる方法（合計が元データと一致するか、件数が合うかなど）</li>
+    </ul>
+    <p>マクロに限らず、業務の仕組みは「作った人しか分からない」状態になった時点で止まりやすくなります。動いているうちに記録を残しておくことが、一番の予防になります。</p>
+    <p>参考にした Microsoft の公式ドキュメントは次のとおりです。</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/ja-jp/microsoft-365-apps/security/internet-macros-blocked">インターネットからのマクロは、Office で既定でブロックされます（Microsoft Learn）</a></li>
+      <li><a href="https://learn.microsoft.com/ja-jp/office/vba/language/reference/user-interface-help/can-t-find-project-or-library">プロジェクトまたはライブラリが見つかりません（Microsoft Learn）</a></li>
+      <li><a href="https://learn.microsoft.com/ja-jp/office/vba/language/concepts/getting-started/64-bit-visual-basic-for-applications-overview">64 ビット Visual Basic for Applications の概要（Microsoft Learn）</a></li>
+    </ul>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>止まってしまったマクロや、前任者が作った仕組みを見てほしい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/gas-handover-checklist.html"><span class="tag">コラム</span><h3>前任者の GAS を引き継ぐときのチェックリスト</h3><p>トリガーの持ち主・プロパティ・権限・実行ログ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/spreadsheet-vs-gas-vs-tool.html"><span class="tag">コラム</span><h3>関数・GAS・有料ツールのどれで解決するか</h3><p>費用・保守・引き継ぎの観点で選ぶ目安</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

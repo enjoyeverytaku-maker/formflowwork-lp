@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出納帳から日繰り資金繰り表をGASで自動作成した事例｜Form Flow Work</title>
+<meta name="description" content="金融機関・支援機関に出す資金繰り表を、複数口座の出納帳から毎月手作業で作っていた福祉・介護サービス法人の事例。科目の対応表で自動仕分けし、日繰り資金繰り表と月次推移表を GAS で自動作成しました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/cases/cashflow-sheet.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="出納帳から日繰り資金繰り表をGASで自動作成した事例｜Form Flow Work">
+<meta property="og:description" content="金融機関・支援機関に出す資金繰り表を、複数口座の出納帳から毎月手作業で作っていた福祉・介護サービス法人の事例。科目の対応表で自動仕分けし、日繰り資金繰り表と月次推移表を GAS で自動作成しました。">
+<meta property="og:url" content="https://formflowwork.com/cases/cashflow-sheet.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "トップ",
+   "item": "https://formflowwork.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "実績",
+   "item": "https://formflowwork.com/cases/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "出納帳から資金繰り表を自動作成"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "出納帳から日繰り資金繰り表をGASで自動作成した事例",
+ "description": "金融機関・支援機関に出す資金繰り表を、複数口座の出納帳から毎月手作業で作っていた福祉・介護サービス法人の事例。科目の対応表で自動仕分けし、日繰り資金繰り表と月次推移表を GAS で自動作成しました。",
+ "datePublished": "2026-11-30",
+ "dateModified": "2026-11-30",
+ "author": {
+  "@type": "Person",
+  "name": "宇都宮 拓"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Form Flow Work",
+  "url": "https://formflowwork.com/"
+ },
+ "mainEntityOfPage": "https://formflowwork.com/cases/cashflow-sheet.html",
+ "image": "https://formflowwork.com/images/ogp.png",
+ "inLanguage": "ja"
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/" aria-current="page">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/cases/">実績</a></li><li aria-current="page">出納帳から資金繰り表を自動作成</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">実績6｜経理・バックオフィス</span>
+    <h1>複数口座の出納帳から、<wbr>資金繰り表を<wbr>自動で作るようにした事例</h1>
+    <p class="lead">金融機関や支援機関に出す資金繰り表を、毎月、口座ごとの出納帳から手で集計して作っている。福祉・介護サービス法人で、いつもの出納帳はそのままに、資金繰り表を自動で作るようにした事例です。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <figure class="hero-photo"><img src="/images/photo-1498049860654-af1a5c566876.jpg" alt="ノートパソコンでスプレッドシートを操作する手元"></figure>
+  </div>
+
+  <article class="narrow prose">
+<div class="table-scroll"><table>
+<tr><th>業種・部門</th><td>福祉・介護サービス法人</td></tr>
+<tr><th>ご依頼の内容</th><td>複数口座の出納帳からの、日繰り資金繰り表・月次推移表の自動作成</td></tr>
+<tr><th>使った技術</th><td>Google Apps Script / Google スプレッドシート</td></tr>
+<tr><th>結果</th><td>納品後も科目の追加・並び替え機能などの追加要望に対応しています</td></tr>
+</table></div>
+<nav class="toc" aria-label="このページの目次"><b>このページの内容</b><ol>
+<li><a href="#situation">どんな状況だったか</a></li>
+<li><a href="#cause">なぜ起きていたか・何を確かめたか</a></li>
+<li><a href="#solution">どう直したか</a></li>
+<li><a href="#result">結果</a></li>
+<li><a href="#checklist">似た状況の会社が確認するとよい点</a></li>
+<li><a href="#stack">使った技術</a></li>
+</ol></nav>
+
+<h2 id="situation">どんな状況だったか</h2>
+<p>この法人では、<strong>金融機関・支援機関に出す資金繰り表</strong>を、<strong>複数口座の出納帳から毎月手作業で</strong>作っていました。</p>
+<p>資金繰り表は、いつ・いくら入ってきて、いつ・いくら出ていき、手元にいくら残るかを日や月ごとに並べた表です。口座が複数あると、それぞれの出納帳から入出金を拾い、「利用料の入金」「給与」「家賃」といった集計用の科目に振り分け直し、日ごとに足し合わせる必要があります。毎月同じ手順のくり返しですが、手で行う以上、拾い漏れや二重の集計が起きないよう、毎回気を張る作業になります。</p>
+
+<h2 id="cause">なぜ起きていたか・何を確かめたか</h2>
+<p>手作業が必要だった理由は、<strong>出納帳の書き方と、資金繰り表で使う科目の分け方が一致していない</strong>ことにあります。出納帳の1行1行を資金繰り表のどの科目に入れるかは、手作業では作る人が毎回判断することになります。</p>
+<p>また、資金繰り表には「これから入る・出る予定」と「実際に入った・出た実績」が混ざります。予定を入れておいた入出金が実際に起きたとき、予定を消し忘れると、同じお金を二回数えることになります。</p>
+<p>そこでこの事例では、次の三つを決まりとして仕組みに持たせることにしました。</p>
+<ul>
+<li>出納帳の記載に含まれる<strong>キーワードから集計科目を決める対応表</strong></li>
+<li><strong>予定と実績を色で分け</strong>、実績が入ったら予定を置き換える扱い</li>
+<li>集計の結果が<strong>通帳の残高と合っているか</strong>の確認</li>
+</ul>
+
+<h2 id="solution">どう直したか</h2>
+<p>科目の対応表で自動仕分けし、日繰り資金繰り表と月次推移表を自動作成する仕組みを作りました。流れは次のとおりです。</p>
+<ol>
+<li>いつもの出納帳（口座ごと）は、今までどおりそのまま付ける</li>
+<li>科目の対応表（キーワード→集計科目）で、入出金を自動で仕分ける</li>
+<li>月ごとの日繰り表へ反映する。出納帳を同期すると、予定が実績に置き換わる</li>
+<li>月次のまとめを更新し、通帳の残高との差異を自動でチェックする</li>
+</ol>
+<p>ポイントは、<strong>いつもの出納帳はそのまま</strong>にしていることです。一般に、資金繰り表のために日々の記帳のやり方を変えてもらうと、現場の負担が増え、続かなくなりがちです。いつもの出納帳を入力にして、そこから先を自動にしています。</p>
+<p>予定と実績は<strong>色分け</strong>して表示し、出納帳を同期すると予定が実績に置き換わるため、二重計上を防げます。さらに、通帳残高との差異を自動でチェックすることで、集計の漏れや入力の誤りに気づけるようにしています。</p>
+<p>日繰り表の画面イメージは、<a href="/#cases">トップページの実績</a>（6 の画面イメージ）でダミーデータを使って再現しています。</p>
+
+<h2 id="result">結果</h2>
+<p>納品後も、科目の追加・並び替え機能などの追加要望に対応しています。</p>
+
+<h2 id="checklist">似た状況の会社が確認するとよい点</h2>
+<p>ここからは一般的な確認ポイントです。資金繰り表を自動で作りたいとき、次の点を先に整理しておくと進めやすくなります。</p>
+<ul>
+<li>出納帳は口座ごとに、同じ形式で付けているか</li>
+<li>摘要（何の入出金かのメモ）の書き方に、ある程度の決まりがあるか（同じ入金を毎回同じ言葉で書いているか）</li>
+<li>資金繰り表で使う科目は、提出先の様式などで決まっているか</li>
+<li>予定の入出金を、どこに・誰が入れているか</li>
+<li>予定が実績になったとき、予定をどう消しているか</li>
+<li>集計の結果を、通帳の残高と突き合わせているか</li>
+<li>科目を足したり並べ替えたりしたくなったとき、誰が直すか</li>
+</ul>
+<p>考え方と作り方は、コラム「<a href="/column/cashflow-sheet-from-cashbook.html">出納帳から日繰りの資金繰り表を作る</a>」で一般的な手順として紹介しています。</p>
+
+<h3>当てはまったときの最初の一歩</h3>
+<p>まずは、直近<strong>1か月分の出納帳</strong>を見て、摘要を資金繰り表の科目ごとに分けてみてください。同じ入出金がいつも同じ言葉で書かれていれば、キーワードで自動に仕分けられる見込みが高くなります。書き方が人によって違う場合は、よく出る摘要の書き方をそろえるところから始めると、自動にしやすくなります。</p>
+<p>あわせて、提出先から資金繰り表の様式が指定されているかを確かめておくと、科目の分け方を最初から合わせられます。</p>
+
+<h2 id="stack">使った技術</h2>
+<div class="table-scroll"><table>
+<tr><th>技術</th><th>この事例での役割</th></tr>
+<tr><td>Google Apps Script</td><td>出納帳の同期、科目の自動仕分け、日繰り表・月次推移表の作成、通帳残高との差異チェック</td></tr>
+<tr><td>Google スプレッドシート</td><td>口座ごとの出納帳、科目の対応表、日繰り資金繰り表と月次推移表</td></tr>
+</table></div>
+<p class="note"><b>掲載について</b>守秘義務のため、社名・金額など特定につながる情報は伏せています。ここに書いている内容は、トップページの「実績」に載せている範囲のものです。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>資金繰り表を、毎月手で作っていませんか</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>毎月決まって発生する手作業を、スプレッドシートと GAS、会計ソフトの設定で自動にします。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/cashflow-sheet-from-cashbook.html"><span class="tag">コラム</span><h3>出納帳から日繰りの資金繰り表を作る</h3><p>科目の対応表・予定と実績の分け方・残高の確認など、作り方の考え方をまとめています。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/cases/invoice-pdf-auto-save.html"><span class="tag">実績3</span><h3>請求書 PDF をフォルダへ自動保存</h3><p>メールで届く請求書の PDF を、決まったフォルダへ自動で保存するようにした事例です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

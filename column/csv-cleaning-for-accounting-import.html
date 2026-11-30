@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会計ソフトに取り込む前の CSV の整え方（全角半角・金額のカンマ・日付・Shift_JIS と UTF-8）｜Form Flow Work</title>
+<meta name="description" content="銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/csv-cleaning-for-accounting-import.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="会計ソフトに取り込む前の CSV の整え方（全角半角・金額のカンマ・日付・Shift_JIS と UTF-8）｜Form Flow Work">
+<meta property="og:description" content="銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/csv-cleaning-for-accounting-import.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"会計ソフトに取り込む前の CSV の整え方"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "会計ソフトに取り込む前の、CSV の整え方", "description": "銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/csv-cleaning-for-accounting-import.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">会計ソフトに取り込む前の CSV の整え方</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">経理実務</span>
+    <h1>会計ソフトに取り込む前の、<wbr>CSV の整え方</h1>
+    <p class="lead">CSV を会計ソフトに取り込もうとしたら、「日付の形式が正しくありません」と止まった。開いてみたら文字化けしていた。取り込みのエラーの多くは、中身ではなく書き方の違いから起きます。整える項目と順番、直さずに人に戻すべきものを、経理の実務に沿って説明します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#errors">取り込みで止まる原因の多くは「書き方」</a></li>
+        <li><a href="#items">整える4つの項目</a></li>
+        <li><a href="#policy">直すものと、人に戻すもの</a></li>
+        <li><a href="#python">サンプルコード（Python）</a></li>
+        <li><a href="#gas">GAS で行う場合</a></li>
+        <li><a href="#ops">運用で気をつけること</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="errors">取り込みで止まる原因の多くは「書き方」</h2>
+    <p>銀行やクレジットカード、EC モール、POS レジなどから出した CSV を会計ソフトに取り込むとき、エラーになる原因の多くは、データの中身ではなく書き方の違いです。</p>
+    <ul>
+      <li>日付が <code>2026/11/5</code> だったり <code>2026-11-05</code> だったり <code>2026年11月5日</code> だったりする</li>
+      <li>金額に <code>1,200</code> のようなカンマや、<code>¥</code>・<code>円</code> が付いている。マイナスが <code>△1,200</code> や <code>(1,200)</code> で書かれている</li>
+      <li>摘要の英数字やカタカナに、全角と半角が混ざっている</li>
+      <li>文字コード（文字をコンピューターで表す方式）が、取り込み先の会計ソフトが求めるものと違い、文字化けする</li>
+    </ul>
+    <p>どの書き方が受け付けられるかは、会計ソフトごと、取り込みの種類ごとに違います。まず使っている会計ソフトのヘルプで、取り込み用 CSV の<strong>列の順番・必須の項目・日付の形式・金額の形式・文字コード</strong>を確認し、それに合わせて整えるのが基本です。この記事では、そのための整え方を項目ごとに説明します。</p>
+
+    <h2 id="items">整える4つの項目</h2>
+    <h3>1. 全角と半角</h3>
+    <p>英数字は半角に、カタカナは全角にそろえるのが一般的です。Python の <code>unicodedata.normalize('NFKC', 文字列)</code> や、JavaScript（GAS）の <code>文字列.normalize('NFKC')</code> を使うと、全角英数字は半角に、半角カタカナは全角に、まとめて変換できます。</p>
+    <p>ただし、この変換は <code>①</code> を <code>1</code> に、<code>㈱</code> を <code>(株)</code> に変えるなど、見た目が変わる文字もあります。取引先名をほかのデータと突き合わせている場合は、変換後の表記が会計ソフトに登録済みの取引先名と合うかを確かめてください。</p>
+
+    <h3>2. 金額の書き方</h3>
+    <p>金額は、カンマ・円記号・「円」・空白を取り除いた整数にします。マイナスの書き方は元のデータによって <code>-1200</code>、<code>△1,200</code>、<code>▲1,200</code>、<code>(1,200)</code> とさまざまなので、どれも <code>-1200</code> にそろえます。会計ソフトによっては、マイナスの金額を受け付けず、入金と出金の列を分ける形式を求めるものもあるため、取り込み先の仕様に合わせます。</p>
+
+    <h3>3. 日付の書き方</h3>
+    <p>日付は、取り込み先が求める1つの形（<code>2026/11/05</code> など）にそろえます。注意が必要なのは次のようなものです。</p>
+    <ul>
+      <li><strong>年が2桁や和暦。</strong><code>26/11/5</code> や <code>R8.11.5</code> は、どの年かを推測で補うと誤りの元になります。自動では直さず、人に戻します。</li>
+      <li><strong>存在しない日付。</strong><code>2026/2/30</code> のような日付は、変換せずにエラーとして扱います。</li>
+      <li><strong>Excel で開き直した CSV。</strong>Excel で開いて保存すると、日付の書き方が勝手に変わることがあります（次の「運用で気をつけること」も参照）。</li>
+    </ul>
+
+    <h3>4. 文字コード（Shift_JIS と UTF-8）</h3>
+    <p>日本の業務システムが出力する CSV や、会計ソフトが取り込みで求める CSV には、Shift_JIS（シフトジス）と UTF-8（ユーティーエフエイト）のどちらかが使われていることがほとんどです。読み込むときの文字コードを間違えると文字化けし、書き出すときに間違えると会計ソフト側で文字化けやエラーになります。</p>
+    <ul>
+      <li><strong>Windows で使われる Shift_JIS は、正確には「CP932」</strong>という拡張版です。<code>①</code> や <code>㈱</code>、<code>髙</code> のような文字は、もとの Shift_JIS にはなく CP932 で追加された文字です。Python で扱うときは、文字コード名に <code>shift_jis</code> ではなく <code>cp932</code> を指定すると、こうした文字も読み書きできます。</li>
+      <li><strong>UTF-8 には、先頭に BOM（ボム）という印を付けるものと付けないものがあります。</strong>取り込み先が「BOM 付き UTF-8」を求める場合は、Python では <code>utf-8-sig</code> で書き出します。</li>
+      <li><strong>UTF-8 から Shift_JIS（CP932）に変換するとき、表せない文字があります。</strong>絵文字や一部の漢字などです。変換できない行は、勝手に「?」に置き換えずに、人に戻します。</li>
+    </ul>
+
+    <h2 id="policy">直すものと、人に戻すもの</h2>
+    <p>経理のデータで一番困るのは、「整える」つもりで中身を変えてしまうことです。整形の仕組みは、次の方針で作ります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>種類</th><th>例</th><th>扱い</th></tr></thead>
+        <tbody>
+          <tr><td>書き方だけが違い、意味が1通りに決まるもの</td><td>全角数字、カンマ付きの金額、<code>2026-11-05</code></td><td>自動で直す</td></tr>
+          <tr><td>直し方が何通りもあるもの</td><td>2桁の年、和暦、「11/5」だけの日付</td><td>直さずにエラーの一覧に出す</td></tr>
+          <tr><td>そもそも値がおかしいもの</td><td>存在しない日付、数字でない金額</td><td>直さずにエラーの一覧に出す</td></tr>
+          <tr><td>書き出せない文字を含むもの</td><td>絵文字、CP932 にない漢字</td><td>直さずにエラーの一覧に出す</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>エラーの行は、取り込み用のファイルとは別のファイルに、元の行番号と理由を付けて書き出します。こうすると、取り込み用のファイルには正しく整った行だけが入り、エラーの行は人が直してから追加で取り込めます。</p>
+
+    <h2 id="python">サンプルコード（Python）</h2>
+    <p>次のコードは、元の CSV を UTF-8 か CP932 のどちらかで読み込み、指定した列の全角半角・金額・日付を整えて、取り込み用の CSV（初期設定は CP932）に書き出します。直せない行は、行番号と理由を付けてエラー用の CSV に分けます。Python 3 の標準ライブラリだけで動きます。</p>
+<pre><code># ===== 設定（ここだけ書き換えます） =====
+INPUT_FILE = 'input.csv'                # 元の CSV
+OUTPUT_FILE = 'output_for_import.csv'   # 会計ソフトに取り込む CSV
+ERROR_FILE = 'errors.csv'               # 直せなかった行の一覧
+OUTPUT_ENCODING = 'cp932'               # 取り込み先が UTF-8 なら 'utf-8'、BOM 付きなら 'utf-8-sig'
+TEXT_COLUMNS = ['摘要', '取引先']        # 全角半角をそろえる列（見出しの名前）
+AMOUNT_COLUMNS = ['金額']               # 金額として整える列
+DATE_COLUMNS = ['日付']                 # 日付として整える列
+DATE_FORMAT_OUT = '%Y/%m/%d'            # 書き出す日付の形
+
+import csv
+import io
+import re
+import unicodedata
+from datetime import date
+from pathlib import Path
+
+
+def read_csv_text(path):
+    """UTF-8（BOM 付きも含む）→ CP932 の順で読み込みを試す"""
+    raw = Path(path).read_bytes()
+    for encoding in ('utf-8-sig', 'cp932'):
+        try:
+            return raw.decode(encoding), encoding
+        except UnicodeDecodeError:
+            continue
+    raise ValueError('文字コードを判定できませんでした（UTF-8 でも CP932 でもありません）')
+
+
+def clean_text(value):
+    """全角英数字を半角、半角カナを全角にし、前後と連続する空白を整える"""
+    text = unicodedata.normalize('NFKC', value)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def clean_amount(value):
+    """カンマ・円記号・△▲・かっこ書きのマイナスを、整数の文字列にそろえる"""
+    text = unicodedata.normalize('NFKC', value).strip()
+    negative = False
+    if text.startswith(('△', '▲', '-')):
+        negative = True
+        text = text[1:]
+    if text.startswith('(') and text.endswith(')'):
+        negative = True
+        text = text[1:-1]
+    text = re.sub(r'[,¥\\円\s]', '', text)
+    if re.fullmatch(r'\d+(\.0+)?', text) is None:
+        raise ValueError(f'金額として読めません：{value}')
+    number = int(text.split('.')[0])
+    return str(-number if negative else number)
+
+
+def clean_date(value):
+    """4桁の年で始まる日付だけを受け付け、決めた形にそろえる"""
+    text = unicodedata.normalize('NFKC', value).strip()
+    m = (re.fullmatch(r'(\d{4})[/\-.](\d{1,2})[/\-.](\d{1,2})', text)
+         or re.fullmatch(r'(\d{4})年(\d{1,2})月(\d{1,2})日', text)
+         or re.fullmatch(r'(\d{4})(\d{2})(\d{2})', text))
+    if m is None:
+        raise ValueError(f'日付の形が決めたものと違います（2桁の年・和暦などは手で直してください）：{value}')
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).strftime(DATE_FORMAT_OUT)
+    except ValueError:
+        raise ValueError(f'存在しない日付です：{value}')
+
+
+def main():
+    text, encoding = read_csv_text(INPUT_FILE)
+    print(f'{INPUT_FILE} を {encoding} として読み込みました')
+    reader = csv.DictReader(io.StringIO(text, newline=''))
+    headers = reader.fieldnames
+    missing = [c for c in TEXT_COLUMNS + AMOUNT_COLUMNS + DATE_COLUMNS if c not in headers]
+    if missing:
+        raise SystemExit(f'見出しに次の列がありません：{missing}')
+
+    good_rows, errors = [], []
+    for line_no, row in enumerate(reader, start=2):   # 1行目は見出し
+        try:
+            if None in row or None in row.values():
+                raise ValueError('列の数が見出しと合いません')
+            for col in TEXT_COLUMNS:
+                row[col] = clean_text(row[col] or '')
+            for col in AMOUNT_COLUMNS:
+                row[col] = clean_amount(row[col] or '')
+            for col in DATE_COLUMNS:
+                row[col] = clean_date(row[col] or '')
+            # 書き出す文字コードで表せない文字がないか確かめる
+            ','.join(row.values()).encode(OUTPUT_ENCODING)
+            good_rows.append(row)
+        except UnicodeEncodeError as e:
+            errors.append({'行番号': line_no, '理由': f'{OUTPUT_ENCODING} で書き出せない文字があります：{e.object[e.start:e.end]}'})
+        except ValueError as e:
+            errors.append({'行番号': line_no, '理由': str(e)})
+
+    with open(OUTPUT_FILE, 'w', encoding=OUTPUT_ENCODING, newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=headers)   # 改行は CRLF で書き出される
+        writer.writeheader()
+        writer.writerows(good_rows)
+
+    with open(ERROR_FILE, 'w', encoding='utf-8-sig', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=['行番号', '理由'])
+        writer.writeheader()
+        writer.writerows(errors)
+
+    print(f'取り込み用：{len(good_rows)}行 → {OUTPUT_FILE}')
+    print(f'要確認：{len(errors)}行 → {ERROR_FILE}')
+
+
+if __name__ == '__main__':
+    main()</code></pre>
+    <p>使うときは、このコードを <code>clean_csv.py</code> のような名前で保存し、元の CSV と同じフォルダで <code>python3 clean_csv.py</code> と実行します。先頭の設定の列名は、元の CSV の1行目（見出し）の名前に合わせて書き換えてください。列の並べ替えや、会計ソフトの形式に合わせた列の追加（勘定科目や税区分など）は、取り込み先の仕様を確認したうえで、この後に足していきます。</p>
+    <div class="note"><b>エラー用の CSV は UTF-8（BOM 付き）で書いています</b>エラーの一覧は人が Excel やスプレッドシートで開いて見るものなので、元の文字をそのまま残せる UTF-8 にしています。BOM を付けているのは、Excel で開いたときに文字化けしにくくするためです。</div>
+
+    <h2 id="gas">GAS で行う場合</h2>
+    <p>CSV が Google ドライブに保存される運用なら、Google Apps Script（GAS）で同じ整形を行い、整えたファイルをドライブに書き出すこともできます。読み込むときは <code>getDataAsString(文字コード)</code>、書き出すときは <code>setDataFromString(文字列, 文字コード)</code> で文字コードを指定します。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const INPUT_FILE_ID = 'ここに元の CSV のファイルIDを貼り付け';
+const OUTPUT_FOLDER_ID = 'ここに書き出し先フォルダのIDを貼り付け';
+const INPUT_CHARSET = 'Shift_JIS';   // 元の CSV の文字コード（UTF-8 なら 'UTF-8'）
+const OUTPUT_CHARSET = 'Shift_JIS';  // 取り込み先が求める文字コード
+const AMOUNT_COLUMN_INDEX = 3;       // 金額の列（A列が0）
+
+// CSV を読み込み、全角半角と金額を整えて、新しいファイルに書き出す
+function cleanCsvOnDrive() {
+  const text = DriveApp.getFileById(INPUT_FILE_ID).getBlob().getDataAsString(INPUT_CHARSET);
+  const rows = Utilities.parseCsv(text);
+  const cleaned = rows.map(function (row, i) {
+    const out = row.map(function (cell) { return cell.normalize('NFKC').trim(); });
+    if (i &gt; 0) { // 1行目の見出しは金額の整形をしない
+      out[AMOUNT_COLUMN_INDEX] = out[AMOUNT_COLUMN_INDEX].replace(/[,¥円\s]/g, '').replace(/^[△▲]/, '-');
+    }
+    return out;
+  });
+  const csvText = cleaned.map(toCsvLine).join('\r\n') + '\r\n';
+  const blob = Utilities.newBlob('', 'text/csv', 'import_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd_HHmm') + '.csv')
+    .setDataFromString(csvText, OUTPUT_CHARSET);
+  DriveApp.getFolderById(OUTPUT_FOLDER_ID).createFile(blob);
+}
+
+// 1行分を CSV の形にする（カンマ・ダブルクォート・改行を含む値は囲む）
+function toCsvLine(row) {
+  return row.map(function (value) {
+    const s = String(value);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }).join(',');
+}</code></pre>
+    <p>GAS のサンプルは、整形の流れを示すために金額と全角半角だけにしています。日付の整形やエラー行の分け方は、Python のサンプルと同じ考え方で足してください。なお、GAS で文字コード名に <code>Shift_JIS</code> を指定した場合、<code>①</code> や <code>㈱</code> のような CP932 で追加された文字が正しく扱えないことがあります。こうした文字が含まれる CSV では、書き出したファイルを会計ソフトに取り込む前に、該当する行が化けていないかを確かめてください。</p>
+
+    <h2 id="ops">運用で気をつけること</h2>
+    <h3>途中で Excel で開いて保存しない</h3>
+    <p>CSV を Excel で開いて保存し直すと、<code>00123</code> のような取引先コードや口座番号の先頭の0が消える、日付の書き方が変わる、桁の多い数字が <code>1.23E+11</code> のような表記になる、といった変化が起きることがあります。整形の前後で中身を確かめたいときは、テキストエディタで開くか、スプレッドシートに「インポート」で読み込んで見るだけにします。</p>
+    <h3>元のファイルは残す</h3>
+    <p>整形は、元のファイルを上書きせず、別のファイルに書き出します。取り込んだ後に金額が合わないことが分かったとき、元のファイルと見比べられるようにするためです。電子帳簿保存法との関係で元のデータの保存が必要かどうかは、データの種類によって異なるため、顧問の税理士にも確認してください。</p>
+    <h3>取り込みの二重計上に注意する</h3>
+    <p>エラーの行を直して追加で取り込むときや、会計ソフトの銀行・カード連携と CSV の取り込みを併用しているときは、同じ取引を二重に取り込みやすくなります。取り込む期間と取り込み元を決めておくことが大切です。科目や補助科目の分け方を含めた考え方は「<a href="/column/cloud-accounting-setup-subaccounts.html">会計クラウド導入時の勘定科目・補助科目の設計</a>」で紹介しています。</p>
+    <p>サンプルコードの全体は、技術サンプルとして <a href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/python_csv_cleaner" target="_blank" rel="noopener">GitHub（CSV の整形・クレンジング）</a>でも公開しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>毎月の CSV の加工や会計ソフトへの取り込みを、手作業から仕組みにしたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/cloud-accounting-setup.html"><span class="tag">実績</span><h3>会計クラウドの初期設定と連携</h3><p>EC モール別の補助科目と二重計上しない移行</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/cloud-accounting-setup-subaccounts.html"><span class="tag">コラム</span><h3>会計クラウド導入時の勘定科目・補助科目の設計</h3><p>口座別・EC モール別の分け方と二重計上の防ぎ方</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/spreadsheet-bank-reconciliation.html"><span class="tag">コラム</span><h3>銀行明細と帳簿をスプレッドシートで突き合わせる</h3><p>金額と日付で照合し、ずれる理由ごとに色分け</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

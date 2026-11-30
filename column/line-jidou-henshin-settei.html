@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE 公式アカウントの自動返信（応答メッセージ）の設定方法——キーワードの決め方と注意点｜Form Flow Work</title>
+<meta name="description" content="LINE 公式アカウントの自動返信には、あいさつメッセージ・応答メッセージ・GAS などで作る返信があります。管理画面での応答メッセージの設定手順、キーワードは完全一致で判定されるといった仕様、決め方のコツ、よくある失敗をまとめました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/line-jidou-henshin-settei.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="LINE 公式アカウントの自動返信（応答メッセージ）の設定方法——キーワードの決め方と注意点｜Form Flow Work">
+<meta property="og:description" content="LINE 公式アカウントの自動返信には、あいさつメッセージ・応答メッセージ・GAS などで作る返信があります。管理画面での応答メッセージの設定手順、キーワードは完全一致で判定されるといった仕様、決め方のコツ、よくある失敗をまとめました。">
+<meta property="og:url" content="https://formflowwork.com/column/line-jidou-henshin-settei.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "LINE 公式アカウントの自動返信（応答メッセージ）の設定方法——キーワードの決め方と注意点"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "LINE 公式アカウントの自動返信（応答メッセージ）の設定方法", "description": "LINE 公式アカウントの自動返信には、あいさつメッセージ・応答メッセージ・GAS などで作る返信があります。管理画面での応答メッセージの設定手順、キーワードは完全一致で判定されるといった仕様、決め方のコツ、よくある失敗をまとめました。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-jidou-henshin-settei.html", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「料金を教えて」のような文章にも反応させられますか？", "acceptedAnswer": {"@type": "Answer", "text": "管理画面の応答メッセージはキーワードの完全一致で判定されるため、文章の中に言葉が含まれているかどうかでは反応しません。文章に反応させたい場合は、Messaging API と GAS などで判定の仕組みを作る方法があります。"}}, {"@type": "Question", "name": "応答メッセージは通数を使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式の説明では、応答メッセージは通数に数えません。月額0円のプランでも、通数を気にせず使えます。"}}, {"@type": "Question", "name": "営業時間外だけ違う返事をすることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "キーワードに一致しないときの一律応答に時間帯や期間を指定して、営業時間外の返事を用意する方法があります。設定の詳しい条件は、公式マニュアルの応答メッセージのページで確認できます。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">LINE 公式アカウントの自動返信（応答メッセージ）の設定方法——キーワードの決め方と注意点</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">LINE 公式アカウント</span>
+    <h1>LINE 公式アカウントの<wbr>自動返信の<wbr>設定方法</h1>
+    <p class="lead">同じ質問に毎回手で返事をしているなら、自動返信で減らせるかもしれません。LINE 公式アカウントには、追加の費用なしで使える自動返信の機能があります。設定の手順と、設定前に知っておきたい仕様をまとめました。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<nav class="toc"><b>この記事の内容</b><ol>
+<li><a href="#kinds">自動返信の3つの種類</a></li>
+<li><a href="#steps">応答メッセージの設定手順</a></li>
+<li><a href="#spec">設定前に知っておきたい仕様</a></li>
+<li><a href="#words">キーワードの決め方</a></li>
+<li><a href="#miss">よくある失敗</a></li>
+</ol></nav>
+
+<h2 id="kinds">自動返信の3つの種類</h2>
+<h3>1. あいさつメッセージ</h3>
+<p>友だち追加したときに自動で届くメッセージです。最初に知ってほしいこと（このアカウントでできること、予約や相談の方法）を短く伝えます。</p>
+<h3>2. 応答メッセージ</h3>
+<p>決まったキーワードが送られてきたときに、用意した返事を自動で返す機能です。「営業時間」「料金」「予約」などのよくある質問に使います。月額0円のプランでも使え、LINE 公式アカウントの通数にも数えません。</p>
+<h3>3. GAS などで作る返信</h3>
+<p>Messaging API と GAS を組み合わせて、届いた内容やスプレッドシートの情報に応じて返事を変える方法です。管理画面の応答メッセージでは足りない場合に使います。仕組みは <a href="/column/line-webhook-gas.html">Webhook の記事</a>で説明しています。</p>
+
+<h2 id="steps">応答メッセージの設定手順</h2>
+<p>LINE ヤフー for Business の公式マニュアルに沿うと、パソコンの管理画面（LINE Official Account Manager）では次の流れです。</p>
+<ol>
+<li>管理画面にログインし、左のメニューから「応答メッセージ」を開いて「作成」を押す</li>
+<li>管理用のタイトルを付け、応答の種類で「キーワード応答」を選び、キーワードを入力する</li>
+<li>返すメッセージ（吹き出し）を入力する。必要に応じて吹き出しを追加する</li>
+<li>期間を決めて返したい場合は「スケジュールを設定する」にチェックを入れて期間を入れる</li>
+<li>「利用開始」を押すと、応答メッセージが使われる状態になる</li>
+</ol>
+<p>あわせて、「設定」の「応答設定」で、チャットを使うかどうかと、応答メッセージを使う設定になっているかを確認します。ここがオフになっていると、作った応答メッセージは返りません。</p>
+<p class="note"><b>画面の名前について</b>管理画面の表示や手順は変わることがあります。設定するときは、LINE ヤフー for Business の<a href="https://www.lycbiz.com/jp/manual/OfficialAccountManager/Auto-response-messages/" rel="noopener">応答メッセージのマニュアル</a>もあわせてご確認ください（2026年11月30日に確認）。</p>
+
+<h2 id="spec">設定前に知っておきたい仕様</h2>
+<h3>キーワードは「完全一致」で判定される</h3>
+<p>公式マニュアルでは、設定したキーワードと<strong>完全に一致する</strong>メッセージを受け取ったときに応答メッセージが送られる、と説明されています。「料金」をキーワードにした場合、「料金を教えてください」には反応しません。</p>
+<p>そのため、お客様が文章で送ってくる質問をすべて拾うのは難しいと考えておきます。確実に反応させたいなら、リッチメニューのボタンを押すとそのキーワードが送られる形にしておくのが有効です。お客様は文字を打たずに済み、キーワードの表記ゆれも起きません。</p>
+<h3>1つの応答に複数のキーワードを設定できる</h3>
+<p>1つの応答メッセージに設定できるキーワードは51個までです。「料金」「値段」「価格」のように、同じ意味の言葉をまとめて登録しておけます。</p>
+<h3>キーワードに一致しないときの返事</h3>
+<p>キーワードに一致しなかったメッセージには、キーワードを設定しない「一律応答」を返すこともできます。期間や時間帯を指定でき、たとえば営業時間外だけ「明日の朝にお返事します」と返す、といった使い方ができます。</p>
+
+<h2 id="words">キーワードの決め方</h2>
+<p>キーワードは、思いつく限り増やすより、<strong>実際によく聞かれていること</strong>から決めます。これまでの問い合わせのメールや電話のメモを見返し、同じ質問が繰り返されているものを選ぶのが確実です。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>キーワードの例</th><th>返す内容の例</th></tr></thead>
+<tbody>
+<tr><td>営業時間</td><td>営業時間・定休日、臨時休業の確認先</td></tr>
+<tr><td>料金</td><td>料金表のページへのリンクと、よくある組み合わせの目安</td></tr>
+<tr><td>予約</td><td>予約フォームへのリンクと、予約の流れ</td></tr>
+<tr><td>アクセス</td><td>住所・地図のリンク・駐車場の有無</td></tr>
+<tr><td>キャンセル</td><td>キャンセルの方法と期限</td></tr>
+</tbody></table></div>
+<p>最初は4〜6個程度から始め、届いた問い合わせを見ながら足していくと管理しやすくなります。</p>
+
+<h2 id="miss">よくある失敗</h2>
+<h3>キーワードが増えすぎて把握できなくなる</h3>
+<p>どの言葉がどの返事につながっているか分からなくなると、直すのが怖くなります。キーワードと返事の一覧をスプレッドシートなどに控えておくと、見直しが楽になります。</p>
+<h3>返事が長すぎる</h3>
+<p>自動返信は、知りたいことだけが短く返ってくるほうが親切です。詳しい説明はリンク先のページに置き、トークの中では要点と次の行動（予約はこちら、など）を伝えます。</p>
+<h3>情報が古いまま返り続ける</h3>
+<p>料金や営業時間を変えたのに、自動返信だけ古いまま、ということが起きやすくなります。料金表やホームページを直すときの手順に「LINE の応答メッセージも直す」を入れておきます。</p>
+<h3>GAS 側の返事と二重になる</h3>
+<p>Messaging API と GAS で返事を作っている場合、管理画面の応答メッセージと同じ言葉に両方が反応すると、二重に返事が届くことがあります。どちらで返すかを言葉ごとに決めておきます。</p>
+
+<h2>複数の返事を設定したときの優先順位</h2>
+<p>公式マニュアルでは、応答メッセージを複数設定したときに、どれが送られるかの順番が説明されています。</p>
+<ol>
+<li>キーワードに完全一致したら、そのキーワードの応答メッセージ</li>
+<li>一致しなかったら、期間を指定した一律応答</li>
+<li>次に、毎日の時間帯を指定した一律応答</li>
+<li>最後に、期間も時間帯も指定していない一律応答</li>
+</ol>
+<p>同じ条件の一律応答が複数あると、その中から一つが選ばれて送られます。意図しない返事が届くのを避けるため、同じ条件の一律応答は一つにしておくと分かりやすくなります。</p>
+
+<h2>あいさつメッセージの書き方</h2>
+<p>自動返信の中で、最初にお客様の目に入るのがあいさつメッセージです。友だちの表示名を差し込むこともできます。</p>
+<pre><code>〇〇さん、友だち追加ありがとうございます。
+△△（お店の名前）です。
+
+このLINEでは、ご予約と、よくあるご質問への回答ができます。
+下のメニューの「予約する」から、24時間ご予約いただけます。
+
+営業時間：10時〜19時（火曜定休）</code></pre>
+<p>あれもこれも書かず、「このアカウントで何ができるか」と「最初にしてほしいこと」に絞ります。クーポンなどの特典を約束している場合は、ここで確実に渡します。</p>
+
+<h2>よくある質問</h2>
+<h3>「料金を教えて」のような文章にも反応させられますか？</h3>
+<p>管理画面の応答メッセージはキーワードの完全一致で判定されるため、文章の中に言葉が含まれているかどうかでは反応しません。文章に反応させたい場合は、Messaging API と GAS などで判定の仕組みを作る方法があります。</p>
+<h3>応答メッセージは通数を使いますか？</h3>
+<p>公式の説明では、応答メッセージは通数に数えません。月額0円のプランでも、通数を気にせず使えます。</p>
+<h3>営業時間外だけ違う返事をすることはできますか？</h3>
+<p>キーワードに一致しないときの一律応答に時間帯や期間を指定して、営業時間外の返事を用意する方法があります。設定の詳しい条件は、公式マニュアルの応答メッセージのページで確認できます。</p>
+
+<h2>まとめ</h2>
+<p>応答メッセージは、費用も通数もかからずに使える自動返信です。キーワードは完全一致で判定されるので、リッチメニューのボタンと組み合わせるのが確実です。よくある質問を4〜6個から始め、届いた問い合わせを見ながら少しずつ整えていくのが無理のない進め方です。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>自動返信の設計から任せたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-inquiry-automation.html"><span class="tag">LINE コラム</span><h3>LINE の問い合わせ対応をどこまで自動にするか</h3><p>自動で返す部分と人が答える部分の線引きを、3つの段階に分けて考えます。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/glossary/keyword-reply.html"><span class="tag">用語集</span><h3>キーワード自動返信とは</h3><p>決まった言葉が届いたとき、用意した返事を自動で返す機能です。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/richmenu-design.html"><span class="tag">LINE コラム</span><h3>リッチメニューの設計で先に決めること</h3><p>ボタンを並べる前に、アカウントの目的と置かないものを決める考え方です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

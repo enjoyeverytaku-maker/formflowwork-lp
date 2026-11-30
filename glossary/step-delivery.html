@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ステップ配信とは——決めた順番でメッセージを自動で送る仕組み｜Form Flow Work</title>
+<meta name="description" content="ステップ配信とは、友だち追加などをきっかけに、決めた日数ごとにメッセージを自動で送る LINE 公式アカウントの機能です。仕組み、よくある使い方、管理画面で設定できること、通数、GAS で作る場合との違いを説明します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/glossary/step-delivery.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="ステップ配信とは——決めた順番でメッセージを自動で送る仕組み｜Form Flow Work">
+<meta property="og:description" content="ステップ配信とは、友だち追加などをきっかけに、決めた日数ごとにメッセージを自動で送る LINE 公式アカウントの機能です。仕組み、よくある使い方、管理画面で設定できること、通数、GAS で作る場合との違いを説明します。">
+<meta property="og:url" content="https://formflowwork.com/glossary/step-delivery.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "用語集", "item": "https://formflowwork.com/glossary/"}, {"@type": "ListItem", "position": 3, "name": "ステップ配信とは——決めた順番でメッセージを自動で送る仕組み"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "ステップ配信とは", "description": "ステップ配信とは、友だち追加などをきっかけに、決めた日数ごとにメッセージを自動で送る LINE 公式アカウントの機能です。仕組み、よくある使い方、管理画面で設定できること、通数、GAS で作る場合との違いを説明します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/glossary/step-delivery.html", "inLanguage": "ja", "about": {"@type": "DefinedTerm", "name": "ステップ配信", "description": "友だち追加などをきっかけに、決めた日数ごとに決めた順番でメッセージを自動で送る LINE 公式アカウントの機能。", "inDefinedTermSet": "https://formflowwork.com/glossary/"}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/glossary/">用語集</a></li><li aria-current="page">ステップ配信とは——決めた順番でメッセージを自動で送る仕組み</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">用語集</span>
+    <h1>ステップ配信とは</h1>
+    <p class="lead">友だち追加などをきっかけに、「直後にこれ、3日後にこれ」と決めた順番でメッセージを自動で送る機能です。LINE 公式アカウントの標準の機能で、月額0円のプランでも使えます。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<h2>仕組み</h2>
+<p>一斉配信は「決めた日時に、全員（または絞り込んだ相手）へ同じものを送る」ものです。ステップ配信は、<strong>一人ひとりのきっかけの日から数えて</strong>送ります。100人が別々の日に友だち追加しても、それぞれの「追加から3日後」に、3日後用のメッセージが届きます。</p>
+<p>LINE ヤフー for Business の公式マニュアルでは、次のように説明されています（2026年11月30日に確認）。</p>
+<ul>
+<li>開始のきっかけは「友だち追加」か「オーディエンス（条件に当てはまる人のまとまり）」から選ぶ</li>
+<li>メッセージごとに、属性やオーディエンスで送り分ける条件を付けられる</li>
+</ul>
+
+<h2>よくある使い方</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>時期の例</th><th>内容の例</th></tr></thead>
+<tbody>
+<tr><td>追加直後</td><td>お礼と、このアカウントでできること（あいさつメッセージ）</td></tr>
+<tr><td>1〜3日後</td><td>よくある悩みへのアドバイスなど、役に立つ情報</td></tr>
+<tr><td>1週間前後</td><td>運営している人や、大切にしていること</td></tr>
+<tr><td>10〜14日後</td><td>相談や予約の方法の案内</td></tr>
+</tbody></table></div>
+<p>最初は3〜5通に絞り、売り込みは後半に回すのが無理のない形です。設計の手順は <a href="/column/line-step-delivery-scenario.html">ステップ配信のシナリオ設計</a>で詳しく書いています。</p>
+
+<h2>通数について</h2>
+<p>ステップ配信で送るメッセージは、LINE 公式アカウントの通数に数えます（友だち追加直後のあいさつメッセージは数えません）。友だちが増えるほど使う通数も増えるので、プランの上限と合わせて考えます。</p>
+
+<h2>拡張ツールや GAS が必要か</h2>
+<p>友だち追加から日数で送るだけなら、管理画面のステップ配信で足ります。有料の拡張ツールを契約しなくても使えます。</p>
+<p>一方で、ステップ配信は「きっかけからの日数」で動くため、「最後の来店日から〇日後」「予約日の前日」のような、お客様ごとに別の日付を基準にした送り方は苦手です。こうした場合は、日付をスプレッドシートに記録し、<a href="/glossary/gas.html">GAS</a> が毎日「今日送る相手」を探して送る、という仕組みを作ります。</p>
+
+<h2>設定のときの注意点</h2>
+<ul>
+<li>1通は短く、スマートフォンでスクロールせずに読める程度にする</li>
+<li>間隔を詰めすぎない（毎日届くと負担に感じられやすい）</li>
+<li>「先着」「本日まで」などの限定は、事実である場合だけにする</li>
+</ul>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>ステップ配信の流れを一緒に作りたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-step-delivery-scenario.html"><span class="tag">LINE コラム</span><h3>ステップ配信のシナリオ設計5段階</h3><p>友だち追加から相談の申し込みまでを、5つの段階で設計する手順です。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-repeat-customer.html"><span class="tag">LINE コラム</span><h3>LINE で来店後のフォローを続ける仕組み</h3><p>来店後の連絡が途切れないよう、ステップ配信と来店記録で仕組みにします。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/glossary/broadcast.html"><span class="tag">用語集</span><h3>一斉配信とは</h3><p>友だち全員、または絞り込んだ相手に同じメッセージを送る機能です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スプレッドシートと GAS で請求書番号を自動採番し、支払期日のリマインドメールを送る方法｜Form Flow Work</title>
+<meta name="description" content="スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/gas-invoice-number-reminder.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="スプレッドシートと GAS で請求書番号を自動採番し、支払期日のリマインドメールを送る方法｜Form Flow Work">
+<meta property="og:description" content="スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/gas-invoice-number-reminder.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"請求書番号の自動採番と支払期日のリマインド"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "請求書番号の自動採番と、支払期日のリマインドを GAS で", "description": "スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-invoice-number-reminder.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">請求書番号の自動採番と支払期日のリマインド</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">GAS・自動化</span>
+    <h1>請求書番号の自動採番と、<wbr>支払期日のリマインドを GAS で</h1>
+    <p class="lead">請求書番号を前の行を見ながら手で振っている、入金が遅れていることに月末まで気づかない。請求一覧をスプレッドシートで管理しているなら、この2つは Google Apps Script（GAS）で仕組みにできます。番号の決めごとから、毎朝のリマインドまでを順に説明します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#flow">作るものの全体像</a></li>
+        <li><a href="#number">請求書番号で決めておくこと</a></li>
+        <li><a href="#remind">リマインドで決めておくこと</a></li>
+        <li><a href="#code">サンプルコード</a></li>
+        <li><a href="#setup">設置手順</a></li>
+        <li><a href="#ops">運用で気をつけること</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="flow">作るものの全体像</h2>
+    <p>請求一覧のスプレッドシートを1枚用意し、そこに Google Apps Script（GAS）で次の2つの機能を足します。</p>
+    <ol>
+      <li><strong>請求書番号を振る。</strong>シートのメニューから実行すると、番号が空の行に、発行日の年月ごとの連番を振ります。</li>
+      <li><strong>支払期日を知らせる。</strong>毎朝決まった時刻に、未入金の請求のうち、期日が近いもの・過ぎたものをまとめて社内の担当者にメールで知らせます。期日を一定日数過ぎたものは、取引先宛てのお知らせメールを<strong>下書きとして</strong>作ります。</li>
+    </ol>
+    <p>シートの列は次のようにします。列の順番を変える場合は、サンプルコードの先頭の設定も合わせて直します。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>列</th><th>項目</th><th>入れるもの</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>請求書番号</td><td>空のままにしておく（GAS が振る）</td></tr>
+          <tr><td>B</td><td>発行日</td><td>日付</td></tr>
+          <tr><td>C</td><td>取引先</td><td>取引先名</td></tr>
+          <tr><td>D</td><td>取引先メール</td><td>請求書の送付先アドレス</td></tr>
+          <tr><td>E</td><td>請求金額</td><td>税込の金額</td></tr>
+          <tr><td>F</td><td>支払期日</td><td>日付</td></tr>
+          <tr><td>G</td><td>入金状況</td><td>未入金・入金済み・取消 のどれか（プルダウンにしておく）</td></tr>
+          <tr><td>H</td><td>リマインド記録</td><td>GAS が書く（取引先宛ての下書きを作った日など）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="number">請求書番号で決めておくこと</h2>
+    <h3>番号の形式</h3>
+    <p>番号の形式は、社内で重ならず、見て意味が分かるものであれば十分です。よく使われるのは「発行年月＋連番」の形で、この記事では <code>INV-202611-001</code>（2026年11月発行の1番目）のように振ります。月ごとに連番を1から振り直すので、番号を見れば何月の請求かがすぐ分かり、桁も増えすぎません。</p>
+    <p>会計ソフトや請求書発行サービスで番号を振っている場合は、そちらの番号を正とし、スプレッドシートでは振らないでください。番号を振る場所が2か所あると、必ずどこかで食い違います。</p>
+
+    <h3>番号はいつ振るか</h3>
+    <p>行を追加した瞬間に自動で振る方法もありますが、おすすめしません。入力の途中の行や、作りかけで消した行にも番号が付き、欠番が増えるからです。この記事のサンプルでは、請求書を出すと決めた段階で、担当者がメニューの「番号を振る」を押す形にしています。押したときに、取引先と発行日が入っていて番号が空の行だけに番号が付きます。</p>
+
+    <h3>取消と欠番の扱い</h3>
+    <p>一度振った番号は、あとから変えたり、別の請求に使い回したりしないのが原則です。請求を取り消したときは、行を消さずに入金状況を「取消」にします。行を消すと、その番号が空いたことになり、次に振る番号と重なるおそれがあるためです。サンプルコードは、「取消」の行も含めてその月の最大の番号を探し、その次の番号を振ります。</p>
+
+    <h3>二重に振らない</h3>
+    <p>2人が同時に「番号を振る」を押すと、同じ番号が2つの行に付くことがあります。サンプルでは LockService（同時に動かないようにする仕組み）で、番号を振る処理が同時に走らないようにしています。考え方は「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」で詳しく説明しています。</p>
+
+    <h2 id="remind">リマインドで決めておくこと</h2>
+    <h3>誰に知らせるか</h3>
+    <p>まず社内の担当者に知らせ、取引先に連絡するかどうかは人が決める、という順番にします。入金の遅れには、振込の名義が違って見落としている、取引先が手数料を差し引いた金額で振り込んだ、すでに電話で支払日の相談を受けている、といった事情があることが少なくありません。こうした事情は一覧を見ても分からないため、取引先宛てのメールを自動で送ってしまうと、行き違いのまま催促する形になりかねません。</p>
+    <p>サンプルでは、取引先宛てのお知らせは Gmail の下書きとして作るだけにしています。担当者が内容と入金の状況を確かめてから、自分で送信します。</p>
+
+    <h3>いつ知らせるか</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>タイミング</th><th>知らせ方</th><th>ねらい</th></tr></thead>
+        <tbody>
+          <tr><td>期日の3日前〜当日</td><td>社内向けのまとめメールに載せる</td><td>入金予定を把握し、確認の準備をする</td></tr>
+          <tr><td>期日を過ぎた</td><td>社内向けのまとめメールに「超過」として載せる</td><td>入金の確認漏れか、未払いかを確かめる</td></tr>
+          <tr><td>期日を3日過ぎた</td><td>取引先宛ての下書きを作る（1件につき1回）</td><td>確認が済んだら、すぐに連絡できるようにする</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>日数は先頭の設定で変えられます。期日が土日祝にあたる場合、前営業日や翌営業日に振り込まれることがあるため、超過の判定は暦日のまま行い、営業日の事情は人が見て判断する形にしています。</p>
+
+    <h3>入金状況は誰がいつ更新するか</h3>
+    <p>リマインドの精度は、入金状況の列がどれだけ正しく更新されているかで決まります。入金を確認したら「入金済み」にする担当者と、確認する頻度（毎日、週2回など）を決めておいてください。入金の確認そのものを楽にしたい場合は、「<a href="/column/spreadsheet-bank-reconciliation.html">銀行明細と帳簿をスプレッドシートで突き合わせる</a>」の方法と組み合わせることもできます。</p>
+
+    <h2 id="code">サンプルコード</h2>
+    <p>次のコードは、請求一覧のスプレッドシートに「請求書」メニューを追加し、「番号を振る」で番号が空の行に発行年月ごとの連番を振ります。また、毎朝のトリガーで未入金の請求を調べ、期日が近いもの・過ぎたものを社内の担当者にまとめてメールで知らせ、期日を決めた日数過ぎたものは取引先宛ての下書きを作って、リマインド記録の列に日付を書きます。スプレッドシートから開いた GAS（コンテナバインド）に貼り付ける前提です。</p>
+<pre><code>// ===== 設定（ここだけ書き換えます） =====
+const SHEET_NAME = '請求一覧';
+const HEADER_ROWS = 1;                 // 見出しの行数
+const COL = { number: 1, issueDate: 2, client: 3, clientEmail: 4, amount: 5, dueDate: 6, status: 7, remindLog: 8 };
+const NUMBER_PREFIX = 'INV-';          // 番号の頭に付ける文字
+const SEQ_DIGITS = 3;                  // 連番の桁数（001 のように0で埋める）
+const STAFF_EMAILS = 'keiri@example.com';   // 社内の通知先（複数ならカンマ区切り）
+const REMIND_DAYS_BEFORE = 3;          // 期日の何日前から社内メールに載せるか
+const DRAFT_DAYS_AFTER = 3;            // 期日を何日過ぎたら取引先宛ての下書きを作るか
+const CREATE_CLIENT_DRAFTS = true;     // 取引先宛ての下書きを作らない場合は false
+const COMPANY_NAME = '株式会社サンプル';      // 下書きの署名に使う
+const TIME_ZONE = 'Asia/Tokyo';
+
+// スプレッドシートを開いたときにメニューを追加する
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('請求書')
+    .addItem('番号を振る', 'assignInvoiceNumbers')
+    .addToUi();
+}
+
+// 番号が空で、取引先と発行日が入っている行に番号を振る
+function assignInvoiceNumbers() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10 * 1000)) {
+    SpreadsheetApp.getUi().alert('ほかの人が番号を振っています。少し待ってからもう一度押してください。');
+    return;
+  }
+  try {
+    const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+    const lastRow = sheet.getLastRow();
+    if (lastRow &lt;= HEADER_ROWS) {
+      return;
+    }
+    const values = sheet.getRange(HEADER_ROWS + 1, 1, lastRow - HEADER_ROWS, COL.remindLog).getValues();
+
+    // 年月ごとに、すでに使われている一番大きい連番を調べる（取消の行も含める）
+    const pattern = new RegExp('^' + NUMBER_PREFIX + '(\\d{6})-(\\d+)$');
+    const maxSeq = {};
+    values.forEach(function (row) {
+      const m = String(row[COL.number - 1]).match(pattern);
+      if (m) {
+        maxSeq[m[1]] = Math.max(maxSeq[m[1]] || 0, Number(m[2]));
+      }
+    });
+
+    const numbers = values.map(function (row) { return [row[COL.number - 1]]; });
+    let assigned = 0;
+    const skipped = [];
+    values.forEach(function (row, i) {
+      if (row[COL.number - 1] || !row[COL.client - 1]) {
+        return; // 番号がある行、取引先が空の行は対象外
+      }
+      const issueDate = row[COL.issueDate - 1];
+      if (!(issueDate instanceof Date)) {
+        skipped.push(HEADER_ROWS + 1 + i); // 発行日が日付として入っていない
+        return;
+      }
+      const ym = Utilities.formatDate(issueDate, TIME_ZONE, 'yyyyMM');
+      const seq = (maxSeq[ym] || 0) + 1;
+      maxSeq[ym] = seq;
+      numbers[i][0] = NUMBER_PREFIX + ym + '-' + String(seq).padStart(SEQ_DIGITS, '0');
+      assigned++;
+    });
+
+    // A列をまとめて書き戻す
+    sheet.getRange(HEADER_ROWS + 1, COL.number, numbers.length, 1).setValues(numbers);
+    SpreadsheetApp.flush();
+
+    let message = assigned + '件に番号を振りました。';
+    if (skipped.length &gt; 0) {
+      message += '\n発行日が日付になっていないため飛ばした行：' + skipped.join(', ');
+    }
+    SpreadsheetApp.getUi().alert(message);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 毎朝のトリガーから呼ばれる。期日が近い・過ぎた未入金の請求を知らせる
+function remindDueInvoices() {
+  // スプレッドシートから開いた GAS なので、トリガーから動いても同じスプレッドシートを読める
+  const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  const lastRow = sheet.getLastRow();
+  if (lastRow &lt;= HEADER_ROWS) {
+    return;
+  }
+  const values = sheet.getRange(HEADER_ROWS + 1, 1, lastRow - HEADER_ROWS, COL.remindLog).getValues();
+  const today = new Date();
+  const soon = [];
+  const overdue = [];
+  const logs = values.map(function (row) { return [row[COL.remindLog - 1]]; });
+
+  values.forEach(function (row, i) {
+    const number = row[COL.number - 1];
+    const status = row[COL.status - 1];
+    const due = row[COL.dueDate - 1];
+    if (!number || status === '入金済み' || status === '取消' || !(due instanceof Date)) {
+      return;
+    }
+    const days = daysUntil(today, due); // 期日まであと何日か（過ぎていればマイナス）
+    const line = number + '　' + row[COL.client - 1] + '　' + formatYen(row[COL.amount - 1]) + '　期日 ' + Utilities.formatDate(due, TIME_ZONE, 'M/d');
+
+    if (days &gt;= 0 &amp;&amp; days &lt;= REMIND_DAYS_BEFORE) {
+      soon.push(line + (days === 0 ? '（本日）' : '（あと' + days + '日）'));
+    } else if (days &lt; 0) {
+      overdue.push(line + '（' + (-days) + '日超過）');
+      const log = String(logs[i][0]);
+      if (CREATE_CLIENT_DRAFTS &amp;&amp; -days &gt;= DRAFT_DAYS_AFTER &amp;&amp; log.indexOf('下書き作成') === -1 &amp;&amp; row[COL.clientEmail - 1]) {
+        createClientDraft(row);
+        logs[i][0] = (log ? log + ' / ' : '') + Utilities.formatDate(today, TIME_ZONE, 'yyyy-MM-dd') + ' 下書き作成';
+      }
+    }
+  });
+
+  // リマインド記録の列をまとめて書き戻す
+  sheet.getRange(HEADER_ROWS + 1, COL.remindLog, logs.length, 1).setValues(logs);
+
+  if (soon.length === 0 &amp;&amp; overdue.length === 0) {
+    return; // 知らせることがない日はメールを送らない
+  }
+  const body = [
+    '未入金の請求のお知らせです（' + Utilities.formatDate(today, TIME_ZONE, 'yyyy/MM/dd') + '）。',
+    '',
+    '■ 期日を過ぎたもの（' + overdue.length + '件）',
+    overdue.join('\n') || 'なし',
+    '',
+    '■ 期日が近いもの（' + soon.length + '件）',
+    soon.join('\n') || 'なし',
+    '',
+    '入金を確認したら、請求一覧の入金状況を「入金済み」にしてください。',
+    '取引先宛ての下書きは、内容と入金の状況を確かめてから送信してください。'
+  ].join('\n');
+  MailApp.sendEmail({ to: STAFF_EMAILS, subject: '【未入金のお知らせ】超過' + overdue.length + '件・期日間近' + soon.length + '件', body: body });
+}
+
+// 取引先宛てのお知らせメールを Gmail の下書きとして作る（送信はしない）
+function createClientDraft(row) {
+  const due = Utilities.formatDate(row[COL.dueDate - 1], TIME_ZONE, 'yyyy年M月d日');
+  const subject = '【ご確認のお願い】' + row[COL.number - 1] + ' のお支払いについて';
+  const body = [
+    row[COL.client - 1] + ' ご担当者様',
+    '',
+    'いつもお世話になっております。' + COMPANY_NAME + 'です。',
+    '請求書番号 ' + row[COL.number - 1] + '（ご請求金額 ' + formatYen(row[COL.amount - 1]) + '、お支払期日 ' + due + '）につきまして、',
+    '本日時点で弊社にて入金の確認ができておりません。',
+    '行き違いでお手続きいただいている場合は、ご容赦ください。',
+    'お手数ですが、ご状況をお知らせいただけますと幸いです。',
+    '',
+    COMPANY_NAME
+  ].join('\n');
+  GmailApp.createDraft(row[COL.clientEmail - 1], subject, body);
+}
+
+// 今日から期日まで何日あるか（日付だけで比べる）
+function daysUntil(today, due) {
+  const a = Utilities.formatDate(today, TIME_ZONE, 'yyyy-MM-dd').split('-').map(Number);
+  const b = Utilities.formatDate(due, TIME_ZONE, 'yyyy-MM-dd').split('-').map(Number);
+  return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+}
+
+function formatYen(value) {
+  return Number(value).toLocaleString('ja-JP') + '円';
+}
+
+// 毎朝8時台に動くトリガーを作る（最初に1回だけ手で実行する）
+function createDailyTrigger() {
+  const exists = ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === 'remindDueInvoices';
+  });
+  if (exists) {
+    console.log('トリガーはすでにあります');
+    return;
+  }
+  ScriptApp.newTrigger('remindDueInvoices').timeBased().atHour(8).everyDays(1).inTimezone(TIME_ZONE).create();
+  console.log('毎朝8時台のトリガーを作りました');
+}</code></pre>
+    <p>番号の検索に使う <code>NUMBER_PREFIX</code> に記号（<code>.</code> や <code>+</code> など）を入れる場合は、正規表現の特殊文字になるため、英字と <code>-</code> だけにしておくのが安全です。</p>
+
+    <h2 id="setup">設置手順</h2>
+    <ol>
+      <li><strong>請求一覧のシートを用意する。</strong>シート名を「請求一覧」にし、1行目に上の表の見出しを入れます。B列と F列は表示形式を日付に、G列はデータの入力規則で「未入金・入金済み・取消」のプルダウンにしておきます。</li>
+      <li><strong>GAS を開いて貼り付ける。</strong>［拡張機能］→［Apps Script］を開き、上のコードを貼り付けます。<code>STAFF_EMAILS</code> と <code>COMPANY_NAME</code> を自社のものに書き換えて保存します。</li>
+      <li><strong>メニューを出す。</strong>スプレッドシートを再読み込みすると、メニューに「請求書」が出ます。テスト用の行を数行入れて「番号を振る」を押し、初回の権限の確認で内容を確かめて許可します。番号が振られることを確認します。</li>
+      <li><strong>リマインドを試す。</strong>テスト用の行の支払期日を「今日の2日後」と「今日の5日前」にし、取引先メールに自分のアドレスを入れます。関数の選択で <code>remindDueInvoices</code> を選んで実行し、社内向けのメールが届くこと、Gmail の下書きに取引先宛てのメールができること、H列に「下書き作成」と書かれることを確かめます。</li>
+      <li><strong>トリガーを作る。</strong><code>createDailyTrigger</code> を1回だけ実行し、トリガーの画面に毎日の設定が1件あることを確かめます。テスト用の行は消しておきます。</li>
+    </ol>
+    <div class="note"><b>下書きはトリガーを作った人の Gmail にできます</b>トリガーは作った人のアカウントで動くため、取引先宛ての下書きも、その人の Gmail にできます。経理の共有アカウントから送る運用なら、そのアカウントでトリガーを作ってください。</div>
+
+    <h2 id="ops">運用で気をつけること</h2>
+    <h3>メール送信の上限</h3>
+    <p>GAS から送るメールには、1日に送れる宛先の数に上限があります。Google の公式の上限表では、無料の Google アカウントで1日100件、Google Workspace で1日1,500件です。社内向けのまとめメールは1日1通なので通常は問題になりませんが、ほかの GAS でもメールを送っている場合は合計で数えます。</p>
+    <h3>番号を手で書き換えない</h3>
+    <p>番号を手で書き換えたり、形式の違う番号を混ぜたりすると、次に振る番号の計算がずれます。過去の請求を手で入力するときも、形式をそろえて入力してください。形式の違う古い番号は、別のシートに分けておくと安全です。</p>
+    <h3>シートの保護</h3>
+    <p>A列（番号）と H列（リマインド記録）は、GAS が書く列です。範囲の保護をかけ、担当者以外が編集すると警告が出るようにしておくと、うっかりの書き換えを防げます。</p>
+    <p>なお、取引先宛ての文面は一例です。支払条件や取引先との関係に合わせて、社内で表現を確認してから使ってください。サンプルコードの全体は、技術サンプルとして <a href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/gas_invoice_helper" target="_blank" rel="noopener">GitHub（請求書番号の自動採番・期日リマインド）</a>でも公開しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>請求一覧の採番や入金の確認を、自社のやり方に合わせて仕組みにしたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/spreadsheet-bank-reconciliation.html"><span class="tag">コラム</span><h3>銀行明細と帳簿をスプレッドシートで突き合わせる</h3><p>金額と日付で照合し、ずれる理由ごとに色分け</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-duplicate-run-lock.html"><span class="tag">コラム</span><h3>GAS の二重実行・重複処理の原因と対策</h3><p>ロックと処理済みフラグで同じ行を二度処理しない</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>請求書の保存や資金繰り表など毎月の手作業を仕組みに</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

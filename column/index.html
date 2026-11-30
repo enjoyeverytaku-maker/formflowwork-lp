@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コラム（経理の自動化・GAS・ワークフロー・LINE）｜Form Flow Work</title>
+<meta name="description" content="経理・バックオフィスの自動化、GAS、社内ワークフロー、LINE 公式アカウントについてのコラム一覧。元・税理士法人の経理担当が、実務で迷いやすいところを具体的に書いています。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="コラム（経理の自動化・GAS・ワークフロー・LINE）｜Form Flow Work">
+<meta property="og:description" content="経理・バックオフィスの自動化、GAS、社内ワークフロー、LINE 公式アカウントについてのコラム一覧。元・税理士法人の経理担当が、実務で迷いやすいところを具体的に書いています。">
+<meta property="og:url" content="https://formflowwork.com/column/">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム"}]}, {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://formflowwork.com/column/cashflow-sheet-from-cashbook.html"}, {"@type": "ListItem", "position": 2, "url": "https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html"}, {"@type": "ListItem", "position": 3, "url": "https://formflowwork.com/column/csv-cleaning-for-accounting-import.html"}, {"@type": "ListItem", "position": 4, "url": "https://formflowwork.com/column/dencho-invoice-pdf-storage.html"}, {"@type": "ListItem", "position": 5, "url": "https://formflowwork.com/column/monthly-closing-automation-list.html"}, {"@type": "ListItem", "position": 6, "url": "https://formflowwork.com/column/spreadsheet-bank-reconciliation.html"}, {"@type": "ListItem", "position": 7, "url": "https://formflowwork.com/column/gas-claude-api-inquiry-classify.html"}, {"@type": "ListItem", "position": 8, "url": "https://formflowwork.com/column/gas-duplicate-run-lock.html"}, {"@type": "ListItem", "position": 9, "url": "https://formflowwork.com/column/gas-gmail-invoice-pdf-drive.html"}, {"@type": "ListItem", "position": 10, "url": "https://formflowwork.com/column/gas-invoice-number-reminder.html"}, {"@type": "ListItem", "position": 11, "url": "https://formflowwork.com/column/gas-slack-notification.html"}, {"@type": "ListItem", "position": 12, "url": "https://formflowwork.com/column/gas-6-minute-limit.html"}, {"@type": "ListItem", "position": 13, "url": "https://formflowwork.com/column/gas-change-history-restore.html"}, {"@type": "ListItem", "position": 14, "url": "https://formflowwork.com/column/gas-handover-checklist.html"}, {"@type": "ListItem", "position": 15, "url": "https://formflowwork.com/column/excel-vba-macro-troubleshooting.html"}, {"@type": "ListItem", "position": 16, "url": "https://formflowwork.com/column/expense-approval-flow-small-company.html"}, {"@type": "ListItem", "position": 17, "url": "https://formflowwork.com/column/gas-kintone-rest-api.html"}, {"@type": "ListItem", "position": 18, "url": "https://formflowwork.com/column/slack-workflow-approval.html"}, {"@type": "ListItem", "position": 19, "url": "https://formflowwork.com/column/backoffice-outsourcing-how-to-request.html"}, {"@type": "ListItem", "position": 20, "url": "https://formflowwork.com/column/spreadsheet-vs-gas-vs-tool.html"}, {"@type": "ListItem", "position": 21, "url": "https://formflowwork.com/column/line-friends-increase.html"}, {"@type": "ListItem", "position": 22, "url": "https://formflowwork.com/column/line-gas-automation-guide.html"}, {"@type": "ListItem", "position": 23, "url": "https://formflowwork.com/column/line-hajimeru-mae.html"}, {"@type": "ListItem", "position": 24, "url": "https://formflowwork.com/column/line-ichiji-haishin-kouka.html"}, {"@type": "ListItem", "position": 25, "url": "https://formflowwork.com/column/line-inquiry-automation.html"}, {"@type": "ListItem", "position": 26, "url": "https://formflowwork.com/column/line-jidou-henshin-settei.html"}, {"@type": "ListItem", "position": 27, "url": "https://formflowwork.com/column/line-kouchiku-daikou-hiyou.html"}, {"@type": "ListItem", "position": 28, "url": "https://formflowwork.com/column/line-pricing-plan-2026.html"}, {"@type": "ListItem", "position": 29, "url": "https://formflowwork.com/column/line-repeat-customer.html"}, {"@type": "ListItem", "position": 30, "url": "https://formflowwork.com/column/line-reservation-auto.html"}, {"@type": "ListItem", "position": 31, "url": "https://formflowwork.com/column/line-step-delivery-scenario.html"}, {"@type": "ListItem", "position": 32, "url": "https://formflowwork.com/column/line-webhook-gas.html"}, {"@type": "ListItem", "position": 33, "url": "https://formflowwork.com/column/lstep-vs-gas.html"}, {"@type": "ListItem", "position": 34, "url": "https://formflowwork.com/column/richmenu-design.html"}, {"@type": "ListItem", "position": 35, "url": "https://formflowwork.com/column/shigyo-line-katsuyo.html"}]}]
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/" aria-current="page">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li aria-current="page">コラム</li></ol></nav>
+  <div class="page-head narrow">
+    <h1>コラム</h1>
+    <p class="lead">毎月の手作業を仕組みに変えるときに、実務で迷いやすいところを書いています。全35本。言葉の意味は<a href="/glossary/">用語集</a>にまとめています。</p>
+    <nav class="toc" aria-label="分類" style="margin:24px 0 0"><b>分類</b><ol><li><a href="#cat0">経理実務（6本）</a></li><li><a href="#cat1">GAS・自動化（5本）</a></li><li><a href="#cat2">GAS・保守（3本）</a></li><li><a href="#cat3">ワークフロー（4本）</a></li><li><a href="#cat4">依頼のしかた（2本）</a></li><li><a href="#cat5">LINE 公式アカウント（15本）</a></li></ol></nav>
+  </div>
+  <section class="sec wrap" id="cat0">
+    <h2 style="font-size:24px">経理実務</h2><p style="color:var(--mute);margin:8px 0 20px">記帳・決算・資金繰りの実務から見た、仕組みにするときの考え方です。</p>
+    <div class="grid">
+      <a class="link-card" href="/column/cashflow-sheet-from-cashbook.html"><span class="tag">経理実務</span><h3>複数口座の出納帳から、日繰りの資金繰り表を作る</h3><p>口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/cloud-accounting-setup-subaccounts.html"><span class="tag">経理実務</span><h3>会計クラウドの導入で最初に決める勘定科目・補助科目</h3><p>freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・E…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/csv-cleaning-for-accounting-import.html"><span class="tag">経理実務</span><h3>会計ソフトに取り込む前の、CSV の整え方</h3><p>銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額の…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/dencho-invoice-pdf-storage.html"><span class="tag">経理実務</span><h3>メールで届いた請求書 PDF を、電子帳簿保存法に沿って保存する</h3><p>メールで受け取った請求書 PDF を、電子帳簿保存法の「電子取引」の要件に沿って保存する方法。国税庁の一問一答をもとに、改ざん防止の措置と…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/monthly-closing-automation-list.html"><span class="tag">経理実務</span><h3>月次決算の作業を、自動にしやすいものとしにくいものに分ける</h3><p>月次決算の作業を、自動化しやすいものと人が残るものに分ける考え方を経理実務の視点で解説。証憑の回収、明細の取り込み、仕訳、照合、月次の決算…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/spreadsheet-bank-reconciliation.html"><span class="tag">経理実務</span><h3>銀行明細と帳簿を、スプレッドシートで突き合わせる</h3><p>銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振…</p><span class="go">読む</span></a>
+    </div>
+  </section>
+  <section class="sec wrap" id="cat1">
+    <h2 style="font-size:24px">GAS・自動化</h2><p style="color:var(--mute);margin:8px 0 20px">Google Apps Script（GAS）で毎月の作業を自動にする方法を、サンプルコード付きで説明します。</p>
+    <div class="grid">
+      <a class="link-card" href="/column/gas-claude-api-inquiry-classify.html"><span class="tag">GAS・自動化</span><h3>Gmail の問い合わせを Claude API で分類し、急ぎだけ Slack へ</h3><p>受付アドレスに届く問い合わせメールを、Google Apps Script から Claude API に送って種類と緊急度で分類し、スプ…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/gas-duplicate-run-lock.html"><span class="tag">GAS・自動化</span><h3>GAS が二重に動く・同じ行を重複処理する原因と対策</h3><p>スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockS…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/gas-gmail-invoice-pdf-drive.html"><span class="tag">GAS・自動化</span><h3>GAS で Gmail の請求書 PDF をドライブへ自動保存する</h3><p>Gmail に届く請求書の添付 PDF を、Google Apps Script で Google ドライブへ自動保存する方法。検索条件の…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/gas-invoice-number-reminder.html"><span class="tag">GAS・自動化</span><h3>請求書番号の自動採番と、支払期日のリマインドを GAS で</h3><p>スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メー…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/gas-slack-notification.html"><span class="tag">GAS・自動化</span><h3>GAS から Slack に通知を送る</h3><p>Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlF…</p><span class="go">読む</span></a>
+    </div>
+  </section>
+  <section class="sec wrap" id="cat2">
+    <h2 style="font-size:24px">GAS・保守</h2><p style="color:var(--mute);margin:8px 0 20px">作った GAS を止めずに使い続けるための、変更管理と引き継ぎの話です。</p>
+    <div class="grid">
+      <a class="link-card" href="/column/gas-6-minute-limit.html"><span class="tag">GAS・保守</span><h3>GAS の「6分の実行時間制限」に引っかかるときの対処</h3><p>Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/gas-change-history-restore.html"><span class="tag">GAS・保守</span><h3>GAS の変更履歴を残して、元に戻せるようにする</h3><p>Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディ…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/gas-handover-checklist.html"><span class="tag">GAS・保守</span><h3>前任者が作った GAS を引き継ぐときのチェックリスト</h3><p>前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガー…</p><span class="go">読む</span></a>
+    </div>
+  </section>
+  <section class="sec wrap" id="cat3">
+    <h2 style="font-size:24px">ワークフロー</h2><p style="color:var(--mute);margin:8px 0 20px">申請・承認・通知の流れを、Slack やスプレッドシートで仕組みにするときに決めることです。</p>
+    <div class="grid">
+      <a class="link-card" href="/column/excel-vba-macro-troubleshooting.html"><span class="tag">ワークフロー</span><h3>Excel のマクロが急に動かなくなったときの確認ポイント</h3><p>先月まで動いていた Excel のマクロ（VBA）が急に動かないときの確認ポイント。インターネットから取得したファイルのマクロのブロック、…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/expense-approval-flow-small-company.html"><span class="tag">ワークフロー</span><h3>小さな会社の経費精算・支払申請の承認フローを設計する</h3><p>小さな会社の経費精算・支払申請の承認フローを、スプレッドシートと Slack で回すときの設計を解説。申請の種類の分け方、承認者ごとの確認…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/gas-kintone-rest-api.html"><span class="tag">ワークフロー</span><h3>GAS から kintone のレコードを読み書きする</h3><p>Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプ…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/slack-workflow-approval.html"><span class="tag">ワークフロー</span><h3>Slack ワークフローで申請・承認を作る前に決めること</h3><p>Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方…</p><span class="go">読む</span></a>
+    </div>
+  </section>
+  <section class="sec wrap" id="cat4">
+    <h2 style="font-size:24px">依頼のしかた</h2><p style="color:var(--mute);margin:8px 0 20px">業務の自動化を外に頼むとき、頼む側が準備しておくと進めやすいことです。</p>
+    <div class="grid">
+      <a class="link-card" href="/column/backoffice-outsourcing-how-to-request.html"><span class="tag">依頼のしかた</span><h3>業務の自動化・効率化を外注するときの頼み方</h3><p>経理・バックオフィスの自動化や業務効率化を外部に頼むときに、依頼する側が押さえておきたいことを整理しました。相談の前に社内で書き出すこと、…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/spreadsheet-vs-gas-vs-tool.html"><span class="tag">依頼のしかた</span><h3>関数・GAS・有料ツールのどれで解決するか</h3><p>毎月の手作業を減らすとき、スプレッドシートの関数で済むか、Google Apps Script（GAS）を書くか、有料の業務ツールを入れる…</p><span class="go">読む</span></a>
+    </div>
+  </section>
+  <section class="sec wrap" id="cat5">
+    <h2 style="font-size:24px">LINE 公式アカウント</h2><p style="color:var(--mute);margin:8px 0 20px">LINE 公式アカウントの料金・設定・GAS との連携を、公式の情報をもとに整理しました。</p>
+    <div class="grid">
+      <a class="link-card" href="/column/line-friends-increase.html"><span class="tag">LINE 公式アカウント</span><h3>LINE 公式アカウントの友だちを増やす7つの入口</h3><p>LINE 公式アカウントを開設しても、知らせなければ友だちは増えません。QR コードの置き場所、登録する理由の伝え方、名刺やホームページ・…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-gas-automation-guide.html"><span class="tag">LINE 公式アカウント</span><h3>LINE 公式アカウントと GAS でできること・できないこと</h3><p>LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリ…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-hajimeru-mae.html"><span class="tag">LINE 公式アカウント</span><h3>LINE 公式アカウントを始める前に決めておくこと</h3><p>これから LINE 公式アカウントを始める個人事業主・小さなお店向けに、開設前に決めておきたい目的、最初に整える3つの設定、費用の考え方、…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-ichiji-haishin-kouka.html"><span class="tag">LINE 公式アカウント</span><h3>LINE の一斉配信を読んでもらうための7つの工夫</h3><p>LINE 公式アカウントの一斉配信で、送っても反応がないと感じたときに見直したい7つの点をまとめました。配信の時間、冒頭の一文、1回1テー…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-inquiry-automation.html"><span class="tag">LINE 公式アカウント</span><h3>LINE の問い合わせ対応を、どこまで自動にするか</h3><p>LINE に届く問い合わせへの対応を、自動返信・フォームでの受付と記録・GAS 連携の3つの段階に分けて考えます。自動にしてよいことと人が…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-jidou-henshin-settei.html"><span class="tag">LINE 公式アカウント</span><h3>LINE 公式アカウントの自動返信の設定方法</h3><p>LINE 公式アカウントの自動返信には、あいさつメッセージ・応答メッセージ・GAS などで作る返信があります。管理画面での応答メッセージの…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-kouchiku-daikou-hiyou.html"><span class="tag">LINE 公式アカウント</span><h3>LINE 公式アカウントにかかる費用の内訳</h3><p>LINE 公式アカウントの費用は、LINE ヤフー社への利用料、拡張ツールの月額、構築を頼む場合の構築費に分けて考えると整理できます。それ…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-pricing-plan-2026.html"><span class="tag">LINE 公式アカウント</span><h3>LINE 公式アカウントの料金プラン【2026年版】無料でどこまで使えるか</h3><p>LINE 公式アカウントの3つの料金プラン（コミュニケーション・ライト・スタンダード）の月額と無料メッセージ通数、通数に数えるもの・数えな…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-repeat-customer.html"><span class="tag">LINE 公式アカウント</span><h3>LINE で来店後のフォローを続ける仕組み</h3><p>一度来てくださったお客様との連絡が途切れないよう、LINE 公式アカウントで来店後のフォローを仕組みにする方法をまとめました。ステップ配信…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-reservation-auto.html"><span class="tag">LINE 公式アカウント</span><h3>LINE と GAS で予約の受付からリマインドまでを自動にする</h3><p>Google フォームで予約を受け付け、スプレッドシートに記録し、LINE で受付の確認と前日のリマインドを送る仕組みを、順を追って説明し…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-step-delivery-scenario.html"><span class="tag">LINE 公式アカウント</span><h3>ステップ配信のシナリオ設計友だち追加から申し込みまでの5段階</h3><p>LINE 公式アカウントのステップ配信で、友だち追加から相談や予約の申し込みまでを5つの段階に分けて設計する手順をまとめました。各段階の役…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/line-webhook-gas.html"><span class="tag">LINE 公式アカウント</span><h3>Webhook とは何かLINE と GAS をつなぐ仕組み</h3><p>LINE 公式アカウントと GAS をつなぐときに出てくる「Webhook」を、専門用語をできるだけ使わずに説明します。管理画面の設定との…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/lstep-vs-gas.html"><span class="tag">LINE 公式アカウント</span><h3>Lステップと GAS 連携の比べ方</h3><p>LINE 公式アカウントを広げる方法として、Lステップのような拡張ツールを契約するやり方と、GAS とスプレッドシートで組み立てるやり方が…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/richmenu-design.html"><span class="tag">LINE 公式アカウント</span><h3>リッチメニューの設計ボタンを並べる前に決めること</h3><p>LINE 公式アカウントのリッチメニューは、作ることより設計することが大切です。アカウントの目的から考える手順、置かないものの決め方、ボタ…</p><span class="go">読む</span></a>
+      <a class="link-card" href="/column/shigyo-line-katsuyo.html"><span class="tag">LINE 公式アカウント</span><h3>士業事務所のLINE 公式アカウント活用</h3><p>税理士・社会保険労務士・行政書士などの事務所で、LINE 公式アカウントを相談予約の受付、よくある質問への自動返信、顧問先への期限のお知ら…</p><span class="go">読む</span></a>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="cta-band">
+      <div>
+        <h2>読んでみて「うちの場合は？」と思ったら</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

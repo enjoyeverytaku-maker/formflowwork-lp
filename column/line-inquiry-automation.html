@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE の問い合わせ対応を、どこまで自動にするか——3つの段階で考える｜Form Flow Work</title>
+<meta name="description" content="LINE に届く問い合わせへの対応を、自動返信・フォームでの受付と記録・GAS 連携の3つの段階に分けて考えます。自動にしてよいことと人が答えるべきことの線引き、個人情報の扱い、段階ごとに必要な準備をまとめました。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/line-inquiry-automation.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="LINE の問い合わせ対応を、どこまで自動にするか——3つの段階で考える｜Form Flow Work">
+<meta property="og:description" content="LINE に届く問い合わせへの対応を、自動返信・フォームでの受付と記録・GAS 連携の3つの段階に分けて考えます。自動にしてよいことと人が答えるべきことの線引き、個人情報の扱い、段階ごとに必要な準備をまとめました。">
+<meta property="og:url" content="https://formflowwork.com/column/line-inquiry-automation.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "LINE の問い合わせ対応を、どこまで自動にするか——3つの段階で考える"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "LINE の問い合わせ対応を、どこまで自動にするか", "description": "LINE に届く問い合わせへの対応を、自動返信・フォームでの受付と記録・GAS 連携の3つの段階に分けて考えます。自動にしてよいことと人が答えるべきことの線引き、個人情報の扱い、段階ごとに必要な準備をまとめました。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-inquiry-automation.html", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自動返信だと冷たい印象になりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "自動で返すのは、営業時間や予約の方法など、誰が聞いても答えが同じものに絞ります。そのうえで「担当者からも〇時までにお返事します」と添えておけば、人が対応することも伝わります。"}}, {"@type": "Question", "name": "問い合わせを LINE だけに絞ったほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "お客様によって使いやすい連絡手段は違うため、メールや電話をやめる必要はありません。どの窓口から届いても、同じスプレッドシートに記録する形にしておくと、対応漏れを防げます。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">LINE の問い合わせ対応を、どこまで自動にするか——3つの段階で考える</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">LINE 公式アカウント</span>
+    <h1>LINE の問い合わせ対応を、<wbr>どこまで自動にするか</h1>
+    <p class="lead">夜に届いた「料金を教えてください」に、翌朝まで返事ができない。問い合わせが LINE・メール・電話に散らばって、どれに返したか分からなくなる。こうした手間は、仕組みでかなり減らせます。ただし、全部を自動にすればよいわけではありません。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<nav class="toc"><b>この記事の内容</b><ol>
+<li><a href="#line">自動にすることと、人が答えることを分ける</a></li>
+<li><a href="#s1">段階1：よくある質問に自動で返す</a></li>
+<li><a href="#s2">段階2：フォームで受け付けて記録する</a></li>
+<li><a href="#s3">段階3：GAS で記録と通知をつなぐ</a></li>
+<li><a href="#privacy">個人情報の扱い</a></li>
+</ol></nav>
+
+<h2 id="line">自動にすることと、人が答えることを分ける</h2>
+<p>問い合わせの自動化を考えるとき、最初にやるのは「自動で返してよいもの」と「人が答えるべきもの」を分けることです。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>自動で返しやすいもの</th><th>人が答えたほうがよいもの</th></tr></thead>
+<tbody>
+<tr><td>営業時間・定休日・アクセス</td><td>個別の事情によって答えが変わる相談</td></tr>
+<tr><td>料金表・メニューの案内</td><td>見積もりや、例外的な対応のお願い</td></tr>
+<tr><td>予約・申し込みの方法</td><td>苦情や、行き違いへの対応</td></tr>
+<tr><td>キャンセルの方法・期限</td><td>体調・お金・契約など、慎重さが要る内容</td></tr>
+</tbody></table></div>
+<p>自動で返すのは「誰が聞いても答えが同じもの」に絞ると、行き違いが起きにくくなります。答えが人によって変わるものは、自動では「受け付けました。〇時までにお返事します」と返し、内容は人が答える形が安全です。</p>
+
+<h2 id="s1">段階1：よくある質問に自動で返す</h2>
+<p>最初の段階は、管理画面の応答メッセージだけでできます。費用はかからず、LINE 公式アカウントの通数にも数えません。</p>
+<ul>
+<li>よく聞かれる質問を4〜6個選び、キーワードと返事を設定する</li>
+<li>キーワードは完全一致で判定されるので、リッチメニューのボタンから送られるようにする</li>
+<li>キーワードに当てはまらないメッセージには、「担当者から〇時までにお返事します」と返す一律応答を設定する</li>
+</ul>
+<p>これだけでも、夜間や休日に届く基本的な質問には、すぐに答えが届くようになります。設定の手順は <a href="/column/line-jidou-henshin-settei.html">自動返信（応答メッセージ）の設定方法</a>で詳しく書いています。</p>
+
+<h2 id="s2">段階2：フォームで受け付けて記録する</h2>
+<p>次の段階は、問い合わせの中身をフォームで受け付けることです。応答メッセージやリッチメニューから Google フォームへのリンクを案内し、名前・連絡方法・問い合わせの内容を入力してもらいます。</p>
+<p>Google フォームの回答は、スプレッドシートに自動でたまります。トークの中から必要な情報を拾い出す手間がなくなり、「どの問い合わせに返事をしたか」も、シートに対応状況の列を足しておけば一覧で確かめられます。</p>
+<ul>
+<li>フォームの項目は必要なものだけにする（多いほど途中でやめられやすい）</li>
+<li>「希望の連絡方法（LINE・メール・電話）」を聞いておくと、その後のやり取りがスムーズ</li>
+<li>スプレッドシートに「対応状況」「担当者」「返信日」の列を足して、対応漏れを防ぐ</li>
+</ul>
+
+<h2 id="s3">段階3：GAS で記録と通知をつなぐ</h2>
+<p>さらに手間を減らしたい場合は、GAS（Google Apps Script）と Messaging API を使います。たとえば次のような仕組みが作れます。</p>
+<ul>
+<li>フォームに回答があったら、担当者にメールや社内チャットで知らせる</li>
+<li>LINE に届いたメッセージを、日時・送り主の ID とともにスプレッドシートに記録する</li>
+<li>フォームの回答と、その人の LINE をひも付け、受付完了のメッセージを LINE で送る</li>
+<li>返事をしていない問い合わせが一定時間を過ぎたら、担当者に知らせる</li>
+</ul>
+<p class="note"><b>フォームと LINE のひも付けについて</b>Google フォームの回答だけでは、回答した人がどの LINE の友だちかは分かりません。LINE で受付完了を送るには、その人の ID をフォームに入れておく工夫が必要です。たとえば、LINE で「問い合わせ」と送られたときに、その人の ID をあらかじめ入れたフォームの URL を GAS から返す方法があります。</p>
+<p>GAS で作る場合は、止まったときに気づける仕組みと、手順書を残しておくことが大切です。作った人しか直せない状態になると、問い合わせの窓口そのものが止まってしまいます。</p>
+
+<h2 id="privacy">個人情報の扱い</h2>
+<p>問い合わせには、名前や連絡先、ときには込み入った事情が含まれます。仕組みを作るときは、次の点も決めておきます。</p>
+<ul>
+<li>記録するスプレッドシートを見られる人を、必要な担当者に限る</li>
+<li>LINE で送る内容は案内や確認にとどめ、詳しい個人の情報はやり取りしない</li>
+<li>プライバシーポリシーに、問い合わせの情報を何に使うかを書いておく</li>
+<li>使わなくなった記録をいつ消すかを決めておく</li>
+</ul>
+
+<h2>対応状況を管理するシートの例</h2>
+<p>段階2・3で問い合わせを記録するスプレッドシートは、たとえば次のような列にしておくと、対応漏れに気づきやすくなります。</p>
+<div class="table-scroll"><table>
+<thead><tr><th>列</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>受付日時</td><td>フォームの回答やメッセージが届いた日時（自動）</td></tr>
+<tr><td>お名前・連絡方法</td><td>フォームで入力された内容（自動）</td></tr>
+<tr><td>問い合わせの種類</td><td>料金・予約・その他など（フォームの選択肢）</td></tr>
+<tr><td>内容</td><td>問い合わせの本文（自動）</td></tr>
+<tr><td>担当者</td><td>誰が返事をするか（人が入力）</td></tr>
+<tr><td>状態</td><td>未対応・対応中・完了（人が入力）</td></tr>
+<tr><td>返信日</td><td>返事をした日（人が入力）</td></tr>
+</tbody></table></div>
+<p>「状態」が未対応のまま一定時間を過ぎたものを、GAS で担当者に知らせるようにすると、返事のし忘れを防げます。</p>
+
+<h2>自動の返事の文面の例</h2>
+<pre><code>お問い合わせありがとうございます。
+内容を確認し、担当者から本日中（営業時間外の場合は翌営業日）にお返事します。
+
+お急ぎの方は、お電話（000-0000-0000）でもお受けしています。</code></pre>
+<p>いつまでに、誰が返事をするのかを書いておくと、お客様は安心して待つことができます。書いた約束は守れる範囲にします。</p>
+
+<h2>段階ごとに必要な準備と費用の目安</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>段階</th><th>必要なもの</th><th>LINE の通数</th></tr></thead>
+<tbody>
+<tr><td>1. よくある質問に自動で返す</td><td>管理画面の応答メッセージ・リッチメニュー</td><td>使わない</td></tr>
+<tr><td>2. フォームで受け付けて記録する</td><td>Google フォームとスプレッドシート</td><td>使わない</td></tr>
+<tr><td>3. GAS で記録と通知をつなぐ</td><td>Messaging API・GAS・Webhook の設定</td><td>こちらから送る確認などは使う</td></tr>
+</tbody></table></div>
+<p>段階1と2は、管理画面と Google のサービスだけでできます。段階3でこちらから LINE を送る場合（受付完了のお知らせなど）は、その分の通数を使います。届いたメッセージへの返信として送る場合は通数に数えません。どの方法で送るかによって、月の通数が変わる点を押さえておきます。</p>
+
+<h2>よくある質問</h2>
+<h3>自動返信だと冷たい印象になりませんか？</h3>
+<p>自動で返すのは、営業時間や予約の方法など、誰が聞いても答えが同じものに絞ります。そのうえで「担当者からも〇時までにお返事します」と添えておけば、人が対応することも伝わります。</p>
+<h3>問い合わせを LINE だけに絞ったほうがよいですか？</h3>
+<p>お客様によって使いやすい連絡手段は違うため、メールや電話をやめる必要はありません。どの窓口から届いても、同じスプレッドシートに記録する形にしておくと、対応漏れを防げます。</p>
+
+<h2>まとめ</h2>
+<p>問い合わせ対応は、一度に全部を自動にする必要はありません。まずは応答メッセージで「よくある質問」と「受付の返事」を自動にし、次にフォームで受け付けて記録し、手間が残るところだけ GAS でつなぐ。この順番なら、費用も、仕組みが止まったときの影響も小さく抑えられます。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>問い合わせ対応の流れを一緒に整理します</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/line-jidou-henshin-settei.html"><span class="tag">LINE コラム</span><h3>LINE の自動返信（応答メッセージ）の設定</h3><p>キーワード応答の手順と、完全一致など設定前に知っておきたい仕様をまとめました。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-reservation-auto.html"><span class="tag">LINE コラム</span><h3>LINE と GAS で予約の受付とリマインドを自動にする</h3><p>フォーム受付・記録・確認メッセージ・前日リマインドを順に組み立てます。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/glossary/keyword-reply.html"><span class="tag">用語集</span><h3>キーワード自動返信とは</h3><p>決まった言葉が届いたとき、用意した返事を自動で返す機能です。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>関数で済むか、GAS を書くか、有料ツールを入れるか｜費用・保守・引き継ぎで選ぶ目安｜Form Flow Work</title>
+<meta name="description" content="毎月の手作業を減らすとき、スプレッドシートの関数で済むか、Google Apps Script（GAS）を書くか、有料の業務ツールを入れるか。それぞれの得意なことと注意点を、費用・保守・引き継ぎの観点で比べ、判断の目安の表と組み合わせ方をまとめます。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/spreadsheet-vs-gas-vs-tool.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="関数で済むか、GAS を書くか、有料ツールを入れるか｜費用・保守・引き継ぎで選ぶ目安｜Form Flow Work">
+<meta property="og:description" content="毎月の手作業を減らすとき、スプレッドシートの関数で済むか、Google Apps Script（GAS）を書くか、有料の業務ツールを入れるか。それぞれの得意なことと注意点を、費用・保守・引き継ぎの観点で比べ、判断の目安の表と組み合わせ方をまとめます。">
+<meta property="og:url" content="https://formflowwork.com/column/spreadsheet-vs-gas-vs-tool.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"関数・GAS・有料ツールのどれで解決するか"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "関数・GAS・有料ツールのどれで解決するか", "description": "毎月の手作業を減らすとき、スプレッドシートの関数で済むか、Google Apps Script（GAS）を書くか、有料の業務ツールを入れるか。それぞれの得意なことと注意点を、費用・保守・引き継ぎの観点で比べ、判断の目安の表と組み合わせ方をまとめます。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/spreadsheet-vs-gas-vs-tool.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">関数・GAS・有料ツールのどれで解決するか</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">依頼のしかた</span>
+    <h1>関数・GAS・有料ツールの<wbr>どれで解決するか</h1>
+    <p class="lead">手作業を減らす方法は、関数の工夫、GAS のプログラム、有料ツールの導入の3つに大きく分かれます。どれも正解になりうるからこそ、選び方を誤ると保守の手間や毎月の費用が後から重くなります。作るときより持ち続けるときの負担に注目して、選ぶ目安を整理します。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#three">3つの選択肢の違い</a></li>
+        <li><a href="#func">関数で済むケース</a></li>
+        <li><a href="#gas">GAS を書くのが合うケース</a></li>
+        <li><a href="#tool">有料ツールを入れるのが合うケース</a></li>
+        <li><a href="#cost">費用は「作る」より「持ち続ける」で比べる</a></li>
+        <li><a href="#check">判断の目安の表</a></li>
+        <li><a href="#mix">組み合わせて使う</a></li>
+      </ol>
+    </nav>
+
+    <p>毎月の手作業を減らしたいとき、選択肢は大きく3つあります。スプレッドシートの関数で工夫する、Google Apps Script（GAS）でプログラムを書く、業務向けの有料ツールを入れる。どれも正解になりうるので、迷うのは当然です。</p>
+    <p>判断を誤ると、関数で済むものにプログラムを書いて保守の手間を増やしたり、反対に、ツールを入れるべきものを継ぎはぎの関数で回して誰も触れなくなったりします。この記事では、費用・保守・引き継ぎの3つの観点から、どれを選ぶかの目安をまとめます。特定の製品の比較ではなく、考え方の整理です。</p>
+
+    <h2 id="three">3つの選択肢の違い</h2>
+    <p>まず、それぞれが何を得意としているかを押さえておきます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>関数</th><th>GAS</th><th>有料ツール</th></tr></thead>
+        <tbody>
+          <tr><td>得意なこと</td><td>表の中の計算・集計・照合</td><td>表の外とのやり取り（メール、ドライブ、Slack など）、決まった時刻の自動実行</td><td>特定の業務（経費精算、請求書の受け取り、ワークフローなど）を一式で</td></tr>
+          <tr><td>動くきっかけ</td><td>セルの値が変わったとき</td><td>ボタン、フォームの送信、決まった時刻など</td><td>ツールの画面での操作</td></tr>
+          <tr><td>追加の費用</td><td>なし</td><td>Google アカウントがあれば、そのためのソフト代や月額は不要</td><td>多くは月額・利用者数に応じた料金</td></tr>
+          <tr><td>直せる人</td><td>関数が分かる人なら多い</td><td>プログラムが読める人</td><td>ツールの設定画面を触れる人</td></tr>
+          <tr><td>止まったとき</td><td>エラー表示が出るので気づきやすい</td><td>気づける仕組みを作らないと気づきにくい</td><td>提供元が対応する範囲が広い</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>大まかに言えば、<strong>表の中で完結するなら関数</strong>、<strong>表の外とやり取りする・決まった時刻に動かすなら GAS</strong>、<strong>業務の型が世の中で標準的で、権限管理や記録の機能まで含めて欲しいなら有料ツール</strong>、という分かれ方になります。</p>
+
+    <h2 id="func">関数で済むケース</h2>
+    <p>次のような作業は、まず関数で考えます。</p>
+    <ul>
+      <li>明細を科目や取引先ごとに集計する（<code>SUMIFS</code>、ピボットテーブル）</li>
+      <li>二つの表を突き合わせて、一致しないものを見つける（<code>XLOOKUP</code>、<code>MATCH</code>、<code>COUNTIFS</code>）</li>
+      <li>コード表から名称や区分を引いてくる</li>
+      <li>条件に合う行だけを別の表に抜き出す（Google スプレッドシートの <code>FILTER</code>、<code>QUERY</code>）</li>
+    </ul>
+    <p>関数の良いところは、<strong>計算の中身がセルを見れば分かる</strong>ことです。経理の担当者が引き継いでも、どのセルがどこを参照しているかをたどれます。追加の費用もかかりません。</p>
+    <p>一方で、関数が長く入り組んでくると、作った人以外は読めなくなります。一つのセルに条件が何重にも入っている、シートをまたいだ参照が何段にもなっている、という状態になったら、表の作り方そのものを見直すか、GAS に移すことを考える合図です。</p>
+    <div class="note"><b>関数で作るときのコツ</b>入力用のシート、計算用のシート、出力用のシートを分けておくと、どこを触ってよいかが明確になります。計算用のシートは保護して、誤って上書きされないようにしておきます。</div>
+
+    <h2 id="gas">GAS を書くのが合うケース</h2>
+    <p>次のような作業は、関数では難しく、GAS の出番です。</p>
+    <ul>
+      <li><strong>表の外とやり取りする：</strong>メールの添付ファイルをドライブに保存する、Slack に通知する、メールを送る</li>
+      <li><strong>決まった時刻に動かす：</strong>毎朝・30分ごとなどに自動で処理する</li>
+      <li><strong>ファイルやシートを作る：</strong>月ごとのシートを作る、テンプレートから帳票を作る</li>
+      <li><strong>一度だけ処理したい：</strong>処理した行に印を付けて、二度目は処理しない</li>
+    </ul>
+    <p>GAS は Google アカウントがあれば使え、そのためにソフトを買ったり月額を払ったりする必要はありません。お使いのスプレッドシートや Gmail の中で動くので、<strong>今のやり方を大きく変えずに自動にできる</strong>のが強みです。</p>
+    <p>ただし、GAS には注意点もあります。</p>
+    <ul>
+      <li><strong>作った人のアカウントで動く：</strong>決まった時刻に動かす設定（トリガー）は、設置した人のアカウントで動きます。その人が退職してアカウントが止まると、仕組みも止まります</li>
+      <li><strong>上限がある：</strong>1回の実行時間や、1日に動かせる時間・送れるメールの数などに上限があります。量が多い業務では、上限に収まるように作る工夫が要ります</li>
+      <li><strong>止まっても気づきにくい：</strong>裏で動くため、エラーで止まっていても画面上は何も変わりません。エラーを知らせる仕組みを一緒に作っておく必要があります</li>
+      <li><strong>読める人が限られる：</strong>プログラムなので、直せる人は関数より少なくなります</li>
+    </ul>
+    <p>これらは、作り方と残し方で多くを補えます。共有のアカウントで設置する、設定をコードではなくシートに置く、手順書と元に戻す手順を残す、変更の履歴を残す、といったことです。詳しくは「<a href="/column/gas-handover-checklist.html">前任者が作った GAS を引き継ぐときのチェックリスト</a>」と「<a href="/column/gas-change-history-restore.html">GAS の変更履歴を残して、元に戻せるようにする</a>」で紹介しています。</p>
+
+    <h2 id="tool">有料ツールを入れるのが合うケース</h2>
+    <p>次のような場合は、業務向けの有料ツールを検討する価値があります。</p>
+    <ul>
+      <li><strong>業務の型が標準的：</strong>経費精算、請求書の受け取り、勤怠など、多くの会社で同じような流れになっている業務</li>
+      <li><strong>使う人が多い：</strong>部署をまたいで多くの人が申請・承認する。スマートフォンから使いたい</li>
+      <li><strong>権限や記録の管理が要る：</strong>誰が何を見られるか、誰がいつ承認したかを厳密に残す必要がある</li>
+      <li><strong>法令の改正に追いつく必要がある：</strong>制度が変わったときに、提供元が機能を更新してくれることに価値がある</li>
+      <li><strong>社内に直せる人がいない、外にも頼み続けたくない：</strong>提供元のサポートに任せたい</li>
+    </ul>
+    <p>有料ツールの弱みは、<strong>自社のやり方をツールに合わせる必要がある</strong>ことと、<strong>使い続ける限り費用がかかる</strong>ことです。ツールの標準の流れと自社の流れが大きく違う場合、ツールの外で手作業が残ったり、結局スプレッドシートと二重管理になったりします。導入の前に、自社の業務の流れを書き出し、ツールの標準の流れと突き合わせておくことが大切です。</p>
+    <p>料金の体系は製品ごとに大きく違い、改定もあります。比べるときは、各社の最新の料金ページで、利用者数・機能の範囲・最低契約期間を確かめてください。</p>
+
+    <h2 id="cost">費用は「作る」より「持ち続ける」で比べる</h2>
+    <p>3つを比べるとき、最初にかかる費用だけで判断すると、後で思わぬ負担になります。数年使う前提で、次の費用を並べて考えます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>費用の種類</th><th>関数</th><th>GAS</th><th>有料ツール</th></tr></thead>
+        <tbody>
+          <tr><td>最初に作る・入れる</td><td>社内の作業時間</td><td>社内の作業時間、または外注の費用</td><td>初期設定の時間、導入支援の費用</td></tr>
+          <tr><td>毎月かかる</td><td>なし</td><td>なし（保守を外に頼むなら、その費用）</td><td>利用料</td></tr>
+          <tr><td>直すとき</td><td>社内の作業時間</td><td>読める人の時間、または外注の費用</td><td>設定で直せる範囲は社内で。範囲外は直せないことも</td></tr>
+          <tr><td>担当者が替わるとき</td><td>表の説明</td><td>手順書の引き継ぎ。なければ調べ直す時間</td><td>ツールの操作の引き継ぎ</td></tr>
+          <tr><td>やめるとき</td><td>なし</td><td>なし</td><td>データの移し替え、解約の手続き</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>見落とされやすいのが、<strong>直すときと担当者が替わるとき</strong>の費用です。GAS は毎月の費用がかからない代わりに、直せる人がいなくなると、調べ直すのに時間がかかります。有料ツールは毎月の費用がかかる代わりに、操作の引き継ぎは比較的簡単です。どちらが安いかは、会社の状況によって変わります。</p>
+
+    <h2 id="check">判断の目安の表</h2>
+    <p>迷ったときは、次の問いに順に答えてみてください。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>問い</th><th>はい</th><th>いいえ</th></tr></thead>
+        <tbody>
+          <tr><td>1. 表の中の計算・集計・照合だけで済むか</td><td>関数で作る</td><td>2へ</td></tr>
+          <tr><td>2. 世の中で標準的な業務で、使う人が多いか</td><td>有料ツールを比べる</td><td>3へ</td></tr>
+          <tr><td>3. 今のスプレッドシートや Gmail の流れを変えたくないか</td><td>GAS を検討する</td><td>4へ</td></tr>
+          <tr><td>4. 社内に GAS を読める人がいる、または手順書と保守の手当てができるか</td><td>GAS を検討する</td><td>有料ツール、または手作業のまま運用を整える</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>最後の「手作業のまま運用を整える」も、立派な選択肢です。月に数件しかない作業や、毎回判断が必要な作業は、仕組みにするより、チェックリストや入力の決まりを整えるほうが効果が出ることがあります。どの作業が仕組みに向くかは「<a href="/column/monthly-closing-automation-list.html">月次決算の作業を、自動にしやすいものとしにくいものに分ける</a>」で整理しています。</p>
+
+    <h2 id="mix">組み合わせて使う</h2>
+    <p>実際には、3つのどれか一つに決める必要はありません。よくある組み合わせは次のとおりです。</p>
+    <ul>
+      <li><strong>計算は関数、出し入れは GAS：</strong>GAS は外からデータを取ってきてシートに書くだけにし、集計は関数で行う。計算の中身がセルで見えるので、引き継ぎが楽になります</li>
+      <li><strong>本体は有料ツール、すき間は GAS：</strong>会計ソフトや経費精算ツールを中心にし、ツールで足りない部分（CSV の整形、通知など）だけを GAS で補う</li>
+      <li><strong>まず関数、量が増えたら GAS：</strong>最初は関数と手作業で回し、件数や手間が増えてきたら GAS に移す</li>
+    </ul>
+    <p>組み合わせるときは、<strong>どこまでを何でやっているか</strong>を一枚の図や表に残しておくことが大切です。仕組みが増えるほど、全体を知っている人がいなくなりやすいからです。</p>
+    <p>外に頼むことになった場合の頼み方は「<a href="/column/backoffice-outsourcing-how-to-request.html">業務の自動化・効率化を外注するときの頼み方</a>」にまとめています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>自社の作業に、関数・GAS・ツールのどれが合うか相談したい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/backoffice-outsourcing-how-to-request.html"><span class="tag">コラム</span><h3>業務の自動化を外注するときの頼み方</h3><p>伝えること・仕様書・見積もりの見方・納品物</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-handover-checklist.html"><span class="tag">コラム</span><h3>前任者の GAS を引き継ぐときのチェックリスト</h3><p>トリガーの持ち主・プロパティ・権限・実行ログ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>請求書の保存や資金繰り表など毎月の手作業を仕組みに</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

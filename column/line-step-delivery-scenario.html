@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ステップ配信のシナリオ設計——友だち追加から相談の申し込みまでの5段階｜Form Flow Work</title>
+<meta name="description" content="LINE 公式アカウントのステップ配信で、友だち追加から相談や予約の申し込みまでを5つの段階に分けて設計する手順をまとめました。各段階の役割、メッセージの例、間隔と長さの目安、つまずきやすい点、通数の考え方を説明します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/line-step-delivery-scenario.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="ステップ配信のシナリオ設計——友だち追加から相談の申し込みまでの5段階｜Form Flow Work">
+<meta property="og:description" content="LINE 公式アカウントのステップ配信で、友だち追加から相談や予約の申し込みまでを5つの段階に分けて設計する手順をまとめました。各段階の役割、メッセージの例、間隔と長さの目安、つまずきやすい点、通数の考え方を説明します。">
+<meta property="og:url" content="https://formflowwork.com/column/line-step-delivery-scenario.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "ステップ配信のシナリオ設計——友だち追加から相談の申し込みまでの5段階"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "ステップ配信のシナリオ設計——友だち追加から相談の申し込みまでの5段階", "description": "LINE 公式アカウントのステップ配信で、友だち追加から相談や予約の申し込みまでを5つの段階に分けて設計する手順をまとめました。各段階の役割、メッセージの例、間隔と長さの目安、つまずきやすい点、通数の考え方を説明します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-step-delivery-scenario.html", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "途中で文面を直したら、すでに配信中の人にも反映されますか？", "acceptedAnswer": {"@type": "Answer", "text": "反映のされ方は設定の状態によって変わるため、管理画面の案内と公式マニュアルで確認してから直すのが確実です。大きく変える場合は、新しいステップ配信を作って切り替える方法もあります。"}}, {"@type": "Question", "name": "ステップ配信はあいさつメッセージと別に必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "あいさつメッセージは友だち追加の直後に1回届くものです。その後も順番に送りたい場合に、ステップ配信を使います。あいさつメッセージを段階1の代わりにして、2通目以降をステップ配信で送る形にもできます。"}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">ステップ配信のシナリオ設計——友だち追加から相談の申し込みまでの5段階</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">LINE 公式アカウント</span>
+    <h1>ステップ配信の<wbr>シナリオ設計<br>友だち追加から<wbr>申し込みまでの5段階</h1>
+    <p class="lead">友だち追加の直後は、そのアカウントへの関心が一番高いタイミングです。ステップ配信を使えば、その後の連絡を自動で続けられます。ただ、なんとなく設定しただけでは読まれないまま終わることもあります。5つの段階に分けて設計する手順をまとめました。</p>
+    <p class="meta">最終更新日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+<nav class="toc"><b>この記事の内容</b><ol>
+<li><a href="#why">あいさつメッセージだけで終わらせない</a></li>
+<li><a href="#all">全体像：5つの段階</a></li>
+<li><a href="#s1">段階1〜5の作り方</a></li>
+<li><a href="#trap">つまずきやすい点</a></li>
+<li><a href="#setting">設定と通数</a></li>
+</ol></nav>
+
+<h2 id="why">あいさつメッセージだけで終わらせない</h2>
+<p>LINE 公式アカウントを開設すると、まずあいさつメッセージと自動返信を設定します。それだけで止まっているアカウントも少なくありません。</p>
+<ul>
+<li>友だち追加の直後が、最も関心の高いタイミング</li>
+<li>そこで何も届かないと、だんだん存在を忘れられる</li>
+<li>思い出したときにだけ一斉配信しても、読まれにくい</li>
+</ul>
+<p>ステップ配信は、この「追加した直後の関心」を生かすための仕組みです。友だち追加などをきっかけに、決めた日数ごとにメッセージが自動で届きます。LINE 公式アカウントの標準の機能で、月額0円のプランでも使えます。</p>
+
+<h2 id="all">全体像：5つの段階</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>段階</th><th>目安の時期</th><th>役割</th></tr></thead>
+<tbody>
+<tr><td>1. ようこそ</td><td>追加直後</td><td>何のアカウントか、次に何が届くかを伝える</td></tr>
+<tr><td>2. 役に立つ情報</td><td>1〜3日後</td><td>売り込まず、読んで得する内容を届ける</td></tr>
+<tr><td>3. 人柄・考え方</td><td>3〜7日後</td><td>誰がやっているか、何を大切にしているかを伝える</td></tr>
+<tr><td>4. 困りごとの整理</td><td>7〜10日後</td><td>読む人が自分の困りごとに気づけるよう問いかける</td></tr>
+<tr><td>5. ご案内</td><td>10〜14日後</td><td>相談や予約の方法を、押しつけずに案内する</td></tr>
+</tbody></table></div>
+<p>日数は目安です。商品やサービスを決めるまでにかかる時間が長い仕事なら、間隔を広げます。</p>
+
+<h2 id="s1">段階1〜5の作り方</h2>
+<h3>段階1：ようこそ（追加直後）</h3>
+<p>友だち追加の直後は、あいさつメッセージが届きます。ここでは「誰が運営しているか」「このアカウントで何が届くか」を一言で伝え、次のメッセージの予告をします。</p>
+<pre><code>友だち追加ありがとうございます。
+〇〇の△△です。このLINEでは、□□に役立つ情報をお届けします。
+明日は「よくあるつまずき3つ」をお送りします。</code></pre>
+<p>次に何が届くかを予告しておくと、次のメッセージを開いてもらいやすくなります。</p>
+
+<h3>段階2：役に立つ情報（1〜3日後）</h3>
+<p>まだ何も売り込まない段階です。読む人が「気になっているけれど調べていないこと」や、よくある思い違いの解消など、短時間で読めて役に立つ内容を届けます。1通は1〜2分で読み終わる長さが目安です。</p>
+
+<h3>段階3：人柄・考え方（3〜7日後）</h3>
+<p>ここで初めて、運営している人のことを少し話します。なぜこの仕事をしているのか、何を大切にしているのか、過去の失敗から学んだこと。お客様の声を紹介する場合は、ご本人の了承を得たものだけを、特定されない形で使います。この段階でも売り込みは入れません。</p>
+
+<h3>段階4：困りごとの整理（7〜10日後）</h3>
+<p>読む人が「これは自分のことだ」と気づけるよう、よくある困りごとを言葉にします。</p>
+<pre><code>少しうかがってもいいですか。
+〇〇のとき、こんなことはありませんか。
+・毎回、手作業で時間がかかっている
+・もっと楽にできる気がするが、何から手を付けるか分からない
+当てはまることがあれば、このLINEに返信してみてください。</code></pre>
+<p>返信を受け付けると、1対1のやり取りが始まります。チャットの返事は通数に数えません。返事を誰がいつするかは、先に決めておきます。</p>
+
+<h3>段階5：ご案内（10〜14日後）</h3>
+<p>ここで初めて、相談や予約、商品を案内します。「売る」より「こういう方法もあります」と選択肢を示すつもりで書きます。</p>
+<ul>
+<li>何ができるのか（例：オンラインで30分、今の状況をお聞きする）</li>
+<li>費用がかかるかどうか</li>
+<li>申し込みの方法（フォームへのリンクなど）</li>
+</ul>
+<p>「先着〇名」「本日まで」のような急がせる表現は、実際にその条件がある場合だけにします。事実でない限定で急がせると、信頼を損ねます。</p>
+
+<h2 id="trap">つまずきやすい点</h2>
+<h3>1通が長すぎる</h3>
+<p>1通に情報を詰め込むと読まれません。スマートフォンの画面で、スクロールせずに読める程度を目安にします。</p>
+<h3>間隔が短すぎる</h3>
+<p>毎日届くと負担に感じられ、ブロックの原因になります。最初は2〜3日おき程度から始め、ブロックの増え方を見ながら調整します。</p>
+<h3>一方的なお知らせになっている</h3>
+<p>「いかがでしたか」「当てはまるものはありますか」といった問いかけが一言あるだけで、受け取る側の感じ方は変わります。返信しやすい余白を作っておきます。</p>
+
+<h2 id="setting">設定と通数</h2>
+<p>ステップ配信は、管理画面で設定します。公式マニュアルによると、開始のきっかけは「友だち追加」か「オーディエンス」から選べ、メッセージごとに属性やオーディエンスで送り分ける条件を付けることもできます。</p>
+<p>ステップ配信で送るメッセージは、LINE 公式アカウントの通数に数えます（あいさつメッセージは数えません）。友だちが毎月増えるほど、ステップ配信で使う通数も増えます。5通のシナリオなら、追加した人1人あたり最大4〜5通を使う、と考えて、プランの上限と合わせて設計します。</p>
+
+<h2>間隔の決め方</h2>
+<p>段階ごとの日数は、商品やサービスを決めるまでの時間に合わせます。</p>
+<ul>
+<li>思い立ってすぐ予約することが多いもの（飲食・美容など）：間隔を短めにし、段階も3つほどに絞る</li>
+<li>比べて検討する時間が長いもの（士業・コンサルティング・教室など）：間隔を広げ、段階2・3で役に立つ情報を厚めにする</li>
+<li>時期が決まっているもの（季節の手続き・行事など）：その時期から逆算して、案内の段階を置く</li>
+</ul>
+
+<h2>効果の見方</h2>
+<p>管理画面の分析では、メッセージごとの開封やクリックを確認できます。どの段階で開封が落ちているか、どのメッセージでブロックが増えているかを見ると、直すべき場所が分かります。一度に全部を直さず、一つずつ変えて違いを見るのが確実です。</p>
+
+<h2>よくある質問</h2>
+<h3>途中で文面を直したら、すでに配信中の人にも反映されますか？</h3>
+<p>反映のされ方は設定の状態によって変わるため、管理画面の案内と公式マニュアルで確認してから直すのが確実です。大きく変える場合は、新しいステップ配信を作って切り替える方法もあります。</p>
+<h3>ステップ配信はあいさつメッセージと別に必要ですか？</h3>
+<p>あいさつメッセージは友だち追加の直後に1回届くものです。その後も順番に送りたい場合に、ステップ配信を使います。あいさつメッセージを段階1の代わりにして、2通目以降をステップ配信で送る形にもできます。</p>
+
+<h2>まとめ</h2>
+<ul>
+<li>段階1 ようこそ：何のアカウントか、次に何が届くか</li>
+<li>段階2 役に立つ情報：売り込まずに届ける</li>
+<li>段階3 人柄・考え方：誰がやっているかを伝える</li>
+<li>段階4 困りごとの整理：問いかけて、返信の余白を作る</li>
+<li>段階5 ご案内：選択肢として、押しつけずに案内する</li>
+</ul>
+<p>一度設計すれば自動で動き続けるので、最初の設計に時間をかける価値があります。文面は、届いた反応を見ながら少しずつ直していきます。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>ステップ配信の文面づくりを任せたい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/glossary/step-delivery.html"><span class="tag">用語集</span><h3>ステップ配信とは</h3><p>友だち追加などをきっかけに、決めた順番でメッセージを送る機能です。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-repeat-customer.html"><span class="tag">LINE コラム</span><h3>LINE で来店後のフォローを続ける仕組み</h3><p>来店後の連絡が途切れないよう、ステップ配信と来店記録で仕組みにします。</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/line-friends-increase.html"><span class="tag">LINE コラム</span><h3>LINE の友だちを増やす7つの入口</h3><p>QR コードの置き場所や登録の理由づくりなど、友だち追加の入口を見直します。</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>

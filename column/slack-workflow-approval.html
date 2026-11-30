@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slack ワークフローで申請・承認の仕組みを作る前に決めること（差し戻し・申請ID・記録先）｜Form Flow Work</title>
+<meta name="description" content="Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方、差し戻しの可否・回数・再入力の範囲、申請ID、記録先、権限。作り直しを避けるための確認表付きです。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/slack-workflow-approval.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="Slack ワークフローで申請・承認の仕組みを作る前に決めること（差し戻し・申請ID・記録先）｜Form Flow Work">
+<meta property="og:description" content="Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方、差し戻しの可否・回数・再入力の範囲、申請ID、記録先、権限。作り直しを避けるための確認表付きです。">
+<meta property="og:url" content="https://formflowwork.com/column/slack-workflow-approval.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"Slack で申請・承認の仕組みを作る前に決めること"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Slack ワークフローで申請・承認を作る前に決めること", "description": "Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方、差し戻しの可否・回数・再入力の範囲、申請ID、記録先、権限。作り直しを避けるための確認表付きです。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/slack-workflow-approval.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li aria-current="page">Slack で申請・承認の仕組みを作る前に決めること</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">ワークフロー</span>
+    <h1>Slack ワークフローで申請・承認を<wbr>作る前に決めること</h1>
+    <p class="lead">Slack のワークフロービルダーを使えば、申請フォームと承認ボタンは画面の操作で作れます。ただ、作り始めてから「差し戻したらどうなるの？」「この申請はあとで探せる？」と聞かれて作り直すことが少なくありません。手を動かす前に決めておくことを順にまとめます。</p>
+    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#builder">ワークフロービルダーでできること</a></li>
+        <li><a href="#types">申請の種類と項目</a></li>
+        <li><a href="#stages">承認の段階と承認者</a></li>
+        <li><a href="#sendback">差し戻しのルール</a></li>
+        <li><a href="#id">申請ID</a></li>
+        <li><a href="#record">記録先</a></li>
+        <li><a href="#perm">権限</a></li>
+        <li><a href="#sheet">決めることの確認表</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="builder">ワークフロービルダーでできること</h2>
+    <p>Slack のワークフロービルダーは、有料プランで使える機能です。フォームで申請を受け付け、指定した人やチャンネルにメッセージを送り、メッセージに付けたボタンが押されるまで次の手順を待たせる、といった流れを画面の操作で組めます。ボタンごとに続きの処理を分けることもできるので、「承認」「差し戻し」のボタンを並べて承認の流れを作れます。Google スプレッドシートに行を追加する手順（コネクタ）もあり、申請の記録を残すこともできます。</p>
+    <p>つまり、部品はそろっています。作り直しが起きるのは、部品の使い方ではなく、<strong>申請と承認のルールが決まらないまま作り始めた</strong>ときです。この記事では、作り始める前に決めておくことを6つに分けて説明します。社内の稟議や経費精算の規程がある場合は、それを手元に置いて読み進めてください。</p>
+
+    <h2 id="types">申請の種類と項目</h2>
+    <p>最初に、仕組みに載せる申請の種類を洗い出します。経費精算、購買、契約書の確認、休暇、アカウントの発行などです。種類ごとに、次の点を表にします。</p>
+    <ul>
+      <li>誰が申請するか（全員か、特定の部署か）</li>
+      <li>月に何件くらいあるか</li>
+      <li>フォームの項目（必須か任意か、選択肢か自由入力か）</li>
+      <li>添付が必要か（見積書・契約書の案など）</li>
+    </ul>
+    <p>種類が多いときは、すべてを一度に作らず、件数が多いものや、いまメールやチャットで散らばっていて困っているものから始めます。また、項目がほぼ同じ申請は、一つのフォームにまとめて「申請の種類」を選んでもらう形にすると、作るワークフローの数が減り、保守も楽になります。</p>
+    <p>項目は少ないほど申請されやすくなりますが、承認者が判断に使う情報が欠けていると、結局チャットで聞き返すことになります。<strong>承認者が「これで判断できる」と言える項目</strong>を、承認者に確認して決めるのが確実です。</p>
+
+    <h2 id="stages">承認の段階と承認者</h2>
+    <p>次に、申請の種類ごとに承認の段階（一次・二次・最終など）と、それぞれの承認者を決めます。迷いやすいのは次の点です。</p>
+    <ul>
+      <li><strong>承認者を誰が決めるか：</strong>申請者の部署で決まるのか、金額で決まるのか、申請の種類で決まるのか</li>
+      <li><strong>承認者の情報をどこに持つか：</strong>ワークフローの中に直接書くか、別の表（経路表）にまとめるか</li>
+      <li><strong>承認者が不在のとき：</strong>代理の承認者を決めるか、待つか</li>
+      <li><strong>承認後に知らせる先：</strong>申請者だけか、経理など後工程の担当にも知らせるか</li>
+    </ul>
+    <p>承認者を各ワークフローの中に直接書くと、異動や組織変更のたびに全ワークフローを直すことになります。部署・役職・承認者の対応を一つの経路表（スプレッドシート）にまとめ、そこを見て承認者を決める形にしておくと、人の入れ替わりがあっても表を直すだけで済みます。ワークフロービルダーだけでは表を引いて承認者を決める処理は組みにくいので、この部分を GAS などで補う設計がよく使われます。</p>
+
+    <h2 id="sendback">差し戻しのルール</h2>
+    <p>作り直しの原因で一番多いのが、差し戻しです。「承認」と「却下」だけで作ってしまい、運用が始まってから「修正してもう一度出したい」という声が出るパターンです。申請の種類ごとに、次の3点を決めておきます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>決めること</th><th>選択肢の例</th><th>決めないと起きること</th></tr></thead>
+        <tbody>
+          <tr><td>差し戻しの可否</td><td>できる／できない（却下のみ）</td><td>却下された申請を最初から出し直し、別の申請として記録が分かれる</td></tr>
+          <tr><td>差し戻しの回数</td><td>1回まで／制限なし</td><td>何度も往復して、承認がいつまでも終わらない</td></tr>
+          <tr><td>再入力の範囲</td><td>全項目／指摘された項目だけ／添付だけ</td><td>直さなくてよい項目まで入力し直す、または変えてはいけない項目が変わる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>あわせて、差し戻したあと<strong>どの段階から承認をやり直すか</strong>も決めます。二次承認で差し戻した申請を、修正後に一次承認からやり直すのか、二次承認から再開するのか。金額が変わる修正なら一次からやり直す、といった条件付きのルールにする場合もあります。</p>
+    <p>こうした点は、申請の種類ごとに担当部署へ質問して、回答を表にまとめてから設計に入ると、手戻りがほとんど出ません。</p>
+
+    <h2 id="id">申請ID</h2>
+    <p>申請一件ごとに、重ならない番号（申請ID）を振ります。後から「あの申請はどうなった？」と聞かれたときに、Slack のメッセージを遡って探すのではなく、番号で検索できるようにするためです。</p>
+    <ul>
+      <li>番号の形（例：申請の種類の略号＋年月＋連番）</li>
+      <li>差し戻して出し直したときに、番号を変えるか同じ番号を使い続けるか</li>
+      <li>番号を、Slack のメッセージ・記録の表・後工程のシステム（会計ソフトや kintone など）の全部に載せるか</li>
+    </ul>
+    <p>差し戻し後も同じ番号を使い続けると、一つの申請の経緯が一本につながって追いやすくなります。後工程のシステムに申請IDを載せておけば、支払や契約のデータから元の申請にたどれるようになります。連番を確実に重ならないように振るには、同時に申請が来たときの扱いも考える必要があります（「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」を参照）。</p>
+
+    <h2 id="record">記録先</h2>
+    <p>Slack のメッセージは、チャンネルが増えたり古いメッセージが流れたりして、記録の置き場としては向きません。また、無料プランでは古いメッセージの閲覧に制限があるなど、プランによる違いもあります。申請と承認の結果は、別の場所に表として残すと決めておきます。</p>
+    <ul>
+      <li><strong>何を残すか：</strong>申請ID、申請日時、申請者、申請の内容、各段階の承認者と承認日時、差し戻しの理由と回数、最終結果</li>
+      <li><strong>どこに残すか：</strong>Google スプレッドシート、kintone、既存の台帳など</li>
+      <li><strong>誰が見られるか：</strong>申請者本人、承認者、経理・総務など</li>
+    </ul>
+    <p>申請の内容と承認の履歴を同じ表に残しておくと、監査や社内のチェックで「いつ、誰が承認したか」を聞かれたときにすぐ答えられます。</p>
+
+    <h2 id="perm">権限</h2>
+    <p>最後に、仕組みそのものの権限を決めます。</p>
+    <ul>
+      <li><strong>ワークフローを編集できる人：</strong>作った人だけでなく、保守を引き継ぐ人も編集できるようにしておく。Slack の管理者は、ワークフローを作成できる人を制限することもできます</li>
+      <li><strong>記録の表を編集できる人：</strong>承認の記録を後から書き換えられないよう、編集できる人を絞る</li>
+      <li><strong>連携に使うアカウント：</strong>スプレッドシートへの記録や GAS に使う Google アカウントを、個人ではなく共有の管理用アカウントにするか</li>
+    </ul>
+    <p>連携の設定が担当者の個人アカウントに結びついていると、その人が異動・退職したときに仕組みが止まります。最初から共有のアカウントで設定しておくのが安全です。</p>
+
+    <h2 id="sheet">決めることの確認表</h2>
+    <p>ここまでの内容を、申請の種類ごとに1行で埋められる表にまとめると、次のようになります。担当部署に記入してもらい、空欄がなくなってから作り始めると、作り直しを大きく減らせます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>記入例</th></tr></thead>
+        <tbody>
+          <tr><td>申請の種類</td><td>契約書の確認依頼</td></tr>
+          <tr><td>申請できる人</td><td>全社員</td></tr>
+          <tr><td>フォームの項目</td><td>相手先、契約の種類、金額、期限、契約書の案（添付）</td></tr>
+          <tr><td>承認の段階と承認者</td><td>一次：所属長／二次：法務担当／最終：部長</td></tr>
+          <tr><td>差し戻しの可否・回数</td><td>可・2回まで</td></tr>
+          <tr><td>再入力の範囲</td><td>指摘された項目と添付</td></tr>
+          <tr><td>差し戻し後の再開位置</td><td>差し戻した段階から</td></tr>
+          <tr><td>申請IDの形</td><td>略号＋年月＋連番。差し戻し後も同じ番号</td></tr>
+          <tr><td>記録先と閲覧できる人</td><td>管理表（スプレッドシート）。法務と申請者</td></tr>
+          <tr><td>承認後に知らせる先</td><td>申請者、法務のチャンネル</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>共通の申請フォームと中央の管理表を作り、申請IDで kintone と紐づける形で、部署ごとの申請・承認の基盤を作った事例を「<a href="/cases/approval-workflow-base.html">申請・承認ワークフローの基盤構築</a>」で紹介しています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>自社の申請・承認のルールを、Slack で回る形に整理したい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/cases/approval-workflow-base.html"><span class="tag">実績</span><h3>申請・承認ワークフローの基盤構築</h3><p>共通の申請フォームと申請IDで部署別の承認へ</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/gas-duplicate-run-lock.html"><span class="tag">コラム</span><h3>GAS の二重実行・重複処理の原因と対策</h3><p>ロックと処理済みフラグで同じ行を二度処理しない</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/workflow.html"><span class="tag">サービス</span><h3>社内ワークフローの構築・保守</h3><p>申請・承認の構築から、動いている仕組みの修正・保守まで</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>
