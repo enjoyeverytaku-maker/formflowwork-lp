@@ -116,6 +116,7 @@
     <p>再送してよい失敗は、シートに「再送待ち」として記録し、5分ごとのトリガーで送り直します。決めた回数（サンプルでは3回）失敗したら「要確認」にして止め、人が原因を確かめます。再送してはいけない失敗は、最初から「要確認」にします。</p>
 
     <h2 id="code">サンプルコード</h2>
+    <p>Webhook URL は秘密情報なので、コードはプロパティ名が <code>SLACK_WEBHOOK_</code> で始まるものだけを読み、値が Slack の Webhook URL であることを確かめてから送ります。エラーの詳細はシートではなく実行ログにだけ残します。</p>
     <p>次のコードは、<code>notifySlack('本文')</code> を呼ぶと、スクリプトプロパティの Webhook URL に投稿します。送れなかったときは「通知ログ」シートに再送待ちとして記録し、5分ごとのトリガーで <code>retryPendingNotifications</code> が送り直します。投稿先を使い分けるときは、<code>notifySlack('本文', 'KEIRI')</code> のように送り先の名前を付けると、<code>SLACK_WEBHOOK_KEIRI</code> という名前のプロパティの URL に送ります。</p>
 <pre><code>// ===== 設定（ここだけ書き換えます） =====
 const LOG_SPREADSHEET_ID = 'ここに通知ログ用スプレッドシートのIDを貼り付け';
@@ -134,7 +135,8 @@ function notifySlack(text, target) {
   try {
     result = sendToWebhook(key, text);
   } catch (err) {
-    result = { ok: false, permanent: false, detail: '送信時のエラー：' + err.message };
+    console.error(err); // 詳しい内容は実行ログだけに残す（エラー文に URL が入ることがあるため）
+    result = { ok: false, permanent: false, detail: '送信時のエラー（詳細は実行ログ）' };
   }
   if (!result.ok) {
     // 本体の処理は止めず、ログに残して後で送り直す
@@ -145,9 +147,17 @@ function notifySlack(text, target) {
 
 // Webhook に1件送る。結果を { ok, permanent, detail } で返す
 function sendToWebhook(key, text) {
+  // 名前が SLACK_WEBHOOK_ で始まるプロパティだけを使う（シートの書き換えで別の秘密情報を読ませないため）
+  if (!/^SLACK_WEBHOOK_[A-Z0-9_]+$/.test(String(key))) {
+    return { ok: false, permanent: true, detail: '送り先の名前が決まりと違います：' + key };
+  }
   const url = PropertiesService.getScriptProperties().getProperty(key);
   if (!url) {
     return { ok: false, permanent: true, detail: 'スクリプトプロパティに ' + key + ' がありません' };
+  }
+  // Slack の Webhook 以外の URL には送らない
+  if (url.indexOf('https://hooks.slack.com/services/') !== 0) {
+    return { ok: false, permanent: true, detail: key + ' の値が Slack の Webhook URL ではありません' };
   }
   const options = {
     method: 'post',
@@ -196,7 +206,8 @@ function retryPendingNotifications() {
       try {
         result = sendToWebhook(row[1], row[2]);
       } catch (err) {
-        result = { ok: false, permanent: false, detail: '送信時のエラー：' + err.message };
+        console.error(err); // 詳しい内容は実行ログだけに残す（エラー文に URL が入ることがあるため、シートには書かない）
+        result = { ok: false, permanent: false, detail: '送信時のエラー（詳細は実行ログ）' };
       }
       const status = result.ok ? '送信済み' : (result.permanent || tries &gt;= MAX_TRIES ? '要確認' : '再送待ち');
       sheet.getRange(i + 2, 4, 1, 3).setValues([[status, tries, result.detail]]);

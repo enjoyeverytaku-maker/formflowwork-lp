@@ -106,6 +106,7 @@
 
     <h2 id="code">サンプルコード</h2>
     <p>次のコードは、受付アドレス宛ての未分類のメールを探し、件名と伏せ字にした本文を Claude API に送って、種類・緊急度・要約・理由を JSON（決まった形のデータ）で受け取ります。結果を記録表のシートに追記し、緊急度が「高」なら Slack に通知し、メールに「問い合わせ/分類済み」のラベルを付けます。API のエラーや想定外の答えのときは「問い合わせ/要確認」のラベルを付け、人が見られるようにします。API キーと Slack の Webhook URL は、コードに書かずにスクリプトプロパティから読みます。</p>
+<div class="note"><b>外から届いた文字をシートに書くときの注意</b>問い合わせの件名や本文は誰でも送れます。「=」などで始まる文字をそのまま書くと数式として動くことがあるため、コードでは <code>safeCell</code> で先頭に「'」を付けてから書いています。</div>
 <pre><code>// ===== 設定（ここだけ書き換えます） =====
 const SPREADSHEET_ID = 'ここに記録用スプレッドシートのIDを貼り付け';
 const SHEET_NAME = '問い合わせ記録';
@@ -167,9 +168,10 @@ function classifyInquiries() {
         ok = false;
       }
 
+      // 外から届いた文字は、数式として動かないよう safeCell を通して書く
       sheet.appendRow([
-        message.getDate(), message.getFrom(), message.getSubject(),
-        result.category, result.urgency, result.summary, result.reason,
+        message.getDate(), safeCell(message.getFrom()), safeCell(message.getSubject()),
+        safeCell(result.category), safeCell(result.urgency), safeCell(result.summary), safeCell(result.reason),
         thread.getPermalink(), ok ? '' : '要確認', new Date()
       ]);
       thread.addLabel(ok ? doneLabel : checkLabel);
@@ -253,6 +255,13 @@ function postToSlack(webhookUrl, text) {
   if (response.getResponseCode() !== 200) {
     throw new Error(response.getResponseCode() + ' ' + response.getContentText());
   }
+}
+
+// = + - @ などで始まる文字は、スプレッドシートで数式として扱われないよう先頭に ' を付ける
+// （問い合わせの件名や本文は誰でも送れるため、数式を仕込まれても動かないようにする）
+function safeCell(value) {
+  const text = String(value == null ? '' : value);
+  return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
 }
 
 // Slack で特別な意味を持つ &amp; &lt; &gt; を置き換える
