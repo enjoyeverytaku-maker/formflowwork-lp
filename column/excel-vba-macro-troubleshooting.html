@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Excel のマクロが急に動かなくなったときの確認ポイント", "description": "先月まで動いていた Excel のマクロ（VBA）が急に動かないときの確認ポイント。インターネットから取得したファイルのマクロのブロック、参照設定の MISSING、64ビット版 Office、ファイルの場所や CSV の列の変化、作った人の退職まで、Microsoft の公式情報をもとに解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/excel-vba-macro-troubleshooting.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Excel のマクロが急に動かなくなったときの確認ポイント", "description": "先月まで動いていた Excel のマクロ（VBA）が急に動かないときの確認ポイント。インターネットから取得したファイルのマクロのブロック、参照設定の MISSING、64ビット版 Office、ファイルの場所や CSV の列の変化、作った人の退職まで、Microsoft の公式情報をもとに解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/excel-vba-macro-troubleshooting.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "メールで届いた Excel ファイルのマクロが「セキュリティ リスク」と出て動きません。解除できますか？", "acceptedAnswer": {"@type": "Answer", "text": "出どころが確かなファイルであれば、解除できます。ファイルを右クリックして［プロパティ］を開き、［全般］タブの［許可する］にチェックを入れて［OK］を押すと、次に開いたときにマクロが動くようになります。このブロックはマクロを悪用したウイルスやランサムウェアを防ぐための仕組みなので、送り主に心当たりがないファイルは解除せず、社内のシステム担当者に相談してください。会社で管理しているパソコンでは、管理者の設定で解除できないこともあります。"}}, {"@type": "Question", "name": "パソコンを買い替えたら、Excel のマクロが動かなくなりました。原因は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Office が64ビット版に変わったこと、参照しているライブラリが新しいパソコンにないこと、読み込むファイルの保存場所が変わったことの3つが考えられます。Office 2019 と Microsoft 365 からは64ビット版が既定で、Windows の機能を呼び出す Declare 文に PtrSafe が付いていない古いマクロはエラーになります。「プロジェクトまたはライブラリが見つかりません」と出る場合は、VBA の編集画面の［ツール］→［参照設定］で「MISSING」（参照不可）と付いた項目を探します。"}}, {"@type": "Question", "name": "マクロを作った人が退職して、直せる人がいません。まず何をすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "コードを書き換える前に、今のファイルをコピーして日付を付けて保管します。次に、どのボタンを押すと何を読み込み何を作るのかを使っている人に聞きながら書き出し、読み込むファイルのパス・参照設定・メール送信の有無など、外部とのつながりを洗い出します。VBA プロジェクトにパスワードがかかっている場合は、勝手に外そうとせず、前任者や社内の管理者に確認してください。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">ワークフロー</span>
     <h1>Excel のマクロが<wbr>急に動かなくなったときの<wbr>確認ポイント</h1>
     <p class="lead">毎月の集計に使っているマクロが、誰も触っていないのに急に動かない。そんなときの原因は、マクロの外側にあることがほとんどです。表示されるメッセージと最近の変化から、確認する順番に沿って原因を絞り込む方法をまとめます。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -154,6 +157,13 @@
       <li><a href="https://learn.microsoft.com/ja-jp/office/vba/language/reference/user-interface-help/can-t-find-project-or-library">プロジェクトまたはライブラリが見つかりません（Microsoft Learn）</a></li>
       <li><a href="https://learn.microsoft.com/ja-jp/office/vba/language/concepts/getting-started/64-bit-visual-basic-for-applications-overview">64 ビット Visual Basic for Applications の概要（Microsoft Learn）</a></li>
     </ul>
+    <h2>よくある質問</h2>
+    <h3>メールで届いた Excel ファイルのマクロが「セキュリティ リスク」と出て動きません。解除できますか？</h3>
+    <p>出どころが確かなファイルであれば、解除できます。ファイルを右クリックして［プロパティ］を開き、［全般］タブの［許可する］にチェックを入れて［OK］を押すと、次に開いたときにマクロが動くようになります。このブロックはマクロを悪用したウイルスやランサムウェアを防ぐための仕組みなので、送り主に心当たりがないファイルは解除せず、社内のシステム担当者に相談してください。会社で管理しているパソコンでは、管理者の設定で解除できないこともあります。</p>
+    <h3>パソコンを買い替えたら、Excel のマクロが動かなくなりました。原因は何ですか？</h3>
+    <p>Office が64ビット版に変わったこと、参照しているライブラリが新しいパソコンにないこと、読み込むファイルの保存場所が変わったことの3つが考えられます。Office 2019 と Microsoft 365 からは64ビット版が既定で、Windows の機能を呼び出す Declare 文に PtrSafe が付いていない古いマクロはエラーになります。「プロジェクトまたはライブラリが見つかりません」と出る場合は、VBA の編集画面の［ツール］→［参照設定］で「MISSING」（参照不可）と付いた項目を探します。</p>
+    <h3>マクロを作った人が退職して、直せる人がいません。まず何をすればよいですか？</h3>
+    <p>コードを書き換える前に、今のファイルをコピーして日付を付けて保管します。次に、どのボタンを押すと何を読み込み何を作るのかを使っている人に聞きながら書き出し、読み込むファイルのパス・参照設定・メール送信の有無など、外部とのつながりを洗い出します。VBA プロジェクトにパスワードがかかっている場合は、勝手に外そうとせず、前任者や社内の管理者に確認してください。</p>
   </article>
 
   <div class="narrow">

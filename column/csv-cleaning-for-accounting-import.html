@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "会計ソフトに取り込む前の、CSV の整え方", "description": "銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/csv-cleaning-for-accounting-import.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "会計ソフトに取り込む前の、CSV の整え方", "description": "銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/csv-cleaning-for-accounting-import.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CSV を会計ソフトに取り込むと文字化けするのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "主な原因は、CSV の文字コードが、取り込み先の会計ソフトが求めるものと違うことです。日本の業務システムや会計ソフトの CSV には、Shift_JIS と UTF-8 のどちらかが使われていることがほとんどで、読み込むときや書き出すときに文字コードを取り違えると文字化けします。まず会計ソフトのヘルプで求められる文字コードを確かめ、それに合わせて書き出します。"}}, {"@type": "Question", "name": "CSV の日付が和暦や2桁の年のときは、自動で西暦に直してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、自動では直さず、人が確認して直すようにします。「R8.11.5」や「26/11/5」のような日付は、どの年かを推測で補うと誤りの元になるためです。取り込み用のファイルとは別に、元の行番号と理由を付けたエラーの一覧に出し、人が直してから追加で取り込みます。"}}, {"@type": "Question", "name": "会計ソフトに取り込む前の CSV を、Excel で開いて保存し直してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "避けたほうが安全です。Excel で開いて保存し直すと、取引先コードや口座番号の先頭の0が消える、日付の書き方が変わる、桁の多い数字が「1.23E+11」のような表記になる、といった変化が起きることがあります。中身を確かめたいときは、テキストエディタで開くか、スプレッドシートに「インポート」で読み込んで見るだけにします。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">経理実務</span>
     <h1>会計ソフトに取り込む前の、<wbr>CSV の整え方</h1>
     <p class="lead">CSV を会計ソフトに取り込もうとしたら、「日付の形式が正しくありません」と止まった。開いてみたら文字化けしていた。取り込みのエラーの多くは、中身ではなく書き方の違いから起きます。整える項目と順番、直さずに人に戻すべきものを、経理の実務に沿って説明します。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -273,6 +276,14 @@ function toCsvLine(row) {
     <h3>取り込みの二重計上に注意する</h3>
     <p>エラーの行を直して追加で取り込むときや、会計ソフトの銀行・カード連携と CSV の取り込みを併用しているときは、同じ取引を二重に取り込みやすくなります。取り込む期間と取り込み元を決めておくことが大切です。科目や補助科目の分け方を含めた考え方は「<a href="/column/cloud-accounting-setup-subaccounts.html">会計クラウド導入時の勘定科目・補助科目の設計</a>」で紹介しています。</p>
     <p>サンプルコードの全体は、技術サンプルとして <a href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/python_csv_cleaner" target="_blank" rel="noopener">GitHub（CSV の整形・クレンジング）</a>でも公開しています。</p>
+
+    <h2>よくある質問</h2>
+    <h3>CSV を会計ソフトに取り込むと文字化けするのはなぜですか？</h3>
+    <p>主な原因は、CSV の文字コードが、取り込み先の会計ソフトが求めるものと違うことです。日本の業務システムや会計ソフトの CSV には、Shift_JIS と UTF-8 のどちらかが使われていることがほとんどで、読み込むときや書き出すときに文字コードを取り違えると文字化けします。まず会計ソフトのヘルプで求められる文字コードを確かめ、それに合わせて書き出します。</p>
+    <h3>CSV の日付が和暦や2桁の年のときは、自動で西暦に直してもよいですか？</h3>
+    <p>いいえ、自動では直さず、人が確認して直すようにします。「R8.11.5」や「26/11/5」のような日付は、どの年かを推測で補うと誤りの元になるためです。取り込み用のファイルとは別に、元の行番号と理由を付けたエラーの一覧に出し、人が直してから追加で取り込みます。</p>
+    <h3>会計ソフトに取り込む前の CSV を、Excel で開いて保存し直してもよいですか？</h3>
+    <p>避けたほうが安全です。Excel で開いて保存し直すと、取引先コードや口座番号の先頭の0が消える、日付の書き方が変わる、桁の多い数字が「1.23E+11」のような表記になる、といった変化が起きることがあります。中身を確かめたいときは、テキストエディタで開くか、スプレッドシートに「インポート」で読み込んで見るだけにします。</p>
   </article>
 
   <div class="narrow">

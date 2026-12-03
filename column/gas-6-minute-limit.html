@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の「6分の実行時間制限」に引っかかるときの対処", "description": "Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-6-minute-limit.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の「6分の実行時間制限」に引っかかるときの対処", "description": "Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-6-minute-limit.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "有料の Google Workspace にすれば、GAS の6分の制限はなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、1回の実行時間の上限は、無料の Google アカウントでも Google Workspace でも6分です。違いがあるのはトリガーで動いた処理の1日の合計時間で、無料の Google アカウントは1日90分、Google Workspace は1日6時間です。6分に収まらない処理は、まとめて読み書きする書き方に直すか、処理を分けて続きから再開する形にして対処します。"}}, {"@type": "Question", "name": "6分で止まった GAS をもう一度実行すれば、続きから動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、どこまで処理したかを保存する仕組みがなければ、最初から処理し直します。その場合、止まる前に処理した行がもう一度処理されるため、メールの送信のように二度行うと困る処理では問題になります。続きから再開するには、書き込みが終わるたびに次に処理する行番号をスクリプトプロパティに保存し、1回だけ動くトリガーで続きの実行を予約する形にします。"}}, {"@type": "Question", "name": "GAS が6分で止まるとき、最初に何を直せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "繰り返しの中で毎回スプレッドシートとやり取りしている書き方を、まとめて読み書きする形に直します。1行ずつ getValue() で読んで setValue() で書くと、行数の2倍の回数だけやり取りが発生するため、getValues() で一度に読み、配列で計算して setValues() で一度に書く形にします。書き方を直しても6分に収まらないときに、処理を分けて続きから再開する形を考えます。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">GAS・保守</span>
     <h1>GAS の「6分の実行時間制限」に<wbr>引っかかるときの対処</h1>
     <p class="lead">データが少ないうちは動いていた GAS が、行が増えてから途中で止まるようになった。原因の多くは、1回の実行は6分までという Google Apps Script（GAS）の制限です。まず書き方を見直し、それでも足りなければ処理を分けて続きから再開する。この順で対処方法を説明します。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -250,6 +253,13 @@ function deleteResumeTriggers() {
     <h3>カスタム関数は30秒まで</h3>
     <p>セルに <code>=自作の関数(A2)</code> のように書くカスタム関数は、1回30秒が上限です。カスタム関数の中で外部の API を呼んだり、別のシートを大量に読んだりすると、上限に当たってエラーになったり、シートの再計算のたびに何度も動いたりします。重い処理はカスタム関数にせず、メニューやトリガーから動かす通常の関数にして、結果を値としてセルに書き込む形に変えるのがおすすめです。</p>
     <p>データが増えて止まるようになった GAS は、書き方の見直しだけで済むことも、仕組みの作り直しが必要なこともあります。前任の方が作った GAS で、どこから手を付けるべきか分からない場合は、「<a href="/column/gas-handover-checklist.html">前任者の GAS を引き継ぐときのチェックリスト</a>」で現状を整理するところから始めるのがおすすめです。kintone のように件数の多い外部のデータを扱う場合の注意は「<a href="/column/gas-kintone-rest-api.html">GAS から kintone のレコードを読み書きする</a>」でも触れています。</p>
+    <h2>よくある質問</h2>
+    <h3>有料の Google Workspace にすれば、GAS の6分の制限はなくなりますか？</h3>
+    <p>いいえ、1回の実行時間の上限は、無料の Google アカウントでも Google Workspace でも6分です。違いがあるのはトリガーで動いた処理の1日の合計時間で、無料の Google アカウントは1日90分、Google Workspace は1日6時間です。6分に収まらない処理は、まとめて読み書きする書き方に直すか、処理を分けて続きから再開する形にして対処します。</p>
+    <h3>6分で止まった GAS をもう一度実行すれば、続きから動きますか？</h3>
+    <p>いいえ、どこまで処理したかを保存する仕組みがなければ、最初から処理し直します。その場合、止まる前に処理した行がもう一度処理されるため、メールの送信のように二度行うと困る処理では問題になります。続きから再開するには、書き込みが終わるたびに次に処理する行番号をスクリプトプロパティに保存し、1回だけ動くトリガーで続きの実行を予約する形にします。</p>
+    <h3>GAS が6分で止まるとき、最初に何を直せばよいですか？</h3>
+    <p>繰り返しの中で毎回スプレッドシートとやり取りしている書き方を、まとめて読み書きする形に直します。1行ずつ getValue() で読んで setValue() で書くと、行数の2倍の回数だけやり取りが発生するため、getValues() で一度に読み、配列で計算して setValues() で一度に書く形にします。書き方を直しても6分に収まらないときに、処理を分けて続きから再開する形を考えます。</p>
   </article>
 
   <div class="narrow">

@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Slack ワークフローで申請・承認を作る前に決めること", "description": "Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方、差し戻しの可否・回数・再入力の範囲、申請ID、記録先、権限。作り直しを避けるための確認表付きです。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/slack-workflow-approval.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Slack ワークフローで申請・承認を作る前に決めること", "description": "Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方、差し戻しの可否・回数・再入力の範囲、申請ID、記録先、権限。作り直しを避けるための確認表付きです。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/slack-workflow-approval.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Slack のワークフロービルダーは、無料プランでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、ワークフロービルダーは Slack の有料プランで使える機能です。有料プランでは、フォームで申請を受け付け、承認者にボタン付きのメッセージを送り、押されたボタンに応じて続きの処理を分ける、といった流れを画面の操作で組めます。プランの内容は変わることがあるため、導入の前に Slack の公式の案内で確かめてください。"}}, {"@type": "Question", "name": "Slack のワークフローで、申請の差し戻しはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。承認者に送るメッセージに「承認」「差し戻し」のボタンを並べ、押されたボタンごとに続きの処理を分ければ、差し戻しの流れを作れます。ただし、差し戻しの可否・回数・再入力の範囲と、差し戻し後にどの段階から承認をやり直すかを先に決めておかないと、運用が始まってから作り直すことになりがちです。"}}, {"@type": "Question", "name": "承認者が異動したら、ワークフローを全部直す必要がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "承認者を各ワークフローの中に直接書いている場合は、その承認者が入っているワークフローをすべて直すことになります。部署・役職・承認者の対応を一つの経路表（スプレッドシート）にまとめ、そこを見て承認者を決める形にしておけば、表を直すだけで済みます。ワークフロービルダーだけでは表を引いて承認者を決める処理は組みにくいため、この部分を GAS などで補う設計がよく使われます。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">ワークフロー</span>
     <h1>Slack ワークフローで申請・承認を<wbr>作る前に決めること</h1>
     <p class="lead">Slack のワークフロービルダーを使えば、申請フォームと承認ボタンは画面の操作で作れます。ただ、作り始めてから「差し戻したらどうなるの？」「この申請はあとで探せる？」と聞かれて作り直すことが少なくありません。手を動かす前に決めておくことを順にまとめます。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -155,6 +158,13 @@
       </table>
     </div>
     <p>共通の申請フォームと中央の管理表を作り、申請IDで kintone と紐づける形で、部署ごとの申請・承認の基盤を作った事例を「<a href="/cases/approval-workflow-base.html">申請・承認ワークフローの基盤構築</a>」で紹介しています。</p>
+    <h2>よくある質問</h2>
+    <h3>Slack のワークフロービルダーは、無料プランでも使えますか？</h3>
+    <p>いいえ、ワークフロービルダーは Slack の有料プランで使える機能です。有料プランでは、フォームで申請を受け付け、承認者にボタン付きのメッセージを送り、押されたボタンに応じて続きの処理を分ける、といった流れを画面の操作で組めます。プランの内容は変わることがあるため、導入の前に Slack の公式の案内で確かめてください。</p>
+    <h3>Slack のワークフローで、申請の差し戻しはできますか？</h3>
+    <p>できます。承認者に送るメッセージに「承認」「差し戻し」のボタンを並べ、押されたボタンごとに続きの処理を分ければ、差し戻しの流れを作れます。ただし、差し戻しの可否・回数・再入力の範囲と、差し戻し後にどの段階から承認をやり直すかを先に決めておかないと、運用が始まってから作り直すことになりがちです。</p>
+    <h3>承認者が異動したら、ワークフローを全部直す必要がありますか？</h3>
+    <p>承認者を各ワークフローの中に直接書いている場合は、その承認者が入っているワークフローをすべて直すことになります。部署・役職・承認者の対応を一つの経路表（スプレッドシート）にまとめ、そこを見て承認者を決める形にしておけば、表を直すだけで済みます。ワークフロービルダーだけでは表を引いて承認者を決める処理は組みにくいため、この部分を GAS などで補う設計がよく使われます。</p>
   </article>
 
   <div class="narrow">

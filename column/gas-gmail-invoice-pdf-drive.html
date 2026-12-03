@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS で Gmail の請求書 PDF をドライブへ自動保存する", "description": "Gmail に届く請求書の添付 PDF を、Google Apps Script で Google ドライブへ自動保存する方法。検索条件の決め方、ラベルでの処理済み管理、宛先ごとの保存先、30分ごとのトリガー、判断できないメールを「要確認」に分ける設計を、動くサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-gmail-invoice-pdf-drive.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS で Gmail の請求書 PDF をドライブへ自動保存する", "description": "Gmail に届く請求書の添付 PDF を、Google Apps Script で Google ドライブへ自動保存する方法。検索条件の決め方、ラベルでの処理済み管理、宛先ごとの保存先、30分ごとのトリガー、判断できないメールを「要確認」に分ける設計を、動くサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-gmail-invoice-pdf-drive.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "検索条件に「請求書」を入れて絞り込んだほうが確実ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、件名のキーワードは検索条件に入れず、プログラム側で判定するほうが取りこぼしを防げます。検索で絞りすぎると、件名が「9月分のご案内」のような請求書を拾えず、拾えなかったことにも気づけないためです。検索では広めに拾い、件名で判定できないメールは「要確認」のラベルを付けて人に回します。"}}, {"@type": "Question", "name": "前月のメールに返信する形で届いた請求書も、自動で保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "処理済みのラベルで管理する作りのままでは、保存されません。Gmail のラベルはメール1通ではなくスレッドに付くため、処理済みのスレッドに後から届いた請求書は検索から外れたままになるからです。そうした取引先がある場合は、処理済みのメールIDをシートに記録する方式にするか、その取引先だけ手で確認する運用にします。"}}, {"@type": "Question", "name": "設置した担当者が異動・退職すると、自動保存は止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "個人のアカウントで設置していた場合は、止まります。トリガーは作った人のアカウントで動くためです。共有の受付アドレスで請求書を受け取っている場合は、個人のアカウントではなく、そのメールを読めるアカウントで設置しておきます。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">GAS・自動化</span>
     <h1>GAS で Gmail の請求書 PDF を<wbr>ドライブへ自動保存する</h1>
     <p class="lead">取引先から届く請求書メールを開いて、PDF をダウンロードして、決まったフォルダに置く。毎月この作業をしているなら、Google Apps Script（GAS）で自動にできます。この記事では、実務で止まらずに回すための決めごとと、そのまま動かせるサンプルコードをまとめます。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -291,6 +294,14 @@ function createTrigger() {
     <h3>止まったことに気づける形にする</h3>
     <p>トリガーの実行が失敗すると、設置したアカウントにエラーのお知らせメールが届きます。そのメールが誰にも読まれていないと、止まっていることに気づけません。処理ログのシートを週に一度見る、ログの最終行の日時が古ければ担当者に知らせる、といった確認の仕組みも合わせて決めておくと安心です。</p>
     <p>同じ考え方で、宛先ごとのフォルダ分けと、社内の担当者が自分で設置できる手順書まで用意した事例を「<a href="/cases/invoice-pdf-auto-save.html">請求書 PDF をフォルダへ自動保存</a>」で紹介しています。</p>
+
+    <h2>よくある質問</h2>
+    <h3>検索条件に「請求書」を入れて絞り込んだほうが確実ですか？</h3>
+    <p>いいえ、件名のキーワードは検索条件に入れず、プログラム側で判定するほうが取りこぼしを防げます。検索で絞りすぎると、件名が「9月分のご案内」のような請求書を拾えず、拾えなかったことにも気づけないためです。検索では広めに拾い、件名で判定できないメールは「要確認」のラベルを付けて人に回します。</p>
+    <h3>前月のメールに返信する形で届いた請求書も、自動で保存されますか？</h3>
+    <p>処理済みのラベルで管理する作りのままでは、保存されません。Gmail のラベルはメール1通ではなくスレッドに付くため、処理済みのスレッドに後から届いた請求書は検索から外れたままになるからです。そうした取引先がある場合は、処理済みのメールIDをシートに記録する方式にするか、その取引先だけ手で確認する運用にします。</p>
+    <h3>設置した担当者が異動・退職すると、自動保存は止まりますか？</h3>
+    <p>個人のアカウントで設置していた場合は、止まります。トリガーは作った人のアカウントで動くためです。共有の受付アドレスで請求書を受け取っている場合は、個人のアカウントではなく、そのメールを読めるアカウントで設置しておきます。</p>
   </article>
 
   <div class="narrow">

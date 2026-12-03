@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から kintone のレコードを読み書きする", "description": "Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-kintone-rest-api.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から kintone のレコードを読み書きする", "description": "Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-kintone-rest-api.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GAS で kintone のレコードを1万件以上取得できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。offset をずらして取る方法は offset の上限が10,000件のため最後まで取れませんが、レコード番号（$id）を使って「前回取った最後の番号より大きいものを、番号の小さい順に500件」という条件で繰り返し取れば、上限に当たりません。件数がとても多い場合は、kintone のカーソル API も検討します。ただし、数万件を毎回すべて取ると GAS の1回の実行時間の上限（6分）に近づくため、更新日時で絞って変わった分だけ取るなどの工夫が必要です。"}}, {"@type": "Question", "name": "kintone の API トークンを作ったのに使えないのは、なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "トークンを保存したあとに［アプリを更新］を押していないと、トークンは使える状態になりません。まずアプリの設定画面に戻り、［アプリを更新］まで済んでいるかを確かめます。あわせて、トークンに必要な権限（レコード閲覧・レコード追加など）が付いているか、kintone に IP アドレスの制限などのアクセス制限がかかっていないかも確認します。"}}, {"@type": "Question", "name": "100件まとめて登録して1件だけエラーになったら、残りの99件は登録されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、その100件はすべて登録されません。kintone の複数レコードの登録は、1件でもエラーがあると全部取り消される仕様です。一部だけ登録された状態にはならないので、エラーの原因を直してから同じ100件をやり直せます。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">ワークフロー</span>
     <h1>GAS から kintone の<wbr>レコードを読み書きする</h1>
     <p class="lead">kintone のデータをスプレッドシートで集計したい、スプレッドシートで受け付けた内容を kintone に登録したい。Google Apps Script（GAS）から kintone REST API を呼べば、手でのコピーや CSV の出し入れをなくせます。公式の仕様に沿って、最初に押さえる基本をまとめます。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -273,6 +276,14 @@ function importRows() {
     <p>数万件のレコードを毎回すべて取ると、GAS の1回の実行時間の上限（6分）に近づきます。更新日時で絞って変わった分だけ取る、処理を分けて続きから再開する、といった工夫が必要です。対処の方法は「<a href="/column/gas-6-minute-limit.html">GAS の「6分の実行時間制限」に引っかかるときの対処</a>」で説明しています。</p>
     <h3>Slack やワークフローとつなぐ</h3>
     <p>kintone への登録は、Slack の申請フォームやスプレッドシートの受付表と組み合わせて使うことも多いです。Slack の登録フォームと GAS の仕組みを直し、kintone 連携版まで作った事例を「<a href="/cases/slack-workflow-duplicate.html">Slack ワークフローの重複処理・通知漏れを解決</a>」、申請IDで kintone と紐づけた申請・承認の基盤を「<a href="/cases/approval-workflow-base.html">申請・承認ワークフローの基盤構築</a>」で紹介しています。</p>
+
+    <h2>よくある質問</h2>
+    <h3>GAS で kintone のレコードを1万件以上取得できますか？</h3>
+    <p>できます。offset をずらして取る方法は offset の上限が10,000件のため最後まで取れませんが、レコード番号（$id）を使って「前回取った最後の番号より大きいものを、番号の小さい順に500件」という条件で繰り返し取れば、上限に当たりません。件数がとても多い場合は、kintone のカーソル API も検討します。ただし、数万件を毎回すべて取ると GAS の1回の実行時間の上限（6分）に近づくため、更新日時で絞って変わった分だけ取るなどの工夫が必要です。</p>
+    <h3>kintone の API トークンを作ったのに使えないのは、なぜですか？</h3>
+    <p>トークンを保存したあとに［アプリを更新］を押していないと、トークンは使える状態になりません。まずアプリの設定画面に戻り、［アプリを更新］まで済んでいるかを確かめます。あわせて、トークンに必要な権限（レコード閲覧・レコード追加など）が付いているか、kintone に IP アドレスの制限などのアクセス制限がかかっていないかも確認します。</p>
+    <h3>100件まとめて登録して1件だけエラーになったら、残りの99件は登録されますか？</h3>
+    <p>いいえ、その100件はすべて登録されません。kintone の複数レコードの登録は、1件でもエラーがあると全部取り消される仕様です。一部だけ登録された状態にはならないので、エラーの原因を直してから同じ100件をやり直せます。</p>
   </article>
 
   <div class="narrow">

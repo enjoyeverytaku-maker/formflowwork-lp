@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から Slack に通知を送る", "description": "Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-slack-notification.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から Slack に通知を送る", "description": "Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-slack-notification.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GAS から Slack の複数のチャンネルに通知を送り分けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。Incoming Webhook は1つの URL ごとに投稿先のチャンネルが決まっているため、チャンネルごとに Webhook を追加し、URL を別々に保管して使い分けます。投稿先を送るたびに選びたい、スレッドに返信したいといった場合は、Bot のトークンで Web API を使う方法に切り替えます。"}}, {"@type": "Question", "name": "Slack の Webhook URL が外に漏れると、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "URL を知った人ならだれでも、そのチャンネルに投稿できる状態になります。Slack の公式ドキュメントでも、Webhook URL は秘密の情報として扱い、公開のリポジトリなどに載せないよう案内されています。また、Slack は漏れた秘密の情報を探して無効にしているとされており、URL が公開されると、ある日突然通知が届かなくなることがあります。GAS では URL をコードに直接書かずスクリプトプロパティに置くと、コードを人に見せても URL は一緒に出ていきません。"}}, {"@type": "Question", "name": "Slack への通知が失敗すると、GAS の処理も止まってしまいますか？", "acceptedAnswer": {"@type": "Answer", "text": "通知の部分を try と catch で囲んでおけば、通知が失敗しても本体の処理は止まりません。囲まずに書くと、通知のエラーでその後の処理が実行されずに終わることがあります。送れなかった通知はシートに「再送待ち」として記録し、5分ごとなどのトリガーで送り直すようにしておくと、通知の取りこぼしを減らせます。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">GAS・自動化</span>
     <h1>GAS から Slack に<wbr>通知を送る</h1>
     <p class="lead">スプレッドシートに申請が入ったら、期日が近づいたら、エラーが起きたら Slack に知らせたい。GAS から Slack への通知は、Incoming Webhook を使えば数行で送れます。ただ、業務で使うなら「送れなかったとき」まで決めておく必要があります。設定から失敗時の扱いまでを順に説明します。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -277,6 +280,13 @@ const payload = {
     <p>Webhook を作ったアプリと、GAS のトリガーは、それぞれ作った人のアカウントにひもづきます。担当者の異動や退職の前に、アプリの管理者（コラボレーター）とトリガーの持ち主を引き継いでおきます。確認する項目は「<a href="/column/gas-handover-checklist.html">前任者の GAS を引き継ぐときのチェックリスト</a>」にまとめています。</p>
     <h3>二重通知を防ぐ</h3>
     <p>同じ通知が2回届く場合、Slack 側ではなく、GAS が同じ行を二度処理していることがほとんどです。原因と対策は「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」を参考にしてください。Slack の登録フォームと GAS を組み合わせた仕組みで、重複処理と通知漏れを直した事例も「<a href="/cases/slack-workflow-duplicate.html">Slack ワークフローの重複処理・通知漏れを解決</a>」で紹介しています。</p>
+    <h2>よくある質問</h2>
+    <h3>GAS から Slack の複数のチャンネルに通知を送り分けられますか？</h3>
+    <p>できます。Incoming Webhook は1つの URL ごとに投稿先のチャンネルが決まっているため、チャンネルごとに Webhook を追加し、URL を別々に保管して使い分けます。投稿先を送るたびに選びたい、スレッドに返信したいといった場合は、Bot のトークンで Web API を使う方法に切り替えます。</p>
+    <h3>Slack の Webhook URL が外に漏れると、どうなりますか？</h3>
+    <p>URL を知った人ならだれでも、そのチャンネルに投稿できる状態になります。Slack の公式ドキュメントでも、Webhook URL は秘密の情報として扱い、公開のリポジトリなどに載せないよう案内されています。また、Slack は漏れた秘密の情報を探して無効にしているとされており、URL が公開されると、ある日突然通知が届かなくなることがあります。GAS では URL をコードに直接書かずスクリプトプロパティに置くと、コードを人に見せても URL は一緒に出ていきません。</p>
+    <h3>Slack への通知が失敗すると、GAS の処理も止まってしまいますか？</h3>
+    <p>通知の部分を try と catch で囲んでおけば、通知が失敗しても本体の処理は止まりません。囲まずに書くと、通知のエラーでその後の処理が実行されずに終わることがあります。送れなかった通知はシートに「再送待ち」として記録し、5分ごとなどのトリガーで送り直すようにしておくと、通知の取りこぼしを減らせます。</p>
   </article>
 
   <div class="narrow">

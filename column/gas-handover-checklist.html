@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "前任者が作った GAS を引き継ぐときのチェックリスト", "description": "前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-handover-checklist.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "前任者が作った GAS を引き継ぐときのチェックリスト", "description": "前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-handover-checklist.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GAS を作った人が退職すると、トリガーは止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、作った人のアカウントが停止・削除されると、そのトリガーは動かなくなります。決まった時間やフォームの送信で動くトリガー（インストール型トリガー）は、作った人のアカウントの権限で動くためです。アカウントが止まる前に、引き継ぐ人か共有の管理用アカウントでトリガーを作り直しておきます。"}}, {"@type": "Question", "name": "スクリプトの編集者なのに、トリガーが画面に表示されないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "別のアカウントが作ったトリガーは、ほかの人が編集者としてスクリプトを開いても表示されないためです。前任者のトリガーを確かめるには、前任者のアカウントでトリガーの画面を開くか、script.google.com の［マイトリガー］を見てもらいます。引き継いだ人がトリガーの存在に気づけないことはよくあるので、引き継ぎの前に一覧を控えておきます。"}}, {"@type": "Question", "name": "前任者がすでに退職していてトリガーを確認できないときは、どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "コードの中の関数の名前と、仕組みが「いつ・何をしていたか」から、必要だったトリガーを推定して作り直します。前任者のアカウントが停止されていると、トリガーの一覧は確認できないためです。毎朝届いていた通知など、使っていた人の記憶も手がかりになります。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">GAS・保守</span>
     <h1>前任者が作った GAS を<wbr>引き継ぐときのチェックリスト</h1>
     <p class="lead">担当者が異動・退職したあと、毎朝届いていた通知が来なくなった。GAS ではよくあることです。理由の多くは、仕組みが「作った人のアカウント」に結びついていることにあります。引き継ぎの前に何を確認し、どの順で移せばよいかをまとめます。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -157,6 +160,14 @@ function listTriggersAndProperties() {
       <li>変更の残し方と、元に戻す手順</li>
     </ul>
     <p>引き継ぎをきっかけに、重複処理や通知漏れといった以前からの不具合が見つかることもあります。その場合は「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・同じ行を重複処理する原因と対策</a>」もあわせてご覧ください。前任の方が作った GAS の修正・引き継ぎ・月額保守は、「<a href="/services/workflow.html">社内ワークフローの構築・保守</a>」でお受けしています。</p>
+
+    <h2>よくある質問</h2>
+    <h3>GAS を作った人が退職すると、トリガーは止まりますか？</h3>
+    <p>はい、作った人のアカウントが停止・削除されると、そのトリガーは動かなくなります。決まった時間やフォームの送信で動くトリガー（インストール型トリガー）は、作った人のアカウントの権限で動くためです。アカウントが止まる前に、引き継ぐ人か共有の管理用アカウントでトリガーを作り直しておきます。</p>
+    <h3>スクリプトの編集者なのに、トリガーが画面に表示されないのはなぜですか？</h3>
+    <p>別のアカウントが作ったトリガーは、ほかの人が編集者としてスクリプトを開いても表示されないためです。前任者のトリガーを確かめるには、前任者のアカウントでトリガーの画面を開くか、script.google.com の［マイトリガー］を見てもらいます。引き継いだ人がトリガーの存在に気づけないことはよくあるので、引き継ぎの前に一覧を控えておきます。</p>
+    <h3>前任者がすでに退職していてトリガーを確認できないときは、どうすればよいですか？</h3>
+    <p>コードの中の関数の名前と、仕組みが「いつ・何をしていたか」から、必要だったトリガーを推定して作り直します。前任者のアカウントが停止されていると、トリガーの一覧は確認できないためです。毎朝届いていた通知など、使っていた人の記憶も手がかりになります。</p>
   </article>
 
   <div class="narrow">

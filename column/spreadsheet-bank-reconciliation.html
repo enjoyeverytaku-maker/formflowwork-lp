@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "銀行明細と帳簿を、スプレッドシートで突き合わせる", "description": "銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/spreadsheet-bank-reconciliation.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "銀行明細と帳簿を、スプレッドシートで突き合わせる", "description": "銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/spreadsheet-bank-reconciliation.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "振込手数料が差し引かれた入金も、自動で消し込めますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、自動で「一致」にはせず、「手数料差引の可能性あり」という候補として示すところまでにするのがおすすめです。差額が本当に振込手数料なのか、値引きや別の差額なのかは、明細だけでは分からないためです。差額を支払手数料として処理するか、取引先に確認するかは、契約や社内のルールに沿って人が決めます。"}}, {"@type": "Question", "name": "入金日と帳簿の日付がずれていても、照合できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。金額は完全に一致するものだけを対象にし、日付は前後何日までを同じ取引とみなすかの幅を決めて照合します。期日が土日祝にかかって前後の営業日に入金されることを考えると、前後3〜5日程度にすることが多いです。幅を広げるほど同じ金額の別の取引と取り違えやすくなるので、狭めに始めて結果を見ながら調整します。"}}, {"@type": "Question", "name": "照合で「不一致」になった行は、何を確かめればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "銀行明細側の不一致は帳簿に付けていないお金の動き、帳簿側の不一致は予定していたのに動いていないお金なので、それぞれの理由を確かめます。前者は口座振替の手数料や利息などの記帳漏れ、後者は未入金や支払い忘れの可能性があります。まとめ入金や分割入金は自動では合わせないため不一致の中に含まれ、人が組み合わせを確認します。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">経理実務</span>
     <h1>銀行明細と帳簿を、<wbr>スプレッドシートで突き合わせる</h1>
     <p class="lead">通帳の明細と帳簿を1行ずつ見比べて、合ったものに印を付けていく。消込（けしこみ）や残高の確認で毎月発生するこの作業は、「機械で確実に合うものを先に消す」だけでも、人が見る行をかなり絞れます。照合のルールの決め方と、ずれる理由ごとの扱いをまとめます。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -275,6 +278,13 @@ function onOpen() {
     <h3>名義での照合を足すかどうか</h3>
     <p>同じ金額の取引が多い場合は、明細の振込名義（カナ）と、取引先のフリガナを対応表にして照合の条件に加える方法もあります。ただし、振込名義は「カ）」「（カ」のような略し方や、親会社名での振込など、表記の揺れが大きい項目です。まずは金額と日付だけで動かし、取り違えが実際に起きているかを見てから足すかどうかを決めるのがおすすめです。</p>
     <p>照合の結果は、入金の確認や資金繰りの把握にも使えます。出納帳から資金繰り表を作る考え方は「<a href="/column/cashflow-sheet-from-cashbook.html">複数口座の出納帳から、日繰りの資金繰り表を作る</a>」、請求一覧の期日の管理は「<a href="/column/gas-invoice-number-reminder.html">請求書番号の自動採番と、支払期日のリマインドを GAS で</a>」で紹介しています。サンプルコードの全体は、技術サンプルとして <a href="https://github.com/enjoyeverytaku-maker/business-automation-portfolio/tree/main/sample_projects/spreadsheet_reconciliation" target="_blank" rel="noopener">GitHub（銀行明細と帳簿の自動照合）</a>でも公開しています。</p>
+    <h2>よくある質問</h2>
+    <h3>振込手数料が差し引かれた入金も、自動で消し込めますか？</h3>
+    <p>いいえ、自動で「一致」にはせず、「手数料差引の可能性あり」という候補として示すところまでにするのがおすすめです。差額が本当に振込手数料なのか、値引きや別の差額なのかは、明細だけでは分からないためです。差額を支払手数料として処理するか、取引先に確認するかは、契約や社内のルールに沿って人が決めます。</p>
+    <h3>入金日と帳簿の日付がずれていても、照合できますか？</h3>
+    <p>できます。金額は完全に一致するものだけを対象にし、日付は前後何日までを同じ取引とみなすかの幅を決めて照合します。期日が土日祝にかかって前後の営業日に入金されることを考えると、前後3〜5日程度にすることが多いです。幅を広げるほど同じ金額の別の取引と取り違えやすくなるので、狭めに始めて結果を見ながら調整します。</p>
+    <h3>照合で「不一致」になった行は、何を確かめればよいですか？</h3>
+    <p>銀行明細側の不一致は帳簿に付けていないお金の動き、帳簿側の不一致は予定していたのに動いていないお金なので、それぞれの理由を確かめます。前者は口座振替の手数料や利息などの記帳漏れ、後者は未入金や支払い忘れの可能性があります。まとめ入金や分割入金は自動では合わせないため不一致の中に含まれ、人が組み合わせを確認します。</p>
   </article>
 
   <div class="narrow">

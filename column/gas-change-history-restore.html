@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の変更履歴を残して、元に戻せるようにする", "description": "Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディタの「版」とプロジェクト履歴、clasp と Git での管理、Apps Script API でソースを定期的に保存するサンプルコード、社内の運用ルールまで。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-change-history-restore.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の変更履歴を残して、元に戻せるようにする", "description": "Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディタの「版」とプロジェクト履歴、clasp と Git での管理、Apps Script API でソースを定期的に保存するサンプルコード、社内の運用ルールまで。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-change-history-restore.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GAS を直したら動かなくなりました。前のコードに戻せますか？", "acceptedAnswer": {"@type": "Answer", "text": "直す前に版を作っていれば、プロジェクト履歴から前のコードを取り出して戻せます。版から自動で元に戻すボタンはないため、古い版を開いてコードをコピーし、エディタの同じファイルに貼り付けて保存します。版を作っていなかった場合は、エディタの中で前のコードをさかのぼることはできません。"}}, {"@type": "Question", "name": "clasp で管理している GAS を、エディタで直接直すとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "エディタで直した変更は、パソコンに取り込む前に clasp push すると消えます。clasp push は、GAS 側のコードをパソコンの内容で上書きするためです。clasp で管理すると決めたら、「エディタで直さない」「直す前に clasp pull する」をルールにしてください。"}}, {"@type": "Question", "name": "コマンドラインを使わずに、GAS の変更前のコードを自動で残す方法はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。Apps Script API でプロジェクトのコード一式を取り出し、1日1回など定期的に Google ドライブへ日時付きで保存する方法です。こうしておけば、誰がエディタで直しても変更前のコードが残り、戻すときは保存したファイルからコードを取り出してエディタに貼り付けます。実行するアカウントが対象の GAS を閲覧できる権限を持ち、ユーザー設定で Google Apps Script API をオンにしておく必要があります。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">GAS・保守</span>
     <h1>GAS の変更履歴を残して、<wbr>元に戻せるようにする</h1>
     <p class="lead">業務で使っている GAS を直したいのに、壊したら戻せないのが怖くて手を付けられない。そんな状態は、変更前の状態を残す仕組みがあれば解消できます。GAS で使える方法を、手軽なものから順に紹介します。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -205,6 +208,13 @@ function createTrigger() {
     </ul>
     <p>あわせて、どの GAS がどこにあり、誰がオーナーで、何のトリガーで動いているかを一覧にしておくと、変更の管理と引き継ぎの両方が楽になります。引き継ぎの観点は「<a href="/column/gas-handover-checklist.html">前任者が作った GAS を引き継ぐときのチェックリスト</a>」で詳しく説明しています。</p>
     <p>ソースの取得・差分表示・セーブ・ワンクリックでの復元・変更の承認をブラウザだけでできる仕組みを、お客様の Google Cloud 上に作った事例を「<a href="/cases/gas-savepoint.html">GAS の変更を「セーブ」して戻せる仕組み</a>」で紹介しています。</p>
+    <h2>よくある質問</h2>
+    <h3>GAS を直したら動かなくなりました。前のコードに戻せますか？</h3>
+    <p>直す前に版を作っていれば、プロジェクト履歴から前のコードを取り出して戻せます。版から自動で元に戻すボタンはないため、古い版を開いてコードをコピーし、エディタの同じファイルに貼り付けて保存します。版を作っていなかった場合は、エディタの中で前のコードをさかのぼることはできません。</p>
+    <h3>clasp で管理している GAS を、エディタで直接直すとどうなりますか？</h3>
+    <p>エディタで直した変更は、パソコンに取り込む前に clasp push すると消えます。clasp push は、GAS 側のコードをパソコンの内容で上書きするためです。clasp で管理すると決めたら、「エディタで直さない」「直す前に clasp pull する」をルールにしてください。</p>
+    <h3>コマンドラインを使わずに、GAS の変更前のコードを自動で残す方法はありますか？</h3>
+    <p>あります。Apps Script API でプロジェクトのコード一式を取り出し、1日1回など定期的に Google ドライブへ日時付きで保存する方法です。こうしておけば、誰がエディタで直しても変更前のコードが残り、戻すときは保存したファイルからコードを取り出してエディタに貼り付けます。実行するアカウントが対象の GAS を閲覧できる権限を持ち、ユーザー設定で Google Apps Script API をオンにしておく必要があります。</p>
   </article>
 
   <div class="narrow">

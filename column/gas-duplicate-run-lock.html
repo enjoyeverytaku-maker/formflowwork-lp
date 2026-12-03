@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS が二重に動く・同じ行を重複処理する原因と対策", "description": "スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-duplicate-run-lock.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS が二重に動く・同じ行を重複処理する原因と対策", "description": "スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-duplicate-run-lock.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LockService を入れれば、二重処理は防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、ロックだけでは防ぎきれません。ロックが防げるのは同じ処理が同時に動くことで、どの行が未処理かまでは判断できないためです。各行に処理状況の列を持たせ、ロックを取ってから読み、処理して書き込んでから手放す順番にすると、二つの実行が同じ行を未処理と読むことはなくなります。"}}, {"@type": "Question", "name": "フォーム送信トリガーなら、二重に動く心配はありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、心配がなくなるわけではありません。スプレッドシートに紐づいたフォーム送信トリガーでは、送信された行の範囲（e.range）を受け取れるので、最後の行を読み違えることは起きにくくなります。ただ、前の実行が終わるのを待たずに次の実行が動く点は変わらないため、ロックと処理済みフラグは入れておくと安心です。"}}, {"@type": "Question", "name": "1分ごとにトリガーを動かすと、GAS の上限に引っかかりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "未処理の行がない回はすぐ終わるように作っておけば、多くの場合は収まります。無料の Gmail アカウントではトリガーで動く処理の合計時間に1日90分の上限があり（Google Workspace は1日6時間）、1分ごとだと何もない回も含めて1日1,440回起動します。処理が重い場合は、5分ごとにするなど間隔を調整してください。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">GAS・自動化</span>
     <h1>GAS が二重に動く・同じ行を<wbr>重複処理する原因と対策</h1>
     <p class="lead">同じ通知が2回届く、同じ帳票が2枚できる、ある行だけ処理されていない。GAS で作った仕組みにこうした症状が出たら、原因は「同時に動いたこと」にあることが多いです。起きる仕組みと、止まらずに直す方法を順に説明します。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -226,6 +229,14 @@ function createTrigger() {
     <div class="note warn"><b>1分ごとのトリガーと1日の上限</b>無料の Gmail アカウントでは、トリガーで動く処理の合計時間に1日90分の上限があります（Google Workspace は1日6時間）。1分ごとに動かすと、未処理の行がない回でも1日1,440回起動します。何もない回はすぐ終わるようにしておけば多くの場合は収まりますが、処理が重い場合は5分ごとにするなど間隔を調整してください。</div>
     <p>切り戻し（元の方式に戻す）手順も、切り替えの前に書いておきます。古いコードとトリガーの設定を控えておけば、問題が起きても数分で戻せます。GAS の変更の残し方は「<a href="/column/gas-change-history-restore.html">GAS の変更履歴を残して、元に戻せるようにする</a>」で紹介しています。</p>
     <p>Slack ワークフローで登録された案件の重複処理を、この方式への切り替えで解決した事例を「<a href="/cases/slack-workflow-duplicate.html">Slack ワークフローの重複処理・通知漏れを解決</a>」で紹介しています。</p>
+
+    <h2>よくある質問</h2>
+    <h3>LockService を入れれば、二重処理は防げますか？</h3>
+    <p>いいえ、ロックだけでは防ぎきれません。ロックが防げるのは同じ処理が同時に動くことで、どの行が未処理かまでは判断できないためです。各行に処理状況の列を持たせ、ロックを取ってから読み、処理して書き込んでから手放す順番にすると、二つの実行が同じ行を未処理と読むことはなくなります。</p>
+    <h3>フォーム送信トリガーなら、二重に動く心配はありませんか？</h3>
+    <p>いいえ、心配がなくなるわけではありません。スプレッドシートに紐づいたフォーム送信トリガーでは、送信された行の範囲（e.range）を受け取れるので、最後の行を読み違えることは起きにくくなります。ただ、前の実行が終わるのを待たずに次の実行が動く点は変わらないため、ロックと処理済みフラグは入れておくと安心です。</p>
+    <h3>1分ごとにトリガーを動かすと、GAS の上限に引っかかりませんか？</h3>
+    <p>未処理の行がない回はすぐ終わるように作っておけば、多くの場合は収まります。無料の Gmail アカウントではトリガーで動く処理の合計時間に1日90分の上限があり（Google Workspace は1日6時間）、1分ごとだと何もない回も含めて1日1,440回起動します。処理が重い場合は、5分ごとにするなど間隔を調整してください。</p>
   </article>
 
   <div class="narrow">

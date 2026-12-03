@@ -26,7 +26,10 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "複数口座の出納帳から、日繰りの資金繰り表を作る", "description": "口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換え、口座間振替などの二重計上の防ぎ方、通帳残高との差異チェックまで、作る前に決めることをまとめます。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/cashflow-sheet-from-cashbook.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "複数口座の出納帳から、日繰りの資金繰り表を作る", "description": "口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換え、口座間振替などの二重計上の防ぎ方、通帳残高との差異チェックまで、作る前に決めることをまとめます。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/cashflow-sheet-from-cashbook.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "資金繰り表は、プログラムを書かずにスプレッドシートの関数だけで作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "作れます。出納帳の行を科目の対応表で項目に仕分け、日ごとに合計する部分は、SUMIFS 関数でも作れます。行数が多くなったり、月ごとのシートを毎月作るのが手間になったりしたら、Google Apps Script（GAS）で仕分けとシートの作成を自動にする段階です。Excel でも考え方は同じです。"}}, {"@type": "Question", "name": "口座間で資金を移したときは、資金繰り表の収入と支出に入れますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、収入・支出のどちらにも入れません。A 口座から B 口座へ移すと、A の出納帳には出金、B の出納帳には入金が記帳されるため、両方を入れると収入も支出も同じ額だけ水増しされます。科目の対応表に「口座間振替」という項目を作り、資金移動はそこに仕分けて集計から外します。"}}, {"@type": "Question", "name": "資金繰り表の残高が通帳の残高と合わないときは、どこから確認すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、月初の残高（手入力）が前月末の通帳残高と合っているかを確かめます。次に、出納帳の記帳漏れ・二重記帳、未分類の行の集計漏れ、口座間振替を片方だけ外していないかを順に見ます。口座ごとに資金繰り表の残高・通帳の残高・差額を並べる欄を作っておくと、どの口座でいくら合わないかがすぐに分かります。"}}]}
 </script>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <span class="tag">経理実務</span>
     <h1>複数口座の出納帳から、<wbr>日繰りの資金繰り表を作る</h1>
     <p class="lead">金融機関に出す資金繰り表を、毎月出納帳から手で書き写していませんか。出納帳はすでに毎日つけているのですから、仕訳のルールさえ決めれば、資金繰り表はそこから組み立てられます。この記事では、作る前に決めておくことを経理の実務に沿って説明します。</p>
-    <p class="meta">公開日：2026年11月30日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
@@ -155,6 +158,14 @@
     </ol>
     <p>行数が多くなったり、月ごとのシートを毎月作るのが手間になったりしたら、Google Apps Script で仕分けとシートの作成を自動にする段階です。いつもの出納帳はそのままに、同期のボタン一つで日繰り表が更新される形にできます。</p>
     <p>福祉・介護サービス法人で、複数口座の出納帳から日繰り表と月次推移表を自動で作った事例を「<a href="/cases/cashflow-sheet.html">出納帳から資金繰り表を自動作成</a>」で紹介しています。会計ソフト側の科目の分け方については「<a href="/column/cloud-accounting-setup-subaccounts.html">会計クラウドの導入で最初に決める勘定科目・補助科目</a>」もあわせてご覧ください。</p>
+
+    <h2>よくある質問</h2>
+    <h3>資金繰り表は、プログラムを書かずにスプレッドシートの関数だけで作れますか？</h3>
+    <p>作れます。出納帳の行を科目の対応表で項目に仕分け、日ごとに合計する部分は、SUMIFS 関数でも作れます。行数が多くなったり、月ごとのシートを毎月作るのが手間になったりしたら、Google Apps Script（GAS）で仕分けとシートの作成を自動にする段階です。Excel でも考え方は同じです。</p>
+    <h3>口座間で資金を移したときは、資金繰り表の収入と支出に入れますか？</h3>
+    <p>いいえ、収入・支出のどちらにも入れません。A 口座から B 口座へ移すと、A の出納帳には出金、B の出納帳には入金が記帳されるため、両方を入れると収入も支出も同じ額だけ水増しされます。科目の対応表に「口座間振替」という項目を作り、資金移動はそこに仕分けて集計から外します。</p>
+    <h3>資金繰り表の残高が通帳の残高と合わないときは、どこから確認すればよいですか？</h3>
+    <p>まず、月初の残高（手入力）が前月末の通帳残高と合っているかを確かめます。次に、出納帳の記帳漏れ・二重記帳、未分類の行の集計漏れ、口座間振替を片方だけ外していないかを順に見ます。口座ごとに資金繰り表の残高・通帳の残高・差額を並べる欄を作っておくと、どの口座でいくら合わないかがすぐに分かります。</p>
   </article>
 
   <div class="narrow">
