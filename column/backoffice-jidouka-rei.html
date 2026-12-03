@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAS とスプレッドシートで自動化できるバックオフィス業務の例12（経理・総務・営業事務）｜Form Flow Work</title>
+<meta name="description" content="経理・総務・営業事務で、Google Apps Script（GAS）とスプレッドシート、Gmail・ドライブ・Slack・kintone を使って自動にできる作業を12例紹介します。それぞれ何が自動になるか、必要なもの、向かない場合を短くまとめ、自動化に向かない作業と始める前に決めることも解説します。">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://formflowwork.com/column/backoffice-jidouka-rei.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f9fb">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Form Flow Work">
+<meta property="og:title" content="GAS とスプレッドシートで自動化できるバックオフィス業務の例12（経理・総務・営業事務）｜Form Flow Work">
+<meta property="og:description" content="経理・総務・営業事務で、Google Apps Script（GAS）とスプレッドシート、Gmail・ドライブ・Slack・kintone を使って自動にできる作業を12例紹介します。それぞれ何が自動になるか、必要なもの、向かない場合を短くまとめ、自動化に向かない作業と始める前に決めることも解説します。">
+<meta property="og:url" content="https://formflowwork.com/column/backoffice-jidouka-rei.html">
+<meta property="og:image" content="https://formflowwork.com/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
+ {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
+ {"@type":"ListItem","position":3,"name":"GAS とスプレッドシートで自動化できるバックオフィス業務の例"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS とスプレッドシートで自動化できるバックオフィス業務の例12（経理・総務・営業事務）", "description": "経理・総務・営業事務で、Google Apps Script（GAS）とスプレッドシート、Gmail・ドライブ・Slack・kintone を使って自動にできる作業を12例紹介します。それぞれ何が自動になるか、必要なもの、向かない場合を短くまとめ、自動化に向かない作業と始める前に決めることも解説します。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓", "url": "https://formflowwork.com/about.html"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/backoffice-jidouka-rei.html", "image": "https://formflowwork.com/images/ogp.png"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+{"@type": "Question", "name": "GAS は無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Google アカウントがあれば、GAS のために新しいソフトを買ったり月額費用を払ったりする必要はありません。ただし、1回の実行時間や1日に送れるメールの数などに上限（割り当て）があり、その値は無料の Google アカウントと Google Workspace で異なります。上限の値は変わることがあるため、作る前に Google の公式ドキュメントで確認し、扱う量に対して余裕があるかを見ておきます。"}},
+{"@type": "Question", "name": "プログラミングがわからなくても、GAS の仕組みを運用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "日々の運用は、作り方しだいでできます。振り分け先やキーワード、宛先などの設定をスプレッドシートに出しておけば、担当の方はシートの行を足したり直したりするだけで済みます。一方で、処理の流れそのものを変えるときはコードを直す必要があるため、そのときに誰に頼むかは決めておきます。"}},
+{"@type": "Question", "name": "GAS を作った人が異動・退職したら、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "トリガー（自動で動かす設定）は作った人のアカウントで動くため、そのアカウントが使えなくなると止まることがあります。個人ではなく業務用の共有アカウントで設置する、スクリプトとシートの持ち主を業務の担当部署にしておく、設置手順と止まったときの確認方法を書き残しておく、の3つを最初から決めておくと引き継ぎやすくなります。"}},
+{"@type": "Question", "name": "Excel を使っている会社でも同じことができますか？", "acceptedAnswer": {"@type": "Answer", "text": "Excel ではマクロ（VBA）で似た処理を作れます。ただ、Gmail やドライブの操作、パソコンを開いていない時間に決まった間隔で動かすことは、Google のサービス上で動く GAS のほうが扱いやすい場面が多いです。どちらが合うかは、ふだん使っているメールやファイル置き場によって決めます。"}},
+{"@type": "Question", "name": "バックオフィスの自動化は、どの作業から始めればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "毎月同じ形で発生し、手順を言葉で書けて、間違えたときに気づける作業から始めるのがおすすめです。請求書メールの保存や、決まった日のリマインドのように、失敗しても人が後から気づいて直せる作業は最初の一本に向いています。"}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><b>Form Flow Work</b><small>経理がわかる業務効率化</small></a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="/services/">サービス</a>
+      <a href="/cases/">実績</a>
+      <a href="/column/">コラム</a>
+      <a href="/#pricing">料金</a>
+      <a class="btn btn-primary" href="/#contact">無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li><a href="/column/keiri-gyomu-kouritsuka.html">経理の業務効率化の進め方</a></li><li aria-current="page">GAS とスプレッドシートで自動化できるバックオフィス業務の例</li></ol></nav>
+
+  <div class="page-head narrow">
+    <span class="tag">GAS・自動化</span>
+    <h1>GAS とスプレッドシートで<wbr>自動化できる<wbr>バックオフィス業務の例</h1>
+    <p class="lead">届いた請求書を保存する、明細と帳簿を突き合わせる、申請が来たら担当者に知らせる。経理・総務・営業事務には、毎月同じ手順でくり返している作業がたくさんあります。この記事では、そのうち Google Apps Script（GAS）とスプレッドシートで自動にできる作業を12例、何が自動になるか・必要なもの・向かない場合に分けて紹介します。</p>
+    <p class="meta">公開日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
+  </div>
+
+  <article class="narrow prose">
+    <div class="note"><b>この記事の要点</b>GAS とスプレッドシートで自動化しやすいのは、「毎回同じ手順で、入ってくるデータの形が決まっていて、間違えたら人が気づける」作業です。請求書メールの保存、明細の突き合わせ、期限のリマインド、申請の通知などが当てはまります。一方で、判断が要る作業・量が多すぎる作業・基幹システムが担う領域は、無理に GAS で作らないほうが安全です。</div>
+
+    <nav class="toc" aria-label="目次">
+      <b>目次</b>
+      <ol>
+        <li><a href="#what">GAS で自動化できるのはどんな作業か</a></li>
+        <li><a href="#list">自動化できるバックオフィス業務の一覧</a></li>
+        <li><a href="#keiri">経理の自動化の例</a></li>
+        <li><a href="#soumu">総務の自動化の例</a></li>
+        <li><a href="#eigyo">営業事務の自動化の例</a></li>
+        <li><a href="#not">GAS での自動化に向かない作業</a></li>
+        <li><a href="#before">自動化を始める前に決めること</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what">GAS で自動化できるのはどんな作業か</h2>
+    <p>GAS（Google Apps Script）は、Google のスプレッドシート・Gmail・Google ドライブなどを、プログラムで動かすための仕組みです（詳しくは用語集の「<a href="/glossary/gas.html">GAS</a>」）。Google アカウントがあれば使え、決まった時刻や間隔で自動実行する「トリガー」も設定できます。外部のサービスとも、Slack の通知用 URL や kintone の API（外部からデータを読み書きする窓口）を通じてやり取りできます。</p>
+    <p>バックオフィスの作業に置き換えると、GAS が得意なのは次の4種類です。</p>
+    <ul>
+      <li><strong>集める</strong>：メールの添付やフォームの回答を、決まった場所に集める</li>
+      <li><strong>照らし合わせる</strong>：2つの表を金額や日付で突き合わせ、合わないものを目立たせる</li>
+      <li><strong>作る</strong>：決まった形の表や書類を、元データから作り直す</li>
+      <li><strong>知らせる</strong>：期限や申請の状況を、メールや Slack で担当者に伝える</li>
+    </ul>
+    <p>反対に、「この支払いを経費として認めてよいか」のような判断は GAS に任せません。自動にするのは手順の部分だけにして、判断は人に残すのが前提です。</p>
+
+    <h2 id="list">自動化できるバックオフィス業務の一覧</h2>
+    <p>この記事で取り上げる12例を、先に表にまとめます。「使う道具」は、スプレッドシートと GAS に加えて主に使うものです。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>業務</th><th>自動になること</th><th>使う道具</th></tr></thead>
+        <tbody>
+          <tr><td>1. 請求書メールの保存</td><td>添付 PDF を決まったフォルダへ保存</td><td>Gmail・ドライブ</td></tr>
+          <tr><td>2. 請求書番号と入金期日</td><td>番号の採番と期日前のリマインド</td><td>Gmail</td></tr>
+          <tr><td>3. 銀行明細と帳簿の照合</td><td>一致・不一致の色分け</td><td>スプレッドシート</td></tr>
+          <tr><td>4. 資金繰り表</td><td>出納帳から日繰り表を作成</td><td>スプレッドシート</td></tr>
+          <tr><td>5. 会計ソフト用 CSV の整形</td><td>表記ゆれを直して取り込める形に</td><td>ドライブ</td></tr>
+          <tr><td>6. 経費精算・支払申請</td><td>受付・記録と承認者への通知</td><td>Google フォーム・Slack</td></tr>
+          <tr><td>7. 申請・承認の通知と記録</td><td>申請IDの発行と状況の記録</td><td>Slack・kintone</td></tr>
+          <tr><td>8. 問い合わせメールの記録</td><td>一覧表への記録と急ぎの通知</td><td>Gmail・Slack</td></tr>
+          <tr><td>9. 期限のリマインド</td><td>契約更新日・提出期限の事前通知</td><td>Gmail・Slack</td></tr>
+          <tr><td>10. 帳票の作成</td><td>テンプレートから書類を作り URL を記録</td><td>ドライブ・Slack</td></tr>
+          <tr><td>11. kintone との転記</td><td>レコードの取得・登録</td><td>kintone</td></tr>
+          <tr><td>12. 月次の集計表</td><td>元データから決まった形の表を更新</td><td>スプレッドシート</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="keiri">経理の自動化の例</h2>
+
+    <h3>1. 請求書メールの PDF をドライブへ保存する</h3>
+    <p>取引先から届く請求書メールを開き、PDF をダウンロードして、決まったフォルダに置く作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：一定の間隔で Gmail を検索し、請求書と判定できたメールの PDF を宛先や取引先ごとのフォルダへ保存。処理済みのメールにはラベルを付ける</li>
+      <li><strong>必要なもの</strong>：請求書を受け取るアドレス、保存先フォルダの一覧、請求書と判断する条件（件名のキーワードなど）</li>
+      <li><strong>向かない場合</strong>：請求書が郵送や取引先のサイトからのダウンロードで届くことが多い。メールの形がばらばらで判定の条件を決められない</li>
+    </ul>
+    <p>作り方は「<a href="/column/gas-gmail-invoice-pdf-drive.html">GAS で Gmail の請求書 PDF をドライブへ自動保存する</a>」、保存のしかたの決まりは「<a href="/column/dencho-invoice-pdf-storage.html">メールで届いた請求書 PDF の保存方法</a>」、実際に作った事例は「<a href="/cases/invoice-pdf-auto-save.html">請求書 PDF をフォルダへ自動保存</a>」で紹介しています。</p>
+
+    <h3>2. 請求書番号の採番と入金期日のリマインド</h3>
+    <p>請求書を発行するたびに番号を手で振り、入金期日が近づいたら確認の連絡をする作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：管理表に行を足すと番号が振られ、期日の数日前に確認メールの送信やお知らせが届く</li>
+      <li><strong>必要なもの</strong>：請求の管理表、番号の付け方のルール、リマインドを送る相手と文面</li>
+      <li><strong>向かない場合</strong>：請求書を会計ソフトや販売管理システムで発行していて、番号もそちらで管理している</li>
+    </ul>
+    <p>考え方とサンプルは「<a href="/column/gas-invoice-number-reminder.html">スプレッドシートと GAS で請求書番号を自動採番し、支払期日のリマインドメールを送る方法</a>」にまとめています。</p>
+
+    <h3>3. 銀行明細と帳簿の突き合わせ</h3>
+    <p>銀行の入出金明細と、帳簿や入金予定の表を1行ずつ見比べる作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：金額と日付で2つの表を照らし合わせ、一致したもの・しなかったものを色分けする</li>
+      <li><strong>必要なもの</strong>：銀行明細の CSV、突き合わせる相手の表、日付のずれや振込手数料の差をどこまで許すかの決め</li>
+      <li><strong>向かない場合</strong>：会計ソフトの銀行連携と自動仕訳で、すでに消し込みまでできている</li>
+    </ul>
+    <p>一致したものだけを機械に任せ、合わないものは人が見る、という分け方がポイントです。詳しくは「<a href="/column/spreadsheet-bank-reconciliation.html">銀行明細と帳簿をスプレッドシートで突き合わせる方法</a>」をご覧ください。</p>
+
+    <h3>4. 出納帳から資金繰り表を作る</h3>
+    <p>口座ごとの出納帳を見ながら、資金繰り表に手で集計し直す作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：出納帳の摘要や科目から集計先を決め、日繰りの資金繰り表や月ごとの推移表を作り直す</li>
+      <li><strong>必要なもの</strong>：口座ごとの出納帳、摘要と集計科目の対応表、資金繰り表の様式</li>
+      <li><strong>向かない場合</strong>：出納帳の書き方が人や月によって変わり、対応表で集計先を決められない</li>
+    </ul>
+    <p>「<a href="/column/cashflow-sheet-from-cashbook.html">出納帳から日繰りの資金繰り表をスプレッドシートで作る考え方</a>」と、事例「<a href="/cases/cashflow-sheet.html">出納帳から資金繰り表を自動作成</a>」で、仕組みを紹介しています。</p>
+
+    <h3>5. 会計ソフトに取り込む CSV を整える</h3>
+    <p>販売データや明細を会計ソフトに取り込む前に、全角・半角や日付の書き方を直す作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：表記のゆれ・金額のカンマ・日付の形式・文字コードをそろえ、取り込める形のファイルを作る</li>
+      <li><strong>必要なもの</strong>：元の CSV、取り込み先の会計ソフトが求める列と形式</li>
+      <li><strong>向かない場合</strong>：取り込む量が多く、GAS の実行時間の上限に何度も当たる（この場合は Python などで処理するほうが合います）</li>
+    </ul>
+    <p>直すべき点の一覧は「<a href="/column/csv-cleaning-for-accounting-import.html">会計ソフトに取り込む前の CSV の整え方</a>」にあります。</p>
+
+    <h3>6. 経費精算・支払申請の受付と通知</h3>
+    <p>経費精算や支払の申請をメールや紙で受け、承認者に回し、結果を記録する作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：フォームの回答を一覧表に記録し、承認者に Slack やメールで知らせ、承認・差し戻しの結果を残す</li>
+      <li><strong>必要なもの</strong>：申請の項目、承認の順番、締め日、領収書などの証憑をどこに置くかの決め</li>
+      <li><strong>向かない場合</strong>：申請の種類や承認の段階が多く、金額や部署で経路が複雑に分かれる（専用のワークフローツールのほうが保守しやすいことがあります）</li>
+    </ul>
+    <p>設計の手順は「<a href="/column/expense-approval-flow-small-company.html">小さな会社の経費精算・支払申請の承認フローの作り方</a>」で説明しています。</p>
+
+    <h2 id="soumu">総務の自動化の例</h2>
+
+    <h3>7. 申請・承認の通知と記録をまとめる</h3>
+    <p>部署ごとに出し方が違う申請を、一つの入口と管理表で追えるようにする作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：申請ごとに申請IDを振り、承認者への通知と、承認・差し戻しの状況の記録を自動で行う</li>
+      <li><strong>必要なもの</strong>：申請の種類と承認経路の一覧、差し戻しのルール、記録先（スプレッドシートや kintone）</li>
+      <li><strong>向かない場合</strong>：決まった様式で稟議を電子保存する必要があり、すでに専用の稟議システムを使っている</li>
+    </ul>
+    <p>作る前の整理は「<a href="/column/slack-workflow-approval.html">Slack ワークフローで申請・承認の仕組みを作る前に決めること</a>」、事例は「<a href="/cases/approval-workflow-base.html">部署ごとの申請・承認ワークフローの基盤構築</a>」です。</p>
+
+    <h3>8. 問い合わせメールを一覧に記録する</h3>
+    <p>代表アドレスに届く問い合わせを、担当者が手で一覧表に書き写している作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：届いたメールの日時・差出人・件名をシートに記録し、急ぎのものだけ Slack に知らせる。必要なら AI で内容を分類する</li>
+      <li><strong>必要なもの</strong>：問い合わせを受けるアドレス、記録する項目、急ぎと判断する条件</li>
+      <li><strong>向かない場合</strong>：個人情報や機密を含む問い合わせが多く、外部の AI に内容を送ることを社内で決めていない</li>
+    </ul>
+    <p>技術の確認用に作ったサンプルを「<a href="/column/gas-claude-api-inquiry-classify.html">Gmail の問い合わせを Claude API で分類してスプレッドシートに記録し、急ぎだけ Slack に通知する</a>」で紹介しています。</p>
+
+    <h3>9. 契約更新や提出期限のリマインド</h3>
+    <p>契約の更新日、社内の提出物の締め切り、定期的な支払など、カレンダーや付箋で管理している期限を追う作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：期限の一覧表を毎朝確認し、決めた日数前になったら担当者にメールや Slack で知らせる</li>
+      <li><strong>必要なもの</strong>：期限の一覧表（項目・期限・担当者）、何日前に誰へ知らせるかの決め</li>
+      <li><strong>向かない場合</strong>：一覧表を更新する人が決まっていない。表が古いままだと、通知が来ないことに誰も気づけません</li>
+    </ul>
+    <p>Slack に送る部分は「<a href="/column/gas-slack-notification.html">GAS から Slack に通知を送る方法</a>」を参考にしてください。</p>
+
+    <h2 id="eigyo">営業事務の自動化の例</h2>
+
+    <h3>10. 登録内容から帳票を作る</h3>
+    <p>案件や受注の登録を受けて、見積書・発注書などをテンプレートから作り、担当者に知らせる作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：新しい行を見つけたらテンプレートを複製して必要な項目を差し込み、できた書類の URL と処理状況を記録して通知する</li>
+      <li><strong>必要なもの</strong>：帳票のテンプレート、差し込む項目の対応、保存先、通知先</li>
+      <li><strong>向かない場合</strong>：登録が一度に大量に重なり、同じ行を二度処理しない対策（ロックや処理済みの印）を入れられない</li>
+    </ul>
+    <p>登録が重なったときの重複処理と、その直し方は事例「<a href="/cases/slack-workflow-duplicate.html">Slack ワークフローの重複処理・通知漏れを解決</a>」と、コラム「<a href="/column/gas-duplicate-run-lock.html">GAS が二重に動く・重複処理される原因と対策</a>」で説明しています。</p>
+
+    <h3>11. kintone とスプレッドシートの転記</h3>
+    <p>kintone に入っている顧客や案件の情報を、集計のためにスプレッドシートへ書き写す、またはその逆の作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：kintone のレコードを決まった条件で取得してシートに書き出す、シートの行を kintone に登録する</li>
+      <li><strong>必要なもの</strong>：kintone の API トークン（アプリごとに発行する鍵）、対象のアプリとフィールドの一覧、どちらを正とするかの決め</li>
+      <li><strong>向かない場合</strong>：両方で同じデータを編集していて、食い違ったときにどちらを正とするか決められない</li>
+    </ul>
+    <p>基本の書き方は「<a href="/column/gas-kintone-rest-api.html">GAS から kintone のレコードを読み書きする基本</a>」にあります。</p>
+
+    <h3>12. 月次の集計表・報告資料を更新する</h3>
+    <p>毎月、売上や件数を元データから集め直し、決まった形の表に貼り付ける作業です。</p>
+    <ul>
+      <li><strong>自動になること</strong>：元データのシートを読み、担当者別・月別などの集計表を作り直す。更新が終わったら関係者に知らせる</li>
+      <li><strong>必要なもの</strong>：毎月同じ形で出てくる元データ、集計表の様式、集計のルール</li>
+      <li><strong>向かない場合</strong>：資料の形が毎月変わる、またはコメントや分析を書き足すことが主な作業になっている</li>
+    </ul>
+    <p>関数だけで足りる場合も多いので、先に「<a href="/column/spreadsheet-vs-gas-vs-tool.html">関数で済むか、GAS を書くか、有料ツールを入れるか</a>」で見分けておくと、作るものを小さくできます。</p>
+
+    <h2 id="not">GAS での自動化に向かない作業</h2>
+    <p>次の3つに当てはまる作業は、GAS で無理に作らないほうが安全です。</p>
+    <h3>判断が要る作業</h3>
+    <p>勘定科目の判断、取引先への催促の要否、申請内容が規程に合っているかの確認などは、人が責任を持って決める作業です。GAS にできるのは、判断に必要な材料をそろえ、人が見るべきものだけを残すところまでです。月次決算の作業でどこまで任せられるかは「<a href="/column/monthly-closing-automation-list.html">月次決算で自動化しやすい作業・しにくい作業の見分け方</a>」で詳しく書いています。</p>
+    <h3>量が多すぎる作業</h3>
+    <p>GAS には1回の実行時間や1日の合計時間などの上限があります。データを分けて少しずつ処理する工夫で対応できることも多いですが（「<a href="/column/gas-6-minute-limit.html">GAS の6分の実行時間制限に引っかかるときの対処</a>」）、毎日大量のデータを確実に処理したい場合は、データベースや専用のツールのほうが合います。</p>
+    <h3>基幹システムが担う領域</h3>
+    <p>給与計算、販売管理、会計の帳簿そのものなど、法令や会社の数字の正しさに直結する処理は、専用のシステムに任せるのが基本です。GAS は、そうしたシステムの「前後」、たとえば取り込む前のデータを整える、出てきたデータを集計して知らせる、といった隙間を埋める役に向いています。</p>
+
+    <h2 id="before">自動化を始める前に決めること</h2>
+    <p>作り始める前に、次の5つを決めておくと、作ったあとに止まったり、誰も直せなくなったりすることを防げます。</p>
+    <ol>
+      <li><strong>今の手順を書き出す。</strong>誰が、何を見て、どこに何を書いているかを、手作業のまま箇条書きにします。書き出せない部分は、まだ自動にできない部分です。</li>
+      <li><strong>判断できないものの行き先を決める。</strong>条件に合わないデータを「要確認」の一覧やラベルに分け、誰が見るかを決めます。黙って飛ばす作りにすると、漏れに気づけません。</li>
+      <li><strong>誰のアカウントで動かすかを決める。</strong>トリガーは設置した人のアカウントで動きます。異動や退職で止まらないよう、業務用のアカウントで設置します。引き継ぎの確認項目は「<a href="/column/gas-handover-checklist.html">前任者が作った GAS を引き継ぐときのチェックリスト</a>」にまとめています。</li>
+      <li><strong>設定をシートに出す。</strong>保存先・宛先・キーワードなど、変わりやすい値はコードに書かずにスプレッドシートに置きます。担当の方がシートを直すだけで済む範囲が広がります。</li>
+      <li><strong>直したときに戻せるようにする。</strong>変更前の状態を残す方法と、止まったことに気づく方法（処理ログやエラー通知）を決めておきます。版の残し方は「<a href="/column/gas-change-history-restore.html">GAS の変更履歴を残して元に戻す方法</a>」で紹介しています。</li>
+    </ol>
+    <p>外部に頼む場合は、この5つをそのまま相談の材料にできます。伝え方は「<a href="/column/backoffice-outsourcing-how-to-request.html">業務の自動化・効率化を外注するときの頼み方</a>」をご覧ください。Form Flow Work では、経理の作業は「<a href="/services/accounting.html">経理・バックオフィスの自動化</a>」、申請・承認や通知の仕組みは「<a href="/services/workflow.html">社内ワークフローの構築・保守</a>」としてお受けしています。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    <h3>GAS は無料で使えますか？</h3>
+    <p>Google アカウントがあれば、GAS のために新しいソフトを買ったり月額費用を払ったりする必要はありません。ただし、1回の実行時間や1日に送れるメールの数などに上限（割り当て）があり、その値は無料の Google アカウントと Google Workspace で異なります。上限の値は変わることがあるため、作る前に Google の公式ドキュメントで確認し、扱う量に対して余裕があるかを見ておきます。</p>
+    <h3>プログラミングがわからなくても、GAS の仕組みを運用できますか？</h3>
+    <p>日々の運用は、作り方しだいでできます。振り分け先やキーワード、宛先などの設定をスプレッドシートに出しておけば、担当の方はシートの行を足したり直したりするだけで済みます。一方で、処理の流れそのものを変えるときはコードを直す必要があるため、そのときに誰に頼むかは決めておきます。</p>
+    <h3>GAS を作った人が異動・退職したら、どうなりますか？</h3>
+    <p>トリガー（自動で動かす設定）は作った人のアカウントで動くため、そのアカウントが使えなくなると止まることがあります。個人ではなく業務用の共有アカウントで設置する、スクリプトとシートの持ち主を業務の担当部署にしておく、設置手順と止まったときの確認方法を書き残しておく、の3つを最初から決めておくと引き継ぎやすくなります。</p>
+    <h3>Excel を使っている会社でも同じことができますか？</h3>
+    <p>Excel ではマクロ（VBA）で似た処理を作れます。ただ、Gmail やドライブの操作、パソコンを開いていない時間に決まった間隔で動かすことは、Google のサービス上で動く GAS のほうが扱いやすい場面が多いです。どちらが合うかは、ふだん使っているメールやファイル置き場によって決めます。</p>
+    <h3>バックオフィスの自動化は、どの作業から始めればよいですか？</h3>
+    <p>毎月同じ形で発生し、手順を言葉で書けて、間違えたときに気づける作業から始めるのがおすすめです。請求書メールの保存や、決まった日のリマインドのように、失敗しても人が後から気づいて直せる作業は最初の一本に向いています。</p>
+  </article>
+
+  <div class="narrow">
+    <section class="cta-band">
+      <div>
+        <h2>自社のどの作業が自動にできるか、一緒に洗い出したい方へ</h2>
+        <p>初回30分は無料です。やりたいことを数行お送りいただければ、おおよその金額と期間をお返しします。</p>
+      </div>
+      <a class="btn" href="/#contact">無料で相談する</a>
+    </section>
+
+    <section class="related">
+      <h2>あわせて読みたい</h2>
+      <div class="grid">
+        <a class="link-card" href="/column/monthly-closing-automation-list.html"><span class="tag">コラム</span><h3>月次決算で自動にしやすい作業・しにくい作業</h3><p>手順・データの形・気づけるか・量の4つで見分ける</p><span class="go">読む</span></a>
+        <a class="link-card" href="/column/spreadsheet-vs-gas-vs-tool.html"><span class="tag">コラム</span><h3>関数・GAS・有料ツールのどれで解決するか</h3><p>費用・保守・引き継ぎで選ぶ目安</p><span class="go">読む</span></a>
+        <a class="link-card" href="/services/accounting.html"><span class="tag">サービス</span><h3>経理・バックオフィスの自動化</h3><p>請求書の保存や資金繰り表など毎月の手作業を仕組みに</p><span class="go">読む</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><b>Form Flow Work</b><p>経理・バックオフィスの毎月の手作業を、今のツールのまま仕組みに変えます。オンラインで全国対応。</p></div>
+      <div><b>サービス</b><ul><li><a href="/services/accounting.html">経理・バックオフィスの自動化</a></li><li><a href="/services/workflow.html">社内ワークフローの構築・保守</a></li><li><a href="/services/line.html">LINE 公式アカウントの構築</a></li></ul></div>
+      <div><b>読む</b><ul><li><a href="/cases/">実績</a></li><li><a href="/column/">コラム</a></li><li><a href="/#faq">よくある質問</a></li></ul></div>
+      <div><b>このサイトについて</b><ul><li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li><li><a href="/terms.html">利用規約</a></li><li><a href="/privacy.html">プライバシーポリシー</a></li><li><a href="/about.html">運営者情報</a></li></ul></div>
+    </div>
+    <p class="foot-small">© 2026 Form Flow Work　掲載している実績は、クライアント名・金額など特定につながる情報を匿名化しています。</p>
+  </div>
+</footer>
+</body>
+</html>
