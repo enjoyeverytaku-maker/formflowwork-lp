@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>会計クラウド導入時の勘定科目・補助科目の設計（freee・マネーフォワード クラウド会計）｜Form Flow Work</title>
-<meta name="description" content="freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行と突き合わせまで。">
+<title>会計ソフトの勘定科目と補助科目の決め方｜クラウド会計の導入で最初に決めること（freee・マネーフォワード）｜Form Flow Work</title>
+<meta name="description" content="会計ソフトの勘定科目と補助科目の違いと、どこまで補助科目で分けるかを最初に解説。freee（タグ）・マネーフォワード クラウド会計での口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行まで。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f4f9fb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
-<meta property="og:title" content="会計クラウド導入時の勘定科目・補助科目の設計（freee・マネーフォワード クラウド会計）｜Form Flow Work">
-<meta property="og:description" content="freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行と突き合わせまで。">
+<meta property="og:title" content="会計ソフトの勘定科目と補助科目の決め方｜クラウド会計の導入で最初に決めること（freee・マネーフォワード）｜Form Flow Work">
+<meta property="og:description" content="会計ソフトの勘定科目と補助科目の違いと、どこまで補助科目で分けるかを最初に解説。freee（タグ）・マネーフォワード クラウド会計での口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行まで。">
 <meta property="og:url" content="https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -22,14 +22,14 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"トップ","item":"https://formflowwork.com/"},
  {"@type":"ListItem","position":2,"name":"コラム","item":"https://formflowwork.com/column/"},
- {"@type":"ListItem","position":3,"name":"会計クラウド導入時の勘定科目・補助科目の設計"}
+ {"@type":"ListItem","position":3,"name":"会計ソフトの勘定科目と補助科目の決め方"}
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "会計クラウドの導入で最初に決める勘定科目・補助科目", "description": "freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行と突き合わせまで。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "会計ソフトの勘定科目と補助科目を、クラウド会計の導入で最初に決める", "description": "会計ソフトの勘定科目と補助科目の違いと、どこまで補助科目で分けるかを最初に解説。freee（タグ）・マネーフォワード クラウド会計での口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行まで。", "datePublished": "2026-11-30", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "freee 会計には補助科目がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、freee 会計には補助科目の機能はなく、「取引先」「品目」「部門」「メモタグ」などのタグで内訳を管理します。何で集計したいかに応じてどのタグを使うかを決めるのが、freee での科目設計の中心になります。仕訳データを書き出すときに、どのタグを補助科目として出力するかを選ぶ設定もあります。"}}, {"@type": "Question", "name": "EC モールからの入金額を、そのまま売上として計上してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "避けたほうがよいです。モールからの入金は、多くの場合、売上から手数料などを差し引いた金額で振り込まれるため、そのまま売上にすると売上も手数料も実際より小さく見え、チャネル別の損益が読めなくなります。売上と手数料はモールの売上明細から総額で計上し、銀行への入金は売掛金の回収として消し込みます。"}}, {"@type": "Question", "name": "別の会計ソフトから乗り換えるとき、開始残高は勘定科目の合計だけ入れればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、普通預金・売掛金・買掛金などは、口座別・取引先別の内訳まで入れます。合計だけを入れると、後で消し込みができなくなるためです。入れた後は、新しいソフトの残高試算表と旧ソフトの残高を科目・補助科目ごとに並べ、差異が0になることを確かめます。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "会計ソフトの勘定科目と補助科目は、何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "勘定科目は貸借対照表・損益計算書といった決算書に載る区分で、補助科目はその勘定科目の内訳を社内で管理するための区分です。補助科目は決算書には出ず、勘定科目の合計に含まれます。内訳を見たいときは勘定科目を増やすのではなく、補助科目（freee 会計ではタグ）で分けるのが基本です。"}}, {"@type": "Question", "name": "補助科目は、どこまで細かく分ければよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "通帳やカード明細、取引先の請求・入金など、外の数字と残高を突き合わせる科目と、毎月その内訳を見て判断する科目を分けます。普通預金の口座別、未払金のカード別、売掛金・買掛金の取引先別や販売経路別が代表的です。年に数回しか使わない内訳や、誰も集計を見ない内訳は分けないほうが、選び間違いが減って運用が楽になります。"}}, {"@type": "Question", "name": "freee 会計には補助科目がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、freee 会計には補助科目の機能はなく、「取引先」「品目」「部門」「メモタグ」などのタグで内訳を管理します。何で集計したいかに応じてどのタグを使うかを決めるのが、freee での科目設計の中心になります。仕訳データを書き出すときに、どのタグを補助科目として出力するかを選ぶ設定もあります。"}}, {"@type": "Question", "name": "EC モールからの入金額を、そのまま売上として計上してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "避けたほうがよいです。モールからの入金は、多くの場合、売上から手数料などを差し引いた金額で振り込まれるため、そのまま売上にすると売上も手数料も実際より小さく見え、チャネル別の損益が読めなくなります。売上と手数料はモールの売上明細から総額で計上し、銀行への入金は売掛金の回収として消し込みます。"}}, {"@type": "Question", "name": "別の会計ソフトから乗り換えるとき、開始残高は勘定科目の合計だけ入れればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、普通預金・売掛金・買掛金などは、口座別・取引先別の内訳まで入れます。合計だけを入れると、後で消し込みができなくなるためです。入れた後は、新しいソフトの残高試算表と旧ソフトの残高を科目・補助科目ごとに並べ、差異が0になることを確かめます。"}}]}
 </script>
 </head>
 <body>
@@ -47,19 +47,21 @@
 </header>
 
 <main>
-  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li><a href="/column/keiri-gyomu-kouritsuka.html">経理の業務効率化の進め方</a></li><li aria-current="page">会計クラウド導入時の勘定科目・補助科目の設計</li></ol></nav>
+  <nav class="crumbs wrap" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li><a href="/column/">コラム</a></li><li><a href="/column/keiri-gyomu-kouritsuka.html">経理の業務効率化の進め方</a></li><li aria-current="page">会計ソフトの勘定科目と補助科目の決め方</li></ol></nav>
 
   <div class="page-head narrow">
     <span class="tag">経理実務</span>
-    <h1>会計クラウドの導入で最初に決める<wbr>勘定科目・補助科目</h1>
+    <h1>会計ソフトの勘定科目と補助科目を、<wbr>クラウド会計の導入で最初に決める</h1>
     <p class="lead">会計クラウドは、銀行やカードをつなげばすぐ使い始められます。ただ、科目の分け方を決めないまま連携を始めると、後から「モールごとの売上が見えない」「同じ入金が2回計上されている」といった手直しが発生します。最初に決めておくことを、記帳の実務に沿って整理します。</p>
-    <p class="meta">公開日：2026年11月30日　更新日：2026年12月3日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年11月30日　更新日：2026年12月9日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
     <nav class="toc" aria-label="目次">
       <b>目次</b>
       <ol>
+        <li><a href="#diff">勘定科目と補助科目の違い</a></li>
+        <li><a href="#howfar">どこまで補助科目で分けるか</a></li>
         <li><a href="#first">連携の前に科目を決める理由</a></li>
         <li><a href="#words">補助科目とタグ：2つのソフトの違い</a></li>
         <li><a href="#bank">口座別の分け方</a></li>
@@ -69,6 +71,41 @@
         <li><a href="#order">設定の順番</a></li>
       </ol>
     </nav>
+
+    <h2 id="diff">勘定科目と補助科目の違い</h2>
+    <p>先に結論を書くと、<strong>勘定科目は決算書に載る区分、補助科目はその勘定科目の内訳を社内で管理するための区分</strong>です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>勘定科目</th><th>補助科目</th></tr></thead>
+        <tbody>
+          <tr><td>役割</td><td>取引を「普通預金」「売上高」「支払手数料」のような区分に分ける</td><td>一つの勘定科目の中を、口座・取引先・販売経路などでさらに分ける</td></tr>
+          <tr><td>決算書での見え方</td><td>貸借対照表・損益計算書に、科目ごとの金額が載る</td><td>決算書には出ず、勘定科目の合計に含まれる</td></tr>
+          <tr><td>主な使い道</td><td>外部への報告、税務申告</td><td>残高の突き合わせ、消し込み、社内の管理資料</td></tr>
+          <tr><td>例</td><td>普通預金</td><td>〇〇銀行 本店、△△銀行 駅前支店</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>会計ソフトでは、どちらも仕訳を入れるときに選ぶ項目なので、似たものに見えます。違いは「外に見せる区分か、中で管理する区分か」です。内訳を見たいからといって勘定科目そのものを増やすと、決算書の科目が増えて前年との比較がしにくくなります。<strong>内訳は補助科目で持ち、勘定科目はむやみに増やさない</strong>のが基本です。なお、freee 会計には補助科目の機能がなく、タグで内訳を管理します（後述）。</p>
+
+    <h2 id="howfar">どこまで補助科目で分けるか</h2>
+    <p>補助科目は細かく分けるほど情報が増えますが、そのぶん仕訳のたびに選ぶ手間と、選び間違いが増えます。分けるかどうかは、次の二つで判断します。</p>
+    <ul>
+      <li><strong>残高を突き合わせる相手があるか：</strong>通帳、カードの利用明細、取引先からの請求や入金など、外の数字と照らし合わせる必要がある科目は分ける（普通預金は口座別、未払金はカード別、売掛金・買掛金は取引先別や販売経路別）</li>
+      <li><strong>毎月その内訳を見て判断するか：</strong>販売経路別の売上や手数料のように、月次の報告や判断で内訳を見る科目は分ける</li>
+    </ul>
+    <p>反対に、年に数回しか使わない内訳、件数が少なく摘要を見れば分かるもの、誰も集計を見ないものは、補助科目にしないほうが運用が楽です。部署別の損益を見たい場合は、補助科目ではなく部門の機能を使うのが一般的です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>勘定科目</th><th>補助科目で分けることが多い</th><th>分けなくてよいことが多い</th></tr></thead>
+        <tbody>
+          <tr><td>普通預金</td><td>口座ごと</td><td>—</td></tr>
+          <tr><td>売掛金・買掛金</td><td>取引先ごと、または販売経路ごと</td><td>取引が一度きりの相手（まとめて「その他」でよい場合もある）</td></tr>
+          <tr><td>未払金</td><td>クレジットカードごと</td><td>—</td></tr>
+          <tr><td>消耗品費・旅費交通費など</td><td>—（社内で内訳を毎月見るなら分ける）</td><td>購入先や交通手段ごとの細分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>迷ったときは「月末にこの補助科目の残高を誰かが確認するか」を問うと、ほとんどの場合は判断がつきます。以下では、導入時にこの考え方をどう当てはめるかを、口座別・EC モール別の例で説明します。</p>
 
     <h2 id="first">連携の前に科目を決める理由</h2>
     <p>会計クラウドを入れると、銀行・カード・EC モールなどの明細を取り込み、ルールに沿って仕訳の候補を自動で作れるようになります。毎月の入力の手間は大きく減ります。</p>
@@ -161,6 +198,10 @@
     <p>卸売・EC 事業者で、チャネル別に損益が見える科目設計と、旧データと二重計上にならない移行を行った事例を「<a href="/cases/cloud-accounting-setup.html">会計クラウドの初期設定と連携</a>」で紹介しています。会計ソフトに入れる前の資金の見通しについては「<a href="/column/cashflow-sheet-from-cashbook.html">複数口座の出納帳から、日繰りの資金繰り表を作る</a>」もあわせてご覧ください。</p>
 
     <h2>よくある質問</h2>
+    <h3>会計ソフトの勘定科目と補助科目は、何が違いますか？</h3>
+    <p>勘定科目は貸借対照表・損益計算書といった決算書に載る区分で、補助科目はその勘定科目の内訳を社内で管理するための区分です。補助科目は決算書には出ず、勘定科目の合計に含まれます。内訳を見たいときは勘定科目を増やすのではなく、補助科目（freee 会計ではタグ）で分けるのが基本です。</p>
+    <h3>補助科目は、どこまで細かく分ければよいですか？</h3>
+    <p>通帳やカード明細、取引先の請求・入金など、外の数字と残高を突き合わせる科目と、毎月その内訳を見て判断する科目を分けます。普通預金の口座別、未払金のカード別、売掛金・買掛金の取引先別や販売経路別が代表的です。年に数回しか使わない内訳や、誰も集計を見ない内訳は分けないほうが、選び間違いが減って運用が楽になります。</p>
     <h3>freee 会計には補助科目がありますか？</h3>
     <p>いいえ、freee 会計には補助科目の機能はなく、「取引先」「品目」「部門」「メモタグ」などのタグで内訳を管理します。何で集計したいかに応じてどのタグを使うかを決めるのが、freee での科目設計の中心になります。仕訳データを書き出すときに、どのタグを補助科目として出力するかを選ぶ設定もあります。</p>
     <h3>EC モールからの入金額を、そのまま売上として計上してもよいですか？</h3>
