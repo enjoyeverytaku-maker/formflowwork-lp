@@ -11,84 +11,85 @@
 - 納品物: 全件に操作マニュアルと元に戻す手順をお渡しします
 - ご相談: 初回30分は無料。https://formflowwork.com/#contact
 
-## まず読むページ（経理・業務効率化）
-
-- [経理の業務効率化の進め方｜何から始めるか・自動化できる作業とできない作業・よくある失敗](https://formflowwork.com/column/keiri-gyomu-kouritsuka.html): 経理の業務効率化は何から始めればよいか。毎月の作業の書き出し方、自動化しやすい作業・しにくい作業の見分け方、スプレッドシート・会計ソフト・kintone・Slack を今のまま使って進める手順、よくある失敗を、税理士法人で経理実務に携わった立場からまとめます。
-- [GAS とスプレッドシートで自動化できるバックオフィス業務の例12（経理・総務・営業事務）](https://formflowwork.com/column/backoffice-jidouka-rei.html): 経理・総務・営業事務で、Google Apps Script（GAS）とスプレッドシート、Gmail・ドライブ・Slack・kintone を使って自動にできる作業を12例紹介します。それぞれ何が自動になるか、必要なもの、向かない場合を短くまとめ、自動化に向かない作業と始める前に決めることも解説します。
-- [中小企業の業務効率化で、仕組みを属人化させない方法（Excel マクロ・GAS・スプレッドシート）](https://formflowwork.com/column/chusho-gyomu-kouritsuka-zokujinka.html): 中小企業の業務効率化で作った Excel マクロや GAS、スプレッドシートの仕組みが「作った人しかわからない」状態になる理由と、止まったときに困ること。作る前・作るとき・作った後に決めておくこと（手順書、元に戻す手順、オーナーと権限、変更の記録、保守の持ち方）をチェックリストで解説します。
-- [kintone でワークフロー（申請・承認）を作る方法｜プロセス管理の設定手順・作業者・条件分岐・差し戻し](https://formflowwork.com/column/kintone-workflow-tsukurikata.html): kintone のプロセス管理で申請・承認のワークフローを作る手順を、公式ヘルプの仕様をもとに解説。ステータスとアクション、作業者の3つの指定方法、金額での条件分岐、差し戻し・代理承認、通知とアクセス権、詰まりどころまでまとめます。
-- [請求書のファイル名の付け方｜電子帳簿保存法に対応する命名ルールと例（日付_取引先_金額）](https://formflowwork.com/column/invoice-file-naming-rule.html): 請求書 PDF のファイル名は「日付_取引先_金額」の順に揃えるのが基本です。日付の書式、取引先名の表記ゆれ、金額の書き方、受領・発行の区別、使えない文字、フォルダ分け、電子帳簿保存法の検索要件との関係を、すぐ使える例つきで解説します。
-- [マネーフォワード クラウド会計とECサイト（Amazon・楽天・Shopify等）の連携方法と仕訳の考え方](https://formflowwork.com/column/moneyforward-ec-renkei.html): マネーフォワード クラウド会計と Amazon・楽天市場・Yahoo!ショッピング・BASE などの EC サイトを連携する手順と、売上・手数料・入金のずれを売掛金で処理する仕訳の考え方、自動仕訳ルール、連携できない場合の CSV 取り込みまでを解説します。
-- [経理の外注化と自動化、どちらを選ぶか｜外注できる作業・費用の考え方・外注前に決めること](https://formflowwork.com/column/keiri-gaichuka-jidouka.html): 経理の外注化（記帳代行・経理BPO）と、仕組みを作って社内の作業を減らす自動化。それぞれの向き不向き、費用の考え方、外注する前に社内で決めること（マニュアル・権限・証憑の受け渡し）、組み合わせ方、よくある失敗を中立に比べます。
-- [月次決算のチェックリスト｜締め後にやることを順番に（残高照合・経過勘定・試算表の確認）](https://formflowwork.com/column/monthly-closing-checklist.html): 月次決算でやることを、締め後1〜5営業日の順にチェックリストにしました。証憑の回収、売上・仕入の計上、残高照合、経過勘定、減価償却、在庫、給与・社会保険、消費税区分、試算表の確認と報告まで、確認する点と早期化のコツを解説します。
-- [電子請求書の案内文・例文｜紙から PDF 送付へ切り替えるお知らせ（メール・書面・受け取る側の依頼文）](https://formflowwork.com/column/denshi-seikyusho-annaibun.html): 請求書を紙から PDF・電子請求書に切り替えるときの、取引先への案内文の例文集です。メールと書面のお知らせ、受け取る側から PDF 送付をお願いする文例に加え、切り替え前に決めることと、送ったあとの電子帳簿保存法での保存をまとめます。
-- [運営者情報（宇都宮 拓のプロフィール）](https://formflowwork.com/about.html): Form Flow Work の運営者、宇都宮 拓のプロフィールです。税理士法人で約3年、法人の記帳・決算・申告を担当したのち、事業会社で月次決算と業務効率化に携わりながら、経理・バックオフィスの業務効率化と自動化（GAS・kintone・Slack・会計クラウド）をお受けしています。
-
 ## サービス
 
 - [サービス一覧（経理の自動化・社内ワークフロー・LINE構築）](https://formflowwork.com/services/): Form Flow Work のサービス一覧です。GAS とスプレッドシートによる経理・バックオフィスの自動化、Slack・kintone の社内ワークフローの構築と保守、LINE 公式アカウントの構築。どれに当てはまるか迷ったときの目安と、料金の目安をまとめています。
-- [経理・バックオフィスの自動化（GAS・スプレッドシート・会計クラウド）](https://formflowwork.com/services/accounting.html): 請求書 PDF の保存、出納帳からの資金繰り表づくり、freee・マネーフォワードの初期設定と銀行連携など、経理の毎月の手作業を GAS とスプレッドシートで自動化します。元・税理士法人の経理担当が対応。小さな修正は1万円〜、オンラインで全国対応。
-- [社内ワークフローの構築・保守（Slack・kintone・GAS）](https://formflowwork.com/services/workflow.html): Slack・kintone・スプレッドシートで申請・承認ワークフローを構築します。重複処理や通知漏れの原因調査と修正、前任者が作った GAS の引き継ぎ、変更管理、月額保守（月2.2万円〜）もお受けします。オンラインで全国対応。
-- [LINE公式アカウントの構築代行（リッチメニュー・自動返信・GAS連携）](https://formflowwork.com/services/line.html): LINE公式アカウントの構築代行です。リッチメニュー、キーワード自動返信、予約・問い合わせフォームとの連携、スプレッドシートへの顧客記録まで、GAS を使って有料の配信ツールなしで組み立てます。構築は49,800円（税込）から。操作マニュアル付き。
+- [経理・バックオフィスの自動化｜GAS・スプレッドシート](https://formflowwork.com/services/accounting.html): 請求書 PDF の保存、出納帳からの資金繰り表づくり、freee・マネーフォワードの初期設定と銀行連携など、経理の毎月の手作業を GAS とスプレッドシートで自動化します。元・税理士法人の経理担当が対応。小さな修正は1万円〜、オンラインで全国対応。
+- [LINE公式アカウントの構築代行｜リッチメニュー・GAS連携](https://formflowwork.com/services/line.html): LINE公式アカウントの構築代行です。リッチメニュー、キーワード自動返信、予約・問い合わせフォームとの連携、スプレッドシートへの顧客記録まで、GAS を使って有料の配信ツールなしで組み立てます。構築は49,800円（税込）から。操作マニュアル付き。
+- [社内ワークフローの構築・保守｜Slack・kintone・GAS](https://formflowwork.com/services/workflow.html): Slack・kintone・スプレッドシートで申請・承認ワークフローを構築します。重複処理や通知漏れの原因調査と修正、前任者が作った GAS の引き継ぎ、変更管理、月額保守（月2.2万円〜）もお受けします。オンラインで全国対応。
 
 ## 実績
 
-- [実績・導入事例（GAS・Slack・kintone・会計クラウド）](https://formflowwork.com/cases/): Form Flow Work の実績7件。Slack ワークフローの重複処理の解決、GAS の変更管理、請求書 PDF の自動保存、申請・承認ワークフロー、現行業務の調査、資金繰り表の自動作成、会計クラウドの初期設定を、課題・対応・結果の順に紹介します。
-- [Slackとkintoneで部署ごとの申請・承認ワークフロー基盤を作った事例](https://formflowwork.com/cases/approval-workflow-base.html): 部署ごとにバラバラだった申請・承認を共通の仕組みで回したいという中堅企業の事例。Slack の共通申請フォームと中央の管理表、GAS による申請IDの発行と振り分け、kintone への記録で基盤を構築しました。
+- [実績・導入事例（GAS・Slack・kintone・会計）](https://formflowwork.com/cases/): Form Flow Work の実績7件。Slack ワークフローの重複処理の解決、GAS の変更管理、請求書 PDF の自動保存、申請・承認ワークフロー、現行業務の調査、資金繰り表の自動作成、会計クラウドの初期設定を、課題・対応・結果の順に紹介します。
+- [kintoneとSlackで申請・承認ワークフローを作った事例](https://formflowwork.com/cases/approval-workflow-base.html): 部署ごとにバラバラだった申請・承認を共通の仕組みで回したいという中堅企業の事例。Slack の共通申請フォームと中央の管理表、GAS による申請IDの発行と振り分け、kintone への記録で基盤を構築しました。
 - [出納帳から日繰り資金繰り表をGASで自動作成した事例](https://formflowwork.com/cases/cashflow-sheet.html): 金融機関・支援機関に出す資金繰り表を、複数口座の出納帳から毎月手作業で作っていた福祉・介護サービス法人の事例。科目の対応表で自動仕分けし、日繰り資金繰り表と月次推移表を GAS で自動作成しました。
-- [会計クラウドの初期設定とECモール・銀行連携の事例（マネーフォワード）](https://formflowwork.com/cases/cloud-accounting-setup.html): 会計ソフト未導入で、複数の EC モールの売上・手数料や銀行明細の管理が煩雑だった卸売・EC 事業者の事例。チャネル別に損益が見える勘定科目・補助科目を設計し、銀行・カード・EC モールの連携と自動仕訳ルール、二重計上にならない移行方法を設計しました。
-- [GASの変更履歴を残してワンクリックで戻せる変更管理システムの事例](https://formflowwork.com/cases/gas-savepoint.html): 業務で多数の GAS を使う中堅企業の情報システム部門で、変更前との差分確認や元に戻す手段がなかった事例。ブラウザで差分表示・セーブ・承認・ワンクリック復元ができる仕組みを、お客様の Google Cloud 上に構築しました。
-- [GASで請求書PDFをGmailからGoogleドライブへ自動保存した事例](https://formflowwork.com/cases/invoice-pdf-auto-save.html): 取引先から共有アドレスに届く請求書を、担当者が毎回ダウンロードして保存していた経理部の事例。GAS で添付 PDF を宛先アドレスごとのドライブのフォルダへ自動保存し、保存先は設定画面から登録できる形にしました。
+- [マネーフォワード クラウド会計の初期設定とEC・銀行連携の事例](https://formflowwork.com/cases/cloud-accounting-setup.html): 会計ソフト未導入で、複数の EC モールの売上・手数料や銀行明細の管理が煩雑だった卸売・EC 事業者の事例。チャネル別に損益が見える勘定科目・補助科目を設計し、銀行・カード・EC モールの連携と自動仕訳ルール、二重計上にならない移行方法を設計しました。
+- [GASの変更履歴を残して戻せる変更管理システムの事例](https://formflowwork.com/cases/gas-savepoint.html): 業務で多数の GAS を使う中堅企業の情報システム部門で、変更前との差分確認や元に戻す手段がなかった事例。ブラウザで差分表示・セーブ・承認・ワンクリック復元ができる仕組みを、お客様の Google Cloud 上に構築しました。
+- [GASで請求書PDFをGmailからドライブへ自動保存した事例](https://formflowwork.com/cases/invoice-pdf-auto-save.html): 取引先から共有アドレスに届く請求書を、担当者が毎回ダウンロードして保存していた経理部の事例。GAS で添付 PDF を宛先アドレスごとのドライブのフォルダへ自動保存し、保存先は設定画面から登録できる形にしました。
 - [Slackワークフローの重複処理・通知漏れを原因から直した事例](https://formflowwork.com/cases/slack-workflow-duplicate.html): Slack の登録フォームとスプレッドシート・GAS で回していた案件登録で、登録が集中すると重複処理・通知漏れ・二重通知が起きていた事例。ログから原因を特定し、1分ごとに新しい行を確認する方式とロック・再試行で直しました。
-- [基幹システム刷新前に現行業務とkintoneを棚卸しした業務調査の事例](https://formflowwork.com/cases/system-renewal-research.html): 外部ベンダーによる基幹システムの作り直しを前に、Slack や kintone で実際にどう業務が回っているかの資料がなかった営業部門の事例。業務工程の一覧・要確認リスト・帳票とシステムの対応表・kintone 全スペースの棚卸しを作成しました。
+- [基幹システム刷新前に業務とkintoneを棚卸しした事例](https://formflowwork.com/cases/system-renewal-research.html): 外部ベンダーによる基幹システムの作り直しを前に、Slack や kintone で実際にどう業務が回っているかの資料がなかった営業部門の事例。業務工程の一覧・要確認リスト・帳票とシステムの対応表・kintone 全スペースの棚卸しを作成しました。
 
 ## コラム
 
 - [コラム（経理の自動化・GAS・ワークフロー・LINE）](https://formflowwork.com/column/): 経理・バックオフィスの自動化、GAS、社内ワークフロー、LINE 公式アカウントについてのコラム一覧。元・税理士法人の経理担当が、実務で迷いやすいところを具体的に書いています。
-- [業務の自動化・効率化を外注するときの頼み方（伝えること・仕様書・見積もりの見方・納品物）](https://formflowwork.com/column/backoffice-outsourcing-how-to-request.html): 経理・バックオフィスの自動化や業務効率化を外部に頼むときに、依頼する側が押さえておきたいことを整理しました。相談の前に社内で書き出すこと、仕様書で作るもの・作らないものを決める理由、見積もりの見方、手順書・元に戻す手順・コードなど納品物に含めてもらうものまで。
-- [出納帳から日繰りの資金繰り表をスプレッドシートで作る考え方（複数口座対応）](https://formflowwork.com/column/cashflow-sheet-from-cashbook.html): 口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換え、口座間振替などの二重計上の防ぎ方、通帳残高との差異チェックまで、作る前に決めることをまとめます。
-- [会計クラウド導入時の勘定科目・補助科目の設計（freee・マネーフォワード クラウド会計）](https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html): freee・マネーフォワード クラウド会計を導入するときに最初に決める、勘定科目と補助科目（freee ではタグ）の設計を解説。口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行と突き合わせまで。
-- [会計ソフトに取り込む前の CSV の整え方（全角半角・金額のカンマ・日付・Shift_JIS と UTF-8）](https://formflowwork.com/column/csv-cleaning-for-accounting-import.html): 銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。
-- [メールで届いた請求書 PDF の保存方法｜電子帳簿保存法「電子取引」の検索・改ざん防止の要件とファイル名の付け方](https://formflowwork.com/column/dencho-invoice-pdf-storage.html): メールで受け取った請求書 PDF を、電子帳簿保存法の「電子取引」の要件に沿って保存する方法。国税庁の一問一答をもとに、改ざん防止の措置と事務処理規程、検索の要件と緩和、ファイル名・フォルダの付け方、GAS で自動保存する場合の注意点をまとめます。
-- [Excel のマクロ（VBA）が急に動かなくなったときの確認ポイント（ブロック表示・参照設定・64ビット・退職）](https://formflowwork.com/column/excel-vba-macro-troubleshooting.html): 先月まで動いていた Excel のマクロ（VBA）が急に動かないときの確認ポイント。インターネットから取得したファイルのマクロのブロック、参照設定の MISSING、64ビット版 Office、ファイルの場所や CSV の列の変化、作った人の退職まで、Microsoft の公式情報をもとに解説します。
-- [小さな会社の経費精算・支払申請の承認フローの作り方（スプレッドシート・Slack／証憑の紐づけ・締め日）](https://formflowwork.com/column/expense-approval-flow-small-company.html): 小さな会社の経費精算・支払申請の承認フローを、スプレッドシートと Slack で回すときの設計を解説。申請の種類の分け方、承認者ごとの確認項目、申請IDによる証憑の紐づけ、電子取引の保存、締め日と支払日、申請台帳の列、作る前の確認表まで。
-- [GAS の「6分の実行時間制限」に引っかかるときの対処（まとめて読み書き・分割実行・続きから再開）](https://formflowwork.com/column/gas-6-minute-limit.html): Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。
-- [GAS の変更履歴を残して元に戻す方法（版の管理・clasp と Git・Apps Script API）](https://formflowwork.com/column/gas-change-history-restore.html): Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディタの「版」とプロジェクト履歴、clasp と Git での管理、Apps Script API でソースを定期的に保存するサンプルコード、社内の運用ルールまで。
-- [Gmail の問い合わせを Claude API で分類してスプレッドシートに記録し、急ぎだけ Slack に通知する（GAS）](https://formflowwork.com/column/gas-claude-api-inquiry-classify.html): 受付アドレスに届く問い合わせメールを、Google Apps Script から Claude API に送って種類と緊急度で分類し、スプレッドシートに記録、急ぎのものだけ Slack に通知する方法。API キーの保管、費用の見積もり方、個人情報の扱い、分類結果を鵜呑みにしない設計をサンプルコード付きで解説します。
-- [GAS が二重に動く・重複処理される原因と対策（LockService・処理済みフラグ）](https://formflowwork.com/column/gas-duplicate-run-lock.html): スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。
-- [GAS で Gmail の請求書 PDF（添付ファイル）をドライブへ自動保存する方法](https://formflowwork.com/column/gas-gmail-invoice-pdf-drive.html): Gmail に届く請求書の添付 PDF を、Google Apps Script で Google ドライブへ自動保存する方法。検索条件の決め方、ラベルでの処理済み管理、宛先ごとの保存先、30分ごとのトリガー、判断できないメールを「要確認」に分ける設計を、動くサンプルコード付きで解説します。
-- [前任者が作った GAS を引き継ぐときのチェックリスト（トリガー・オーナー・権限）](https://formflowwork.com/column/gas-handover-checklist.html): 前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。
-- [スプレッドシートと GAS で請求書番号を自動採番し、支払期日のリマインドメールを送る方法](https://formflowwork.com/column/gas-invoice-number-reminder.html): スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。
-- [GAS から kintone のレコードを読み書きする基本（API トークン・ヘッダー・取得と登録・件数の上限）](https://formflowwork.com/column/gas-kintone-rest-api.html): Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。
-- [GAS から Slack に通知を送る方法（Incoming Webhook・UrlFetchApp・URL の保管と失敗時の扱い）](https://formflowwork.com/column/gas-slack-notification.html): Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。
+- [GASで自動化できるバックオフィス業務の例12（経理・総務）](https://formflowwork.com/column/backoffice-jidouka-rei.html): 経理・総務・営業事務で、Google Apps Script（GAS）とスプレッドシート、Gmail・ドライブ・Slack・kintone を使って自動にできる作業を12例紹介します。それぞれ何が自動になるか、必要なもの、向かない場合を短くまとめ、自動化に向かない作業と始める前に決めることも解説します。
+- [業務の自動化を外注するときの頼み方｜仕様書と見積もり](https://formflowwork.com/column/backoffice-outsourcing-how-to-request.html): 経理・バックオフィスの自動化や業務効率化を外部に頼むときに、依頼する側が押さえておきたいことを整理しました。相談の前に社内で書き出すこと、仕様書で作るもの・作らないものを決める理由、見積もりの見方、手順書・元に戻す手順・コードなど納品物に含めてもらうものまで。
+- [出納帳から日繰りの資金繰り表をスプレッドシートで作る](https://formflowwork.com/column/cashflow-sheet-from-cashbook.html): 口座ごとの出納帳から、日繰りの資金繰り表をスプレッドシートで作る考え方を経理実務の視点で解説。科目の対応表による仕分け、予定と実績の置き換え、口座間振替などの二重計上の防ぎ方、通帳残高との差異チェックまで、作る前に決めることをまとめます。
+- [中小企業の業務効率化｜仕組みを属人化させない方法](https://formflowwork.com/column/chusho-gyomu-kouritsuka-zokujinka.html): 中小企業の業務効率化で作った Excel マクロや GAS、スプレッドシートの仕組みが「作った人しかわからない」状態になる理由と、止まったときに困ること。作る前・作るとき・作った後に決めておくこと（手順書、元に戻す手順、オーナーと権限、変更の記録、保守の持ち方）をチェックリストで解説します。
+- [勘定科目と補助科目の決め方｜クラウド会計の導入時](https://formflowwork.com/column/cloud-accounting-setup-subaccounts.html): 会計ソフトの勘定科目と補助科目の違いと、どこまで補助科目で分けるかを最初に解説。freee（タグ）・マネーフォワード クラウド会計での口座別・EC モール別の分け方、明細連携と CSV 取り込みが重なる二重計上の防ぎ方、旧ソフトからの開始残高の移行まで。
+- [会計ソフトに取り込むCSVの整え方｜文字・金額・日付](https://formflowwork.com/column/csv-cleaning-for-accounting-import.html): 銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。
+- [請求書PDFの保存方法｜電子帳簿保存法の電子取引の要件](https://formflowwork.com/column/dencho-invoice-pdf-storage.html): メールで受け取った請求書 PDF を、電子帳簿保存法の「電子取引」の要件に沿って保存する方法。国税庁の一問一答をもとに、改ざん防止の措置と事務処理規程、検索の要件と緩和、ファイル名・フォルダの付け方、GAS で自動保存する場合の注意点をまとめます。
+- [電子請求書の案内文・例文｜紙からPDF送付への切り替え](https://formflowwork.com/column/denshi-seikyusho-annaibun.html): 請求書を紙から PDF・電子請求書に切り替えるときの、取引先への案内文の例文集です。メールと書面のお知らせ、受け取る側から PDF 送付をお願いする文例に加え、切り替え前に決めることと、送ったあとの電子帳簿保存法での保存をまとめます。
+- [「潜在的に危険なマクロがブロックされました」の解除方法](https://formflowwork.com/column/excel-vba-macro-troubleshooting.html): 「潜在的に危険なマクロがブロックされました」と出たときの意味と解除手順（ファイルのプロパティの［許可する］、信頼できる場所）、参照設定の MISSING、64ビット版 Office、マクロの属人化対策まで、Excel のマクロ（VBA）が急に動かないときの確認ポイントを Microsoft の公式情報をもとに解説します。
+- [経費精算の承認ワークフローの作り方｜小さな会社向け](https://formflowwork.com/column/expense-approval-flow-small-company.html): 小さな会社の経費精算・支払申請の承認フローを、スプレッドシートと Slack で回すときの設計を解説。申請の種類の分け方、承認者ごとの確認項目、申請IDによる証憑の紐づけ、電子取引の保存、締め日と支払日、申請台帳の列、作る前の確認表まで。
+- [GASの6分制限を回避する方法｜分割実行と続きから再開](https://formflowwork.com/column/gas-6-minute-limit.html): Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。
+- [GASを前の状態に戻す方法｜変更履歴の確認と版管理](https://formflowwork.com/column/gas-change-history-restore.html): Google Apps Script を直したら動かなくなった、前の状態に戻したい。そうならないための変更履歴の残し方を解説します。エディタの「版」とプロジェクト履歴、clasp と Git での管理、Apps Script API でソースを定期的に保存するサンプルコード、社内の運用ルールまで。
+- [GASとClaude APIで問い合わせメールを自動分類する](https://formflowwork.com/column/gas-claude-api-inquiry-classify.html): 受付アドレスに届く問い合わせメールを、Google Apps Script から Claude API に送って種類と緊急度で分類し、スプレッドシートに記録、急ぎのものだけ Slack に通知する方法。API キーの保管、費用の見積もり方、個人情報の扱い、分類結果を鵜呑みにしない設計をサンプルコード付きで解説します。
+- [GASの二重実行・重複処理を防ぐ方法｜LockService](https://formflowwork.com/column/gas-duplicate-run-lock.html): スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。
+- [GASでGmailの請求書PDFをドライブへ自動保存する方法](https://formflowwork.com/column/gas-gmail-invoice-pdf-drive.html): Gmail に届く請求書の添付 PDF を、Google Apps Script で Google ドライブへ自動保存する方法。検索条件の決め方、ラベルでの処理済み管理、宛先ごとの保存先、30分ごとのトリガー、判断できないメールを「要確認」に分ける設計を、動くサンプルコード付きで解説します。
+- [GASの引き継ぎチェックリスト｜トリガー・オーナー・権限](https://formflowwork.com/column/gas-handover-checklist.html): 前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。
+- [GASで請求書番号を自動採番し、支払期日をリマインドする](https://formflowwork.com/column/gas-invoice-number-reminder.html): スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。
+- [GASからkintone REST APIでレコードを読み書き](https://formflowwork.com/column/gas-kintone-rest-api.html): Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。
+- [GASでSlackに自動通知する方法（Webhook）](https://formflowwork.com/column/gas-slack-notification.html): Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。
+- [請求書のファイル名の付け方｜電子帳簿保存法に沿った例](https://formflowwork.com/column/invoice-file-naming-rule.html): 請求書 PDF のファイル名は「日付_取引先_金額」の順に揃えるのが基本です。日付の書式、取引先名の表記ゆれ、金額の書き方、受領・発行の区別、使えない文字、フォルダ分け、電子帳簿保存法の検索要件との関係を、すぐ使える例つきで解説します。
+- [経理は外注化か自動化か｜選び方と外注前に決めること](https://formflowwork.com/column/keiri-gaichuka-jidouka.html): 経理の外注化（記帳代行・経理BPO）と、仕組みを作って社内の作業を減らす自動化。それぞれの向き不向き、費用の考え方、外注する前に社内で決めること（マニュアル・権限・証憑の受け渡し）、組み合わせ方、よくある失敗を中立に比べます。
+- [経理の業務効率化の進め方｜自動化できる作業と失敗例](https://formflowwork.com/column/keiri-gyomu-kouritsuka.html): 経理の業務効率化は何から始めればよいか。毎月の作業の書き出し方、自動化しやすい作業・しにくい作業の見分け方、スプレッドシート・会計ソフト・kintone・Slack を今のまま使って進める手順、よくある失敗を、税理士法人で経理実務に携わった立場からまとめます。
+- [kintoneでワークフローを作る方法｜プロセス管理の設定](https://formflowwork.com/column/kintone-workflow-tsukurikata.html): kintone のプロセス管理で申請・承認のワークフローを作る手順を、公式ヘルプの仕様をもとに解説。ステータスとアクション、作業者の3つの指定方法、金額での条件分岐、差し戻し・代理承認、通知とアクセス権、詰まりどころまでまとめます。
 - [LINE 公式アカウントの友だちを増やす7つの入口](https://formflowwork.com/column/line-friends-increase.html): LINE 公式アカウントを開設しても、知らせなければ友だちは増えません。QR コードの置き場所、登録する理由の伝え方、名刺やホームページ・SNS での案内、既存のお客様への声かけ、登録後のメッセージまで、友だち追加の入口を7つに分けて整理しました。
 - [LINE 公式アカウントと GAS でできること・できないこと](https://formflowwork.com/column/line-gas-automation-guide.html): LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリマインドなどを自動にできます。作れるものの例、向かないこと、準備するもの、無料枠の上限、作った後に気をつけることを整理しました。
-- [LINE 公式アカウントを始める前に決めておくこと——費用・最初の設定・つまずきやすい点](https://formflowwork.com/column/line-hajimeru-mae.html): これから LINE 公式アカウントを始める個人事業主・小さなお店向けに、開設前に決めておきたい目的、最初に整える3つの設定、費用の考え方、始めてからつまずきやすい点をまとめました。
+- [LINE公式アカウントを始める前に決めること｜費用と設定](https://formflowwork.com/column/line-hajimeru-mae.html): これから LINE 公式アカウントを始める個人事業主・小さなお店向けに、開設前に決めておきたい目的、最初に整える3つの設定、費用の考え方、始めてからつまずきやすい点をまとめました。
 - [LINE の一斉配信を読んでもらうための7つの工夫](https://formflowwork.com/column/line-ichiji-haishin-kouka.html): LINE 公式アカウントの一斉配信で、送っても反応がないと感じたときに見直したい7つの点をまとめました。配信の時間、冒頭の一文、1回1テーマ、長さ、絞り込み配信、読みやすい書き方、頻度と通数の考え方を説明します。
-- [LINE の問い合わせ対応を、どこまで自動にするか——3つの段階で考える](https://formflowwork.com/column/line-inquiry-automation.html): LINE に届く問い合わせへの対応を、自動返信・フォームでの受付と記録・GAS 連携の3つの段階に分けて考えます。自動にしてよいことと人が答えるべきことの線引き、個人情報の扱い、段階ごとに必要な準備をまとめました。
-- [LINE 公式アカウントの自動返信（応答メッセージ）の設定方法——キーワードの決め方と注意点](https://formflowwork.com/column/line-jidou-henshin-settei.html): LINE 公式アカウントの自動返信には、あいさつメッセージ・応答メッセージ・GAS などで作る返信があります。管理画面での応答メッセージの設定手順、キーワードは完全一致で判定されるといった仕様、決め方のコツ、よくある失敗をまとめました。
-- [LINE 公式アカウントにかかる費用の内訳——利用料・ツール代・構築費と、自分で設定する場合の比べ方](https://formflowwork.com/column/line-kouchiku-daikou-hiyou.html): LINE 公式アカウントの費用は、LINE ヤフー社への利用料、拡張ツールの月額、構築を頼む場合の構築費に分けて考えると整理できます。それぞれの考え方と、自分で設定する場合・依頼する場合の比べ方、見積もりで確認したい点をまとめました。
-- [LINE 公式アカウントの料金プラン【2026年版】無料でどこまで使えるか](https://formflowwork.com/column/line-pricing-plan-2026.html): LINE 公式アカウントの3つの料金プラン（コミュニケーション・ライト・スタンダード）の月額と無料メッセージ通数、通数に数えるもの・数えないもの、2026年10月の追加メッセージ料金の改定を、LINE ヤフー社の公式情報をもとに整理します。
-- [LINE で来店後のフォローを続ける仕組み——ステップ配信と来店記録の使い方](https://formflowwork.com/column/line-repeat-customer.html): 一度来てくださったお客様との連絡が途切れないよう、LINE 公式アカウントで来店後のフォローを仕組みにする方法をまとめました。ステップ配信でできること・できないこと、来店記録とスプレッドシートを使ったしばらく来ていない方への連絡、次回予約への導線を説明します。
-- [LINE と GAS で予約の受付からリマインドまでを自動にする方法](https://formflowwork.com/column/line-reservation-auto.html): Google フォームで予約を受け付け、スプレッドシートに記録し、LINE で受付の確認と前日のリマインドを送る仕組みを、順を追って説明します。フォームと LINE の友だちをひも付ける方法、通数の考え方、キャンセルの扱い、作るときの注意点もまとめました。
-- [ステップ配信のシナリオ設計——友だち追加から相談の申し込みまでの5段階](https://formflowwork.com/column/line-step-delivery-scenario.html): LINE 公式アカウントのステップ配信で、友だち追加から相談や予約の申し込みまでを5つの段階に分けて設計する手順をまとめました。各段階の役割、メッセージの例、間隔と長さの目安、つまずきやすい点、通数の考え方を説明します。
-- [Webhook とは何か——LINE で起きたことを GAS で受け取る仕組み](https://formflowwork.com/column/line-webhook-gas.html): LINE 公式アカウントと GAS をつなぐときに出てくる「Webhook」を、専門用語をできるだけ使わずに説明します。管理画面の設定との違い、受け取れる出来事、できることの例、設定に必要なもの、気をつけたい点をまとめました。
+- [LINEの問い合わせ対応をどこまで自動にするか](https://formflowwork.com/column/line-inquiry-automation.html): LINE に届く問い合わせへの対応を、自動返信・フォームでの受付と記録・GAS 連携の3つの段階に分けて考えます。自動にしてよいことと人が答えるべきことの線引き、個人情報の扱い、段階ごとに必要な準備をまとめました。
+- [LINE公式アカウントの自動返信（応答メッセージ）の設定](https://formflowwork.com/column/line-jidou-henshin-settei.html): LINE 公式アカウントの自動返信には、あいさつメッセージ・応答メッセージ・GAS などで作る返信があります。管理画面での応答メッセージの設定手順、キーワードは完全一致で判定されるといった仕様、決め方のコツ、よくある失敗をまとめました。
+- [LINE公式アカウントの費用の内訳｜構築費・ツール代](https://formflowwork.com/column/line-kouchiku-daikou-hiyou.html): LINE 公式アカウントの費用は、LINE ヤフー社への利用料、拡張ツールの月額、構築を頼む場合の構築費に分けて考えると整理できます。それぞれの考え方と、自分で設定する場合・依頼する場合の比べ方、見積もりで確認したい点をまとめました。
+- [LINE公式アカウントの料金プラン【2026年版】](https://formflowwork.com/column/line-pricing-plan-2026.html): LINE 公式アカウントの3つの料金プラン（コミュニケーション・ライト・スタンダード）の月額と無料メッセージ通数、通数に数えるもの・数えないもの、2026年10月の追加メッセージ料金の改定を、LINE ヤフー社の公式情報をもとに整理します。
+- [LINEで来店後のフォローを続ける仕組み｜ステップ配信](https://formflowwork.com/column/line-repeat-customer.html): 一度来てくださったお客様との連絡が途切れないよう、LINE 公式アカウントで来店後のフォローを仕組みにする方法をまとめました。ステップ配信でできること・できないこと、来店記録とスプレッドシートを使ったしばらく来ていない方への連絡、次回予約への導線を説明します。
+- [LINEとGASで予約受付とリマインドを自動にする方法](https://formflowwork.com/column/line-reservation-auto.html): Google フォームで予約を受け付け、スプレッドシートに記録し、LINE で受付の確認と前日のリマインドを送る仕組みを、順を追って説明します。フォームと LINE の友だちをひも付ける方法、通数の考え方、キャンセルの扱い、作るときの注意点もまとめました。
+- [ステップ配信のシナリオ設計｜友だち追加から相談まで](https://formflowwork.com/column/line-step-delivery-scenario.html): LINE 公式アカウントのステップ配信で、友だち追加から相談や予約の申し込みまでを5つの段階に分けて設計する手順をまとめました。各段階の役割、メッセージの例、間隔と長さの目安、つまずきやすい点、通数の考え方を説明します。
+- [Webhookとは｜LINEの出来事をGASで受け取る仕組み](https://formflowwork.com/column/line-webhook-gas.html): LINE 公式アカウントと GAS をつなぐときに出てくる「Webhook」を、専門用語をできるだけ使わずに説明します。管理画面の設定との違い、受け取れる出来事、できることの例、設定に必要なもの、気をつけたい点をまとめました。
 - [Lステップと GAS 連携の比べ方——費用・機能・運用の手間](https://formflowwork.com/column/lstep-vs-gas.html): LINE 公式アカウントを広げる方法として、Lステップのような拡張ツールを契約するやり方と、GAS とスプレッドシートで組み立てるやり方があります。公式サイトで確認できる料金と、機能・運用の手間の違いから、どちらが合うかを考える材料をまとめました。
-- [月次決算で自動化しやすい作業・しにくい作業の見分け方（証憑回収・明細取り込み・照合・資料作成）](https://formflowwork.com/column/monthly-closing-automation-list.html): 月次決算の作業を、自動化しやすいものと人が残るものに分ける考え方を経理実務の視点で解説。証憑の回収、明細の取り込み、仕訳、照合、月次の決算整理、資料作成ごとの見立てと、見分けるための4つの問い、手を付ける順番をまとめます。
+- [マネーフォワード クラウド会計とECサイトの連携方法](https://formflowwork.com/column/moneyforward-ec-renkei.html): マネーフォワード クラウド会計と Amazon・楽天市場・Yahoo!ショッピング・BASE などの EC サイトを連携する手順と、売上・手数料・入金のずれを売掛金で処理する仕訳の考え方、自動仕訳ルール、連携できない場合の CSV 取り込みまでを解説します。
+- [月次決算で自動化しやすい作業・しにくい作業の見分け方](https://formflowwork.com/column/monthly-closing-automation-list.html): 月次決算の作業を、自動化しやすいものと人が残るものに分ける考え方を経理実務の視点で解説。証憑の回収、明細の取り込み、仕訳、照合、月次の決算整理、資料作成ごとの見立てと、見分けるための4つの問い、手を付ける順番をまとめます。
+- [月次決算のチェックリスト｜締め後にやることを順番に](https://formflowwork.com/column/monthly-closing-checklist.html): 月次決算でやることを、締め後1〜5営業日の順にチェックリストにしました。証憑の回収、売上・仕入の計上、残高照合、経過勘定、減価償却、在庫、給与・社会保険、消費税区分、試算表の確認と報告まで、確認する点と早期化のコツを解説します。
 - [リッチメニューの設計——ボタンを並べる前に決めること](https://formflowwork.com/column/richmenu-design.html): LINE 公式アカウントのリッチメニューは、作ることより設計することが大切です。アカウントの目的から考える手順、置かないものの決め方、ボタンの言葉の選び方、管理画面で設定できることと、作った後の見直し方をまとめました。
-- [士業事務所の LINE 公式アカウント活用——相談予約・よくある質問・顧問先への連絡](https://formflowwork.com/column/shigyo-line-katsuyo.html): 税理士・社会保険労務士・行政書士などの事務所で、LINE 公式アカウントを相談予約の受付、よくある質問への自動返信、顧問先への期限のお知らせなどに使う考え方をまとめました。守秘義務を踏まえて LINE で扱わないほうがよい情報と、運用の決めごとも説明します。
-- [Slack ワークフローで申請・承認の仕組みを作る前に決めること（差し戻し・申請ID・記録先）](https://formflowwork.com/column/slack-workflow-approval.html): Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方、差し戻しの可否・回数・再入力の範囲、申請ID、記録先、権限。作り直しを避けるための確認表付きです。
-- [銀行明細と帳簿をスプレッドシートで突き合わせる方法（金額・日付の照合と振込手数料差引）](https://formflowwork.com/column/spreadsheet-bank-reconciliation.html): 銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。
-- [関数で済むか、GAS を書くか、有料ツールを入れるか｜費用・保守・引き継ぎで選ぶ目安](https://formflowwork.com/column/spreadsheet-vs-gas-vs-tool.html): 毎月の手作業を減らすとき、スプレッドシートの関数で済むか、Google Apps Script（GAS）を書くか、有料の業務ツールを入れるか。それぞれの得意なことと注意点を、費用・保守・引き継ぎの観点で比べ、判断の目安の表と組み合わせ方をまとめます。
+- [士業事務所のLINE公式アカウント活用｜相談予約と連絡](https://formflowwork.com/column/shigyo-line-katsuyo.html): 税理士・社会保険労務士・行政書士などの事務所で、LINE 公式アカウントを相談予約の受付、よくある質問への自動返信、顧問先への期限のお知らせなどに使う考え方をまとめました。守秘義務を踏まえて LINE で扱わないほうがよい情報と、運用の決めごとも説明します。
+- [Slackワークフローで申請・承認を作る前に決めること](https://formflowwork.com/column/slack-workflow-approval.html): Slack のワークフロービルダーで申請・承認の仕組みを作る前に決めておくことを整理しました。申請の種類と項目、承認の段階と承認者の決め方、差し戻しの可否・回数・再入力の範囲、申請ID、記録先、権限。作り直しを避けるための確認表付きです。
+- [銀行明細と帳簿をスプレッドシートで照合する方法](https://formflowwork.com/column/spreadsheet-bank-reconciliation.html): 銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。
+- [関数かGASか有料ツールか｜費用・保守・引き継ぎで選ぶ](https://formflowwork.com/column/spreadsheet-vs-gas-vs-tool.html): 毎月の手作業を減らすとき、スプレッドシートの関数で済むか、Google Apps Script（GAS）を書くか、有料の業務ツールを入れるか。それぞれの得意なことと注意点を、費用・保守・引き継ぎの観点で比べ、判断の目安の表と組み合わせ方をまとめます。
 
 ## 用語集
 
-- [LINE 公式アカウントの用語集](https://formflowwork.com/glossary/): LINE 公式アカウントを使い始めると出てくる言葉（ステップ配信・リッチメニュー・一斉配信・キーワード自動返信・GAS・Webhook など）を、専門用語をできるだけ使わずに説明した用語集です。
+- [用語集（経理・自動化・LINE 公式アカウント）](https://formflowwork.com/glossary/): 経理や業務の自動化、LINE 公式アカウントでよく出てくる言葉（電子帳簿保存法・月次決算・補助科目・仕訳・資金繰り表・GAS・Webhook・ステップ配信など）を、専門用語をできるだけ使わずに説明した用語集です。
 - [一斉配信（メッセージ配信）とは——通数の数え方と使い方](https://formflowwork.com/glossary/broadcast.html): LINE 公式アカウントの一斉配信（メッセージ配信）とは、友だち全員、または絞り込んだ相手に同じメッセージを送る機能です。できること、通数の数え方とプランごとの上限、GAS から送る場合の注意点、配信のコツを説明します。
-- [GAS（Google Apps Script）とは——LINE と組み合わせてできること](https://formflowwork.com/glossary/gas.html): GAS（Google Apps Script）とは、Google のスプレッドシートや Gmail、カレンダーを自動で動かすための、Google が用意している仕組みです。LINE 公式アカウントと組み合わせてできること、拡張ツールとの違い、無料で使える範囲の上限、使うときの注意点を説明します。
+- [電子帳簿保存法とは｜電子取引の保存の要件](https://formflowwork.com/glossary/dencho.html): 電子帳簿保存法とは、税務上保存が必要な帳簿や書類を、紙ではなくデータで保存するときのルールを定めた法律です。3つの区分、メールで受け取った請求書などの電子取引データの保存、改ざん防止と検索の要件を説明します。
+- [GASとは｜Google Apps ScriptとLINE連携](https://formflowwork.com/glossary/gas.html): GAS（Google Apps Script）とは、Google のスプレッドシートや Gmail、カレンダーを自動で動かすための、Google が用意している仕組みです。LINE 公式アカウントと組み合わせてできること、拡張ツールとの違い、無料で使える範囲の上限、使うときの注意点を説明します。
+- [月次決算とは｜やることと早く締めるコツ](https://formflowwork.com/glossary/getsuji-kessan.html): 月次決算とは、1か月分の取引を帳簿に入れ、残高が正しいことを確かめて、毎月の試算表を作る作業です。年次決算との違い、主な作業の流れ、早く締めるために決めておくことを説明します。
+- [補助科目とは｜勘定科目との違いと分け方](https://formflowwork.com/glossary/hojo-kamoku.html): 補助科目とは、勘定科目の内訳を口座・取引先などで分けて管理するための区分です。勘定科目との違い、補助科目で分けることが多い科目、freee 会計のタグとの違いを説明します。
 - [キーワード自動返信（応答メッセージ）とは——仕組みと設定のコツ](https://formflowwork.com/glossary/keyword-reply.html): LINE 公式アカウントのキーワード自動返信（応答メッセージ）とは、決まった言葉が送られてきたときに、用意した返事を自動で返す機能です。完全一致で判定される仕組み、使いどころ、GAS と組み合わせた場合の違い、設定のコツを説明します。
-- [LINE 公式アカウントとは——個人の LINE との違い・無料でできること](https://formflowwork.com/glossary/line-oa.html): LINE 公式アカウントとは、店舗や事業者がお客様と LINE でやり取りするためのアカウントです。個人の LINE との違い、月額0円のプランでできること、開設の流れ、始めた後によくある悩みを説明します。
+- [LINE公式アカウントとは｜個人LINEとの違い・無料範囲](https://formflowwork.com/glossary/line-oa.html): LINE 公式アカウントとは、店舗や事業者がお客様と LINE でやり取りするためのアカウントです。個人の LINE との違い、月額0円のプランでできること、開設の流れ、始めた後によくある悩みを説明します。
 - [リッチメニューとは——LINE のトーク画面下のメニューの使い方](https://formflowwork.com/glossary/richmenu.html): リッチメニューとは、LINE 公式アカウントのトーク画面の下に表示される、ボタンの並んだメニューです。ボタンに設定できる動作、月額0円のプランでの使い方、構成の考え方、設定のコツを説明します。
+- [資金繰り表とは｜損益との違いと作り方](https://formflowwork.com/glossary/shikinguri-hyo.html): 資金繰り表とは、一定の期間に入ってくるお金と出ていくお金、その結果の残高を並べた表です。損益計算書との違い、月次と日繰りの形、予定と実績の扱い方を説明します。
+- [仕訳とは｜借方と貸方の基本と自動化](https://formflowwork.com/glossary/shiwake.html): 仕訳とは、取引を借方（左）と貸方（右）に分け、勘定科目と金額で帳簿に記録することです。仕訳の例、借方と貸方の決まり、会計ソフトで明細から仕訳を作る仕組みを説明します。
 - [ステップ配信とは——決めた順番でメッセージを自動で送る仕組み](https://formflowwork.com/glossary/step-delivery.html): ステップ配信とは、友だち追加などをきっかけに、決めた日数ごとにメッセージを自動で送る LINE 公式アカウントの機能です。仕組み、よくある使い方、管理画面で設定できること、通数、GAS で作る場合との違いを説明します。
 - [Webhook とは——LINE で起きたことを知らせる仕組み](https://formflowwork.com/glossary/webhook.html): Webhook とは、LINE で友だち追加やメッセージの受信などが起きたとき、決めておいた宛先へ知らせを送る仕組みです。GAS と組み合わせた処理の流れ、Webhook がないとできないこと、設定に必要なもの、気をつけたい点を説明します。
 

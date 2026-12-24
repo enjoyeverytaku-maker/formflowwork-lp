@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NWQF63CGRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>経理・バックオフィスの業務効率化と自動化（GAS・kintone・Slack）｜Form Flow Work</title>
+<title>経理・バックオフィスの業務効率化と自動化｜GAS・kintone｜Form Flow Work</title>
 <meta name="description" content="経理・バックオフィスの業務効率化を、今お使いのスプレッドシート・kintone・Slack・会計ソフトのまま進めます。請求書の保存や資金繰り表の作成を GAS で自動化。元・税理士法人の経理担当が、仕組みづくりから修正・保守まで対応します。初回相談30分無料。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#f4f9fb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Form Flow Work">
-<meta property="og:title" content="経理・バックオフィスの業務効率化と自動化（GAS・kintone・Slack）｜Form Flow Work">
+<meta property="og:title" content="経理・バックオフィスの業務効率化と自動化｜GAS・kintone｜Form Flow Work">
 <meta property="og:description" content="経理・バックオフィスの業務効率化を、今お使いのスプレッドシート・kintone・Slack・会計ソフトのまま進めます。請求書の保存や資金繰り表の作成を GAS で自動化。元・税理士法人の経理担当が、仕組みづくりから修正・保守まで対応します。初回相談30分無料。">
 <meta property="og:url" content="https://formflowwork.com/">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <script>
 // 動きを減らす設定でなければ、最初の描画の前に動きを有効にする（チラつき防止）
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');}catch(e){}
@@ -133,28 +133,28 @@ p { margin: 0; }
 
 /* ---------- ヒーロー ---------- */
 .hero { padding: 168px 0 64px; text-align: center; }
-.hero-intro { word-break: keep-all; overflow-wrap: anywhere; text-align: left; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--deep); background: rgba(255, 255, 255, 0.7); border: 1px solid #fff; padding: 6px 16px 6px 8px; border-radius: 100px; box-shadow: var(--shadow); }
+.hero-intro { margin: 0; line-height: 1.8; letter-spacing: 0.02em; word-break: keep-all; overflow-wrap: anywhere; text-align: left; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--deep); background: rgba(255, 255, 255, 0.7); border: 1px solid #fff; padding: 6px 16px 6px 8px; border-radius: 100px; box-shadow: var(--shadow); }
 .hero-intro i { width: 22px; height: 22px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; }
 .hero-intro i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.hero h1 {
+.hero .hero-catch {
   margin: 32px auto 0;
   font-size: clamp(36px, 7.2vw, 100px);
   font-weight: 900;
   line-height: 1.18;
   letter-spacing: -0.035em;
 }
-.hero h1 .ln { display: block; overflow: hidden; padding-bottom: 0.06em; }
-.hero h1 .ln > span { display: inline-block; }
-.hero h1 .mk { background: linear-gradient(transparent 64%, var(--marker) 64%) no-repeat; background-size: 100% 100%; padding: 0 0.04em; }
+.hero .hero-catch .ln { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero .hero-catch .ln > span { display: inline-block; }
+.hero .hero-catch .mk { background: linear-gradient(transparent 64%, var(--marker) 64%) no-repeat; background-size: 100% 100%; padding: 0 0.04em; }
 .hero .lead { max-width: 640px; margin: 30px auto 0; color: var(--mute); font-size: 16.5px; line-height: 1.95; }
 .hero .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 .hero-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 44px; color: var(--mute); font-size: 13.5px; }
 .hero-facts b { color: var(--deep); font-size: 22px; font-weight: 900; margin-right: 6px; letter-spacing: -0.02em; }
 
-.motion .hero h1 .ln > span { transform: translateY(105%); animation: rise 1.1s var(--ease) forwards; }
-.motion .hero h1 .ln:nth-child(2) > span { animation-delay: 0.12s; }
-.motion .hero h1 .ln:nth-child(3) > span { animation-delay: 0.24s; }
-.motion .hero h1 .mk { background-size: 0% 100%; animation: mark 0.9s var(--ease) 0.95s forwards; }
+.motion .hero .hero-catch .ln > span { transform: translateY(105%); animation: rise 1.1s var(--ease) forwards; }
+.motion .hero .hero-catch .ln:nth-child(2) > span { animation-delay: 0.12s; }
+.motion .hero .hero-catch .ln:nth-child(3) > span { animation-delay: 0.24s; }
+.motion .hero .hero-catch .mk { background-size: 0% 100%; animation: mark 0.9s var(--ease) 0.95s forwards; }
 .motion .hero .fade { opacity: 0; transform: translateY(14px); animation: fadeup 0.9s var(--ease) forwards; }
 .motion .hero .hero-intro.fade { animation-delay: 0s; }
 .motion .hero .lead.fade { animation-delay: 0.5s; }
@@ -614,7 +614,7 @@ p { margin: 0; }
   .brand small { font-size: 9.5px; }
   .nav .btn { min-height: 40px; padding: 0 16px; font-size: 13px; }
   .hero { padding: 128px 0 44px; }
-  .hero h1 .ln { white-space: normal; }
+  .hero .hero-catch .ln { white-space: normal; }
   .hero .lead { font-size: 15px; text-align: left; }
   .hero .cta .btn { flex: 1 1 100%; }
   .hero-facts { gap: 8px 18px; font-size: 12.5px; }
@@ -859,12 +859,12 @@ p { margin: 0; }
 
 <section class="hero">
   <div class="wrap">
-    <p class="hero-intro fade"><i aria-hidden="true"></i>元・税理士法人の経理担当による、<wbr>経理・バックオフィスの業務効率化</p>
-    <h1>
+    <h1 class="hero-intro fade"><i aria-hidden="true"></i>元・税理士法人の経理担当による、<wbr>経理・バックオフィスの業務効率化と自動化</h1>
+    <p class="hero-catch">
       <span class="ln"><span>毎月の手作業を、</span></span>
       <span class="ln"><span><span class="mk">今のツールのまま</span>、</span></span>
       <span class="ln"><span>仕組みに変える。</span></span>
-    </h1>
+    </p>
     <p class="lead fade">請求書の保存、資金繰り表の作成、申請と承認の通知。毎月くり返している作業を、お使いのスプレッドシート・kintone・Slack・会計ソフトの中で自動にします。前任の方が作った仕組みが止まったときの修正や、引き継ぎもお受けします。</p>
     <div class="cta fade">
       <a class="btn btn-primary" href="#contact">無料で相談する（初回30分）</a>
@@ -880,7 +880,7 @@ p { margin: 0; }
 
 <section class="scene" id="scene" aria-label="自動にできる仕事の例">
   <div class="scene-stage">
-    <figure class="scene-photo" id="scenePhoto" style="margin-top:0"><img src="images/photo-1604328698692-f76ea9498e76.jpg" alt="植物の多い明るいオフィス" fetchpriority="high"></figure>
+    <figure class="scene-photo" id="scenePhoto" style="margin-top:0"><img src="images/photo-1604328698692-f76ea9498e76.webp" alt="植物の多い明るいオフィス" fetchpriority="high"></figure>
     <div class="scene-chip chip-a" aria-hidden="true">
       <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <span><small>請求書/処理済み</small><b>128件 保存しました</b></span>
@@ -1045,7 +1045,7 @@ p { margin: 0; }
       <h2>実績</h2>
       <p>守秘義務のため、社名・金額など特定につながる情報は伏せています。1〜5は、最初のご依頼のあと続けてお声がけいただいたものです。</p>
     </div>
-    <figure class="band" data-depth><img src="images/photo-1572521165329-b197f9ea3da6.jpg" alt="光の入る明るいオフィス" loading="eager" decoding="async"></figure>
+    <figure class="band" data-depth><img src="images/photo-1572521165329-b197f9ea3da6.webp" alt="光の入る明るいオフィス" loading="eager" decoding="async"></figure>
     <div class="cases">
       <div class="case-tabs" role="tablist" aria-label="実績の一覧">
         <button class="case-tab" role="tab" aria-controls="case-slack" aria-selected="true"><small>1｜中堅企業・管理部門</small><b>Slack ワークフローの重複処理・通知漏れを解決</b></button>
@@ -1397,7 +1397,7 @@ p { margin: 0; }
       <h2>経理データを安心して<wbr>お任せいただくために</h2>
       <p>請求書や口座の明細など、大切なデータを扱うお仕事です。次のことを守って作業します。</p>
     </div>
-    <figure class="band" data-depth><img src="images/photo-1497366811353-6870744d04b2.jpg" alt="明るい打ち合わせスペース" loading="eager" decoding="async"></figure>
+    <figure class="band" data-depth><img src="images/photo-1497366811353-6870744d04b2.webp" alt="明るい打ち合わせスペース" loading="eager" decoding="async"></figure>
     <div class="safe-grid">
       <div class="safe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><h3>権限は必要な範囲だけ</h3><p>お借りするアカウントや権限は作業に必要な範囲にとどめ、納品後は解除していただくようご案内します。</p></div>
       <div class="safe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 103-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></span><h3>変更前の状態を保存</h3><p>設定やプログラムを変える前に元の状態を保存し、何をいつ変えたかを記録します。問題があれば元に戻せます。</p></div>
@@ -1497,7 +1497,7 @@ p { margin: 0; }
 </section>
 
 <section class="contact" id="contact">
-  <div class="contact-bg" aria-hidden="true"><img src="images/photo-1497215842964-222b430dc094.jpg" alt="" loading="lazy"></div>
+  <div class="contact-bg" aria-hidden="true"><img src="images/photo-1497215842964-222b430dc094.webp" alt="" loading="lazy"></div>
   <div class="wrap contact-grid">
     <div class="contact-copy">
       <h2>やりたいことを、<wbr>まずは数行で</h2>
