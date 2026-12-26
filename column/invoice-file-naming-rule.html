@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "請求書のファイル名の付け方（電子帳簿保存法に対応する命名ルールと例）", "description": "請求書 PDF のファイル名は「日付_取引先_金額」の順に揃えるのが基本です。日付の書式、取引先名の表記ゆれ、金額の書き方、受領・発行の区別、使えない文字、フォルダ分け、電子帳簿保存法の検索要件との関係を、すぐ使える例つきで解説します。", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "宇都宮 拓", "url": "https://formflowwork.com/about.html"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/invoice-file-naming-rule.html", "image": "https://formflowwork.com/images/ogp.png", "inLanguage": "ja"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "請求書のファイル名の付け方（電子帳簿保存法に対応する命名ルールと例）", "description": "請求書 PDF のファイル名は「日付_取引先_金額」の順に揃えるのが基本です。日付の書式、取引先名の表記ゆれ、金額の書き方、受領・発行の区別、使えない文字、フォルダ分け、電子帳簿保存法の検索要件との関係を、すぐ使える例つきで解説します。", "datePublished": "2026-12-06", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "宇都宮 拓", "url": "https://formflowwork.com/about.html"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/invoice-file-naming-rule.html", "image": "https://formflowwork.com/images/ogp.png", "inLanguage": "ja"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -61,11 +61,20 @@
     <span class="tag">経理実務</span>
     <h1>請求書のファイル名の<wbr>付け方</h1>
     <p class="lead">メールで届いた請求書 PDF のファイル名は、「invoice.pdf」や英数字の羅列であることがほとんどです。そのまま保存していくと、半年後に「あの会社の9月分」を探すだけで手間がかかります。この記事では、請求書のファイル名をどんな順番・書式で付ければよいか、電子帳簿保存法の検索の要件とどう関係するかを、すぐ使えるルールの例と一緒にまとめます。</p>
-    <p class="meta">公開日：2026年12月6日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年12月6日　更新日：2026年12月26日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
     <div class="note"><b>この記事の結論</b>請求書のファイル名は「<strong>日付_取引先_金額</strong>」の順に、半角数字とアンダーバーで揃えるのが基本です（例：20261130_霞商店_110000.pdf）。日付は請求書の発行日で西暦8桁、取引先名は社内の一覧で表記を一つに決め、金額はカンマなしの数字にします。この形にしておけば、国税庁が示している「ファイル名で検索の要件を満たす方法」にもそのまま沿います。大切なのは、ルールを紙一枚に書いて、担当者が変わっても同じ付け方を続けることです。</div>
+
+    <div class="note"><b>この記事でわかること</b>
+      <ul style="margin:6px 0 0;padding-left:1.3em">
+        <li>請求書のファイル名の基本形「日付_取引先_金額」と、場面別の付け方の例（図つき）</li>
+        <li>日付・取引先名・金額の書き方と、使わないほうがよい文字</li>
+        <li>電子帳簿保存法の検索要件とファイル名の関係、索引簿との選び方</li>
+        <li>源泉徴収・訂正版・外貨建てなど、経理の現場で迷いやすい請求書の付け方</li>
+      </ul>
+    </div>
 
     <nav class="toc" aria-label="目次">
       <b>目次</b>
@@ -78,7 +87,7 @@
         <li><a href="#dencho">電子帳簿保存法の検索要件とファイル名</a></li>
         <li><a href="#index">ファイル名と索引簿、どちらを選ぶか</a></li>
         <li><a href="#gas">GAS で自動でリネームする考え方</a></li>
-        <li><a href="#fail">よくある失敗</a></li>
+        <li><a href="#fail">よくあるつまずき</a></li>
         <li><a href="#faq">よくある質問</a></li>
       </ol>
     </nav>
@@ -90,6 +99,31 @@
     <p>一つは、<strong>日常の作業で探しやすくする</strong>ことです。支払の確認や取引先からの問い合わせなど、請求書を見返す場面は月に何度もあります。ファイル名で「いつ・どこから・いくら」が分かれば、PDF を一つずつ開かずに済みます。</p>
     <p>もう一つは、<strong>電子帳簿保存法の検索の要件に対応する</strong>ことです。メールなどで受け取った請求書は「電子取引」のデータとして保存し、原則として取引年月日・取引金額・取引先で検索できるようにしておく必要があります。専用のシステムがなくても、ファイル名でこれに対応する方法が国税庁から示されています（<a href="#dencho">後述</a>）。</p>
     <p>電子帳簿保存法の保存方法の全体（改ざん防止の措置、事務処理規程、保存期間など）は「<a href="/column/dencho-invoice-pdf-storage.html">メールで届いた請求書 PDF の保存方法</a>」にまとめています。この記事では、ファイル名の付け方に絞って掘り下げます。</p>
+    <figure style="margin:8px 0 28px">
+      <svg viewBox="0 0 340 406" width="100%" role="img" aria-label="請求書ファイルの受信から検索までの流れ。1 メールやダウンロードで受け取る。2 日付_取引先_金額の順で名前を付ける。3 年度、月のフォルダに保存する。4 日付・金額の範囲や取引先で検索する。5 月末に会計ソフトの金額と見比べる。" style="display:block;max-width:440px;height:auto;margin:0 auto">
+        <defs><marker id="ivArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a8c"/></marker></defs>
+        <rect x="20" y="10" width="300" height="58" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="36" y="35" font-size="17" font-weight="700" fill="#163a4d">① 受け取る</text>
+        <text x="36" y="58" font-size="15" fill="#1f7a8c">メール添付・サイトからダウンロード</text>
+        <line x1="170" y1="68" x2="170" y2="88" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#ivArrow)"/>
+        <rect x="20" y="92" width="300" height="58" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="36" y="117" font-size="17" font-weight="700" fill="#163a4d">② 名前を付ける</text>
+        <text x="36" y="140" font-size="15" fill="#1f7a8c">日付_取引先_金額（発行日・税込）</text>
+        <line x1="170" y1="150" x2="170" y2="170" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#ivArrow)"/>
+        <rect x="20" y="174" width="300" height="58" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="36" y="199" font-size="17" font-weight="700" fill="#163a4d">③ 保存する</text>
+        <text x="36" y="222" font-size="15" fill="#1f7a8c">年度 → 月のフォルダ（一か所だけ）</text>
+        <line x1="170" y1="232" x2="170" y2="252" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#ivArrow)"/>
+        <rect x="20" y="256" width="300" height="58" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="36" y="281" font-size="17" font-weight="700" fill="#163a4d">④ 検索する</text>
+        <text x="36" y="304" font-size="15" fill="#1f7a8c">日付・金額の範囲、取引先で探す</text>
+        <line x1="170" y1="314" x2="170" y2="334" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#ivArrow)"/>
+        <rect x="20" y="338" width="300" height="58" rx="12" fill="#163a4d"/>
+        <text x="36" y="363" font-size="17" font-weight="700" fill="#ffffff">⑤ 月末に見比べる</text>
+        <text x="36" y="386" font-size="15" fill="#e1f1f5">会計ソフトの買掛金・支払と照合</text>
+      </svg>
+      <figcaption style="font-size:14px;color:#5a6f7c;margin-top:8px;text-align:center">図：請求書ファイルを受け取ってから探すまでの流れ。名前の付け方（②）と保存先（③）を決めておくと、検索（④）と月末の照合（⑤）が楽になります。</figcaption>
+    </figure>
 
     <h2 id="rule">すぐ使える命名ルールの例</h2>
     <p>まずは結論として、そのまま社内ルールにできる形を示します。迷ったら一番上の「基本形」を使ってください。</p>
@@ -107,6 +141,27 @@
       </table>
     </div>
     <p>日付・取引先・金額は、電子帳簿保存法の検索の要件で求められる項目そのものです。補足は3つの後ろに付けると、日付順の並びが崩れません。</p>
+    <figure style="margin:8px 0 28px">
+      <svg viewBox="0 0 340 150" width="100%" role="img" aria-label="ファイル名 20261130_霞商店_110000.pdf の内訳。20261130 は日付で西暦8桁、霞商店は取引先で一覧に決めた表記、110000 は金額でカンマなし。区切りは半角のアンダーバーで、補足は末尾に付ける。" style="display:block;max-width:440px;height:auto;margin:0 auto">
+        <rect x="10" y="12" width="118" height="44" rx="8" fill="#1f7a8c"/>
+        <text x="69" y="41" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">20261130</text>
+        <text x="134" y="41" font-size="18" font-weight="700" fill="#163a4d" text-anchor="middle">_</text>
+        <rect x="140" y="12" width="82" height="44" rx="8" fill="#2a9bb0"/>
+        <text x="181" y="41" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">霞商店</text>
+        <text x="228" y="41" font-size="18" font-weight="700" fill="#163a4d" text-anchor="middle">_</text>
+        <rect x="234" y="12" width="96" height="44" rx="8" fill="#163a4d"/>
+        <text x="282" y="41" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">110000</text>
+        <text x="69" y="82" font-size="16" font-weight="700" fill="#163a4d" text-anchor="middle">日付</text>
+        <text x="69" y="104" font-size="15" fill="#1f7a8c" text-anchor="middle">西暦8桁</text>
+        <text x="181" y="82" font-size="16" font-weight="700" fill="#163a4d" text-anchor="middle">取引先</text>
+        <text x="181" y="104" font-size="15" fill="#1f7a8c" text-anchor="middle">一覧の表記</text>
+        <text x="282" y="82" font-size="16" font-weight="700" fill="#163a4d" text-anchor="middle">金額</text>
+        <text x="282" y="104" font-size="15" fill="#1f7a8c" text-anchor="middle">カンマなし</text>
+        <rect x="10" y="118" width="320" height="28" rx="8" fill="#e1f1f5"/>
+        <text x="170" y="138" font-size="15" fill="#163a4d" text-anchor="middle">区切りは半角「_」、補足は末尾に</text>
+      </svg>
+      <figcaption style="font-size:14px;color:#5a6f7c;margin-top:8px;text-align:center">図：基本形「20261130_霞商店_110000.pdf」の内訳。3つの項目は、電子帳簿保存法の検索の要件で求められる日付・取引先・金額にそのまま対応します。</figcaption>
+    </figure>
 
     <h2 id="items">項目ごとの決め方</h2>
     <h3>日付：西暦8桁、請求書の発行日で揃える</h3>
@@ -215,7 +270,8 @@
     </ol>
     <p>GAS が通し番号を付けて保存し、一覧表に1行追記して、金額と発行日だけ担当者が埋める索引簿の形にもできます。金額を人が確かめる手順は、支払の確認と兼ねられます。同じ名前のファイルを上書きしない、保存できなかったメールを見逃さない、といった点も作るときに決めておきます。共有アドレスの請求書を宛先ごとのフォルダへ自動保存した事例は「<a href="/cases/invoice-pdf-auto-save.html">請求書 PDF をフォルダへ自動保存</a>」で紹介しています。</p>
 
-    <h2 id="fail">よくある失敗</h2>
+    <h2 id="fail">よくあるつまずき</h2>
+    <p>ルールを決めた後に、経理の現場で迷いやすい点をまとめます。どれも「その場で判断する」とぶれるので、迷ったときの決め方をルールの紙に一行ずつ足しておきます。</p>
     <h3>途中でルールを変えてしまう</h3>
     <p>年度の途中で金額を税抜に変える、日付を受信日に変える、といった変更をすると、検索の結果がばらばらになります。変えるなら年度の切り替わりに合わせ、変えた日と内容を記録しておきます。</p>
 
@@ -227,6 +283,24 @@
 
     <h3>ファイル名と中身が合っていない</h3>
     <p>金額の桁の打ち間違いなどは、ファイル名だけでは気づけません。月末に会計ソフトの支払や買掛金とファイル名の金額を見比べる手順を入れておくと、早めに見つけられます。</p>
+
+    <h3>請求書に日付がいくつも書かれている</h3>
+    <p>請求書には、請求日（発行日）のほかに、締め日、納品日、支払期限などが並んでいることがあります。ファイル名に使うのは、ルールで決めた一つ（この記事では請求日）だけです。支払期限は支払の管理に必要な情報ですが、ファイル名に足すと並び順が崩れやすいので、支払管理の表の側で持つほうが扱いやすくなります。</p>
+
+    <h3>訂正版・再発行の請求書が届く</h3>
+    <p>金額の誤りなどで訂正版が届いたとき、元のファイルを上書きしたり消したりすると、どちらで支払ったのかが後から分からなくなります。元のファイルは残したまま、訂正版は同じ形の名前の末尾に「_訂正」や連番を付けて保存し、支払に使ったのがどちらかを支払管理の表に書いておきます。訂正前のデータをどう保存するかは、自社の事務処理の決まりに合わせ、迷う場合は顧問税理士に確認します。</p>
+
+    <h3>源泉徴収のある請求書で、請求額と振込額が違う</h3>
+    <p>報酬・料金のうち源泉徴収の対象となるものの請求書では、源泉徴収税額を差し引く前の金額と、差し引いた後の振込額が両方書かれていることがあります。どちらを「請求金額」として大きく書くかは請求書によって違うため、ファイル名にどちらを入れるかを決めておかないと、同じ取引先でも月によって金額の意味が変わります。会計ソフトの買掛金や未払金の計上額と見比べやすい方に揃えるのがおすすめです。</p>
+
+    <h3>外貨建ての請求書</h3>
+    <p>海外のサービスの請求書など、金額が外貨で書かれているものは、数字の前に通貨の記号を英字で入れて（例：20261130_取引先_USD120）、円の請求書と混ざらないようにします。円に換算した金額は会計ソフトの側で持ち、ファイル名は請求書に書かれた金額のままにしておくと、書面と見比べやすくなります。</p>
+
+    <h3>Mac で付けた名前が、ほかの環境の検索で見つからない</h3>
+    <p>Mac で日本語のファイル名を付けると、環境によっては「ガ」「パ」などの濁点・半濁点が、もとの文字と記号の二文字に分かれた形で扱われることがあります。見た目は同じでも、Windows や一部のクラウドの検索で一致しない原因になります。社内に Mac と Windows が混在している場合は、取引先名の表記に濁点を含む名前で検索できるか、一度試しておくと安心です。</p>
+
+    <h3>取引先の社名が変わった</h3>
+    <p>取引先の社名変更や合併があると、同じ相手の請求書が新旧二つの名前に分かれます。取引先の一覧表に旧表記と変更日を残し、変更日以降は新しい表記で付けるようにしておくと、過去の分を探すときに両方の名前で検索すればよいことが分かります。</p>
 
 
     <h2 id="faq">よくある質問</h2>

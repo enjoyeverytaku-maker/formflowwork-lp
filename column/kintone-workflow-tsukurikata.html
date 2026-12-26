@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NWQF63CGRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kintoneでワークフローを作る方法｜プロセス管理の設定｜Form Flow Work</title>
+<title>kintoneワークフローの作り方｜プロセス管理の設定｜Form Flow Work</title>
 <meta name="description" content="kintone のプロセス管理で申請・承認のワークフローを作る手順を、公式ヘルプの仕様をもとに解説。ステータスとアクション、作業者の3つの指定方法、金額での条件分岐、差し戻し・代理承認、通知とアクセス権、詰まりどころまでまとめます。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/kintone-workflow-tsukurikata.html">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#f4f9fb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
-<meta property="og:title" content="kintoneでワークフローを作る方法｜プロセス管理の設定｜Form Flow Work">
+<meta property="og:title" content="kintoneワークフローの作り方｜プロセス管理の設定｜Form Flow Work">
 <meta property="og:description" content="kintone のプロセス管理で申請・承認のワークフローを作る手順を、公式ヘルプの仕様をもとに解説。ステータスとアクション、作業者の3つの指定方法、金額での条件分岐、差し戻し・代理承認、通知とアクセス権、詰まりどころまでまとめます。">
 <meta property="og:url" content="https://formflowwork.com/column/kintone-workflow-tsukurikata.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "kintone でワークフロー（申請・承認）を作る方法（プロセス管理の設定手順・作業者・条件分岐・差し戻し）", "description": "kintone のプロセス管理で申請・承認のワークフローを作る手順を、公式ヘルプの仕様をもとに解説。ステータスとアクション、作業者の3つの指定方法、金額での条件分岐、差し戻し・代理承認、通知とアクセス権、詰まりどころまでまとめます。", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "宇都宮 拓", "url": "https://formflowwork.com/about.html"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/kintone-workflow-tsukurikata.html", "image": "https://formflowwork.com/images/ogp.png", "inLanguage": "ja"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "kintone でワークフロー（申請・承認）を作る方法（プロセス管理の設定手順・作業者・条件分岐・差し戻し）", "description": "kintone のプロセス管理で申請・承認のワークフローを作る手順を、公式ヘルプの仕様をもとに解説。ステータスとアクション、作業者の3つの指定方法、金額での条件分岐、差し戻し・代理承認、通知とアクセス権、詰まりどころまでまとめます。", "datePublished": "2026-12-06", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "宇都宮 拓", "url": "https://formflowwork.com/about.html"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/kintone-workflow-tsukurikata.html", "image": "https://formflowwork.com/images/ogp.png", "inLanguage": "ja"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -59,13 +59,22 @@
 
   <div class="page-head narrow">
     <span class="tag">ワークフロー</span>
-    <h1>kintone でワークフロー（申請・承認）を<wbr>作る方法</h1>
+    <h1>kintone ワークフローの作り方<wbr>（申請・承認をプロセス管理で）</h1>
     <p class="lead">稟議や経費の申請がメールやチャットに散らばっていて、「あの申請はいま誰のところで止まっているのか」がすぐに分からない。kintone を使っているなら、アプリの「プロセス管理」を設定するだけで、申請から承認までの流れをアプリの中で回せます。この記事では、プロセス管理の設定手順、作業者の指定方法、条件分岐・差し戻し・代理承認の作り方、通知とアクセス権、よくある詰まりどころを、サイボウズ公式ヘルプで確かめた仕様をもとにまとめます。</p>
-    <p class="meta">公開日：2026年12月6日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年12月6日　更新日：2026年12月26日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
     <div class="note"><b>この記事の結論</b>kintone のワークフローは、アプリの設定にある「プロセス管理」で作ります。設定するのは、レコードの状態を表す「ステータス」、そのステータスで作業する「作業者」、次のステータスへ進める「アクション」の3つです。金額による承認者の切り替えは「アクションが実行できる条件」、差し戻しは前のステータスへ戻るアクション、代理承認は「作業者以外でも実行できるアクション」で作れます。画面で設定する前に、承認の段階・差し戻しのルール・不在時の扱いを紙に書き出しておくと、作り直しが減ります。</div>
+
+    <div class="note"><b>この記事でわかること</b>
+      <ul style="margin:6px 0 0;padding-left:1.3em">
+        <li>プロセス管理の「ステータス・作業者・アクション」の関係と、申請から承認・差し戻しまでの流れ（図つき）</li>
+        <li>設定手順と、作業者の3つの指定方法の違い、金額での条件分岐・代理承認の作り方</li>
+        <li>通知とアクセス権で、承認の記録を後から崩さないための設定</li>
+        <li>経理の目線で見た、運用を始めてからつまずきやすい点と防ぎ方</li>
+      </ul>
+    </div>
 
     <nav class="toc" aria-label="目次">
       <b>目次</b>
@@ -79,7 +88,7 @@
         <li><a href="#proxy">代理承認・承認のスキップ</a></li>
         <li><a href="#notify">通知の設定</a></li>
         <li><a href="#rights">アクセス権の設定</a></li>
-        <li><a href="#trouble">よくある詰まりどころ</a></li>
+        <li><a href="#trouble">よくあるつまずき</a></li>
         <li><a href="#beyond">標準機能で足りないときの選択肢</a></li>
         <li><a href="#faq">よくある質問</a></li>
       </ol>
@@ -94,6 +103,37 @@
       <li><strong>アクション</strong> … レコードを別のステータスへ進める操作。画面にはボタンとして表示されます。例：申請する、承認する、差し戻す</li>
     </ul>
     <p>作業者には「自分宛」の通知が届き、ポータルの［未処理］に件数が表示されます。アクションのボタンは作業者だけに表示されます（作業者を設定しないステータスでは、レコードを表示できる全員に表示）。［ステータスの履歴］で、いつ誰がどのアクションを実行したかを後から確認できるのが、メールやチャットでの承認との大きな違いです。</p>
+    <figure style="margin:8px 0 28px">
+      <svg viewBox="0 0 340 334" width="100%" role="img" aria-label="kintone のプロセス管理によるステータスの移り変わり。申請前（作業者は作成者）から「申請する」で申請中（作業者は承認者）へ進む。申請中から「承認する」で承認済へ、「差し戻す」で差し戻しへ進み、差し戻しは作成者が直して「再申請」で申請中へ戻る。承認済はアクセス権で閲覧のみにする。" style="display:block;max-width:440px;height:auto;margin:0 auto">
+        <defs><marker id="ktArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a8c"/></marker></defs>
+        <rect x="10" y="10" width="150" height="64" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="85" y="38" font-size="17" font-weight="700" fill="#163a4d" text-anchor="middle">申請前</text>
+        <text x="85" y="62" font-size="15" fill="#1f7a8c" text-anchor="middle">作業者：作成者</text>
+        <line x1="85" y1="74" x2="85" y2="126" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#ktArrow)"/>
+        <text x="95" y="106" font-size="15" font-weight="700" fill="#1f7a8c">申請する</text>
+        <rect x="10" y="130" width="150" height="64" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="85" y="158" font-size="17" font-weight="700" fill="#163a4d" text-anchor="middle">申請中</text>
+        <text x="85" y="182" font-size="15" fill="#1f7a8c" text-anchor="middle">作業者：承認者</text>
+        <rect x="230" y="130" width="100" height="64" rx="12" fill="#ffffff" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="280" y="158" font-size="17" font-weight="700" fill="#163a4d" text-anchor="middle">差し戻し</text>
+        <text x="280" y="182" font-size="15" fill="#1f7a8c" text-anchor="middle">作成者が直す</text>
+        <line x1="160" y1="150" x2="226" y2="150" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#ktArrow)"/>
+        <text x="195" y="142" font-size="15" font-weight="700" fill="#1f7a8c" text-anchor="middle">差し戻す</text>
+        <line x1="230" y1="176" x2="164" y2="176" stroke="#1f7a8c" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ktArrow)"/>
+        <text x="195" y="214" font-size="15" font-weight="700" fill="#1f7a8c" text-anchor="middle">再申請</text>
+        <line x1="85" y1="194" x2="85" y2="246" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#ktArrow)"/>
+        <text x="95" y="226" font-size="15" font-weight="700" fill="#1f7a8c">承認する</text>
+        <rect x="10" y="250" width="150" height="64" rx="12" fill="#163a4d"/>
+        <text x="85" y="278" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">承認済</text>
+        <text x="85" y="302" font-size="15" fill="#e1f1f5" text-anchor="middle">完了（作業者なし）</text>
+        <line x1="160" y1="282" x2="230" y2="282" stroke="#2a9bb0" stroke-width="2" stroke-dasharray="4 4"/>
+        <rect x="230" y="244" width="100" height="80" rx="12" fill="#ffffff" stroke="#2a9bb0" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="280" y="270" font-size="15" fill="#163a4d" text-anchor="middle">承認済は</text>
+        <text x="280" y="292" font-size="15" fill="#163a4d" text-anchor="middle">閲覧のみに</text>
+        <text x="280" y="314" font-size="15" fill="#163a4d" text-anchor="middle">（アクセス権）</text>
+      </svg>
+      <figcaption style="font-size:14px;color:#5a6f7c;margin-top:8px;text-align:center">図：申請・承認・差し戻しのステータスの移り変わり。矢印がアクション（ボタン）です。却下や部長承認待ちなどの段階も、同じようにステータスとアクションを足して作ります。</figcaption>
+    </figure>
 
     <h2 id="design">設定の前に決めておくこと</h2>
     <p>公式ヘルプでも、プロセス管理は設定が複雑になりがちなので、先に業務の流れを図にしてから設定するよう案内されています。図にするときは、ステータスごとに<strong>作業者・条件・アクション・次のステータス</strong>を書き出します。最後のステータス（承認済などの完了の状態）には、作業者もアクションも要りません。</p>
@@ -183,7 +223,8 @@
     </ul>
     <p>行が複数あるときは上の行が優先されます。承認後に金額や支払先を書き換えられるままだと承認の記録としての意味が薄れるので、経理の視点では、承認済を閲覧のみにする設定は最初から入れておくことをおすすめします。</p>
 
-    <h2 id="trouble">よくある詰まりどころ</h2>
+    <h2 id="trouble">よくあるつまずき</h2>
+    <p>設定の上での詰まりどころと、経理の目線で運用を始めてからつまずきやすい点をまとめます。後半は、申請・承認の記録を経理や監査で使うときに問題になりやすいものです。</p>
     <h3>作業者の設定を直したのに、既存の申請に反映されない</h3>
     <p>作業者の設定を変更しても、作成済みのレコードの作業者は変わりません。組織やグループを作業者にしている場合も、メンバーの変更は、すでにアクションを実行したレコードには反映されません。アプリ管理者が［現在の作業者を変更］で個別に直します。</p>
 
@@ -198,6 +239,18 @@
 
     <h3>［次のユーザー全員］で思ったアクションにならない</h3>
     <p>全員の実行が必要なアクションを複数置くと、最後にボタンを押した作業者のアクションだけが実行されます。合議の段階には全員用のアクションを1つだけ置き、差し戻しは「1人の実行で足りるアクション」にしておくと安全です。</p>
+
+    <h3>承認済になったのに、支払ったかどうかが分からない</h3>
+    <p>「承認済」をワークフローの最後にすると、承認はされたが経理が確認したのか、支払ったのかがアプリの中で分かりません。経費や支払の申請では、承認済の後に「経理確認済」「支払済」のようなステータスを足し、経理担当を作業者にしておくと、支払の漏れと二重払いの両方に気づきやすくなります。どこまでを kintone で管理するかは、会計ソフトや振込の作業とどうつなぐかで決めます。</p>
+
+    <h3>差し戻しの理由が残らない</h3>
+    <p>差し戻しのボタンを押すだけでは、なぜ戻したのかが記録に残らず、申請者が何を直せばよいか分かりません。「差し戻し理由」のフィールドを用意し、差し戻すアクションの条件を「差し戻し理由が空欄でない」にしておくと、書くまでボタンが表示されません。なお、［文字列（複数行）］はアクションの条件に指定できないため、条件に使う理由欄は別の種類のフィールドにします。</p>
+
+    <h3>金額の境目が、税込か税抜かで食い違う</h3>
+    <p>「10万円以上は部長承認」と決めても、申請者が税込で入れるのか税抜で入れるのかが決まっていないと、同じ申請でも承認ルートが変わります。社内規程の金額がどちらを指すかを確かめ、条件に使う金額フィールドの名前を「金額（税込）」のように明記しておきます。</p>
+
+    <h3>申請中・承認後に、内容を書き換えられる</h3>
+    <p>承認者が見た金額と、最後に支払った金額が違っていると、承認の記録としての意味がなくなります。<a href="#rights">アクセス権の設定</a>で、承認済のレコードは閲覧のみにします。あわせて、申請中に作成者が編集できるかどうかも決めておきます。申請中は閲覧のみにしておけば、直したいときは差し戻し（または取り戻し）を経る流れになり、ステータスの履歴にいつ戻して再申請したかが残ります。</p>
 
     <h2 id="beyond">標準機能で足りないときの選択肢</h2>
     <p>多くの申請・承認は標準機能だけで作れます。足りなくなるのは、承認ルートの組み合わせが多すぎる、まとめて承認したい、承認済の申請を会計ソフトやスプレッドシートへ自動で渡したい、申請の入口を Slack にしたい、といった場合です。</p>

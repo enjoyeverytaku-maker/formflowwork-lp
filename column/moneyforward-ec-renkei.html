@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NWQF63CGRL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>マネーフォワード クラウド会計とECサイトの連携方法｜Form Flow Work</title>
+<title>マネーフォワード クラウド会計のECサイト連携方法｜Form Flow Work</title>
 <meta name="description" content="マネーフォワード クラウド会計と Amazon・楽天市場・Yahoo!ショッピング・BASE などの EC サイトを連携する手順と、売上・手数料・入金のずれを売掛金で処理する仕訳の考え方、自動仕訳ルール、連携できない場合の CSV 取り込みまでを解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/moneyforward-ec-renkei.html">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#f4f9fb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
-<meta property="og:title" content="マネーフォワード クラウド会計とECサイトの連携方法｜Form Flow Work">
+<meta property="og:title" content="マネーフォワード クラウド会計のECサイト連携方法｜Form Flow Work">
 <meta property="og:description" content="マネーフォワード クラウド会計と Amazon・楽天市場・Yahoo!ショッピング・BASE などの EC サイトを連携する手順と、売上・手数料・入金のずれを売掛金で処理する仕訳の考え方、自動仕訳ルール、連携できない場合の CSV 取り込みまでを解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/moneyforward-ec-renkei.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "マネーフォワード クラウド会計とECサイト（Amazon・楽天・Shopify等）の連携方法と仕訳の考え方", "description": "マネーフォワード クラウド会計と Amazon・楽天市場・Yahoo!ショッピング・BASE などの EC サイトを連携する手順と、売上・手数料・入金のずれを売掛金で処理する仕訳の考え方、自動仕訳ルール、連携できない場合の CSV 取り込みまでを解説します。", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "宇都宮 拓", "url": "https://formflowwork.com/about.html"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/moneyforward-ec-renkei.html", "image": "https://formflowwork.com/images/ogp.png", "inLanguage": "ja"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "マネーフォワード クラウド会計とECサイト（Amazon・楽天・Shopify等）の連携方法と仕訳の考え方", "description": "マネーフォワード クラウド会計と Amazon・楽天市場・Yahoo!ショッピング・BASE などの EC サイトを連携する手順と、売上・手数料・入金のずれを売掛金で処理する仕訳の考え方、自動仕訳ルール、連携できない場合の CSV 取り込みまでを解説します。", "datePublished": "2026-12-06", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "宇都宮 拓", "url": "https://formflowwork.com/about.html"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/moneyforward-ec-renkei.html", "image": "https://formflowwork.com/images/ogp.png", "inLanguage": "ja"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -59,13 +59,22 @@
 
   <div class="page-head narrow">
     <span class="tag">経理実務</span>
-    <h1>マネーフォワード クラウド会計と<wbr>EC サイトの連携方法と<wbr>仕訳の考え方</h1>
+    <h1>マネーフォワード クラウド会計の<wbr>EC サイト連携方法と<wbr>仕訳の考え方</h1>
     <p class="lead">Amazon や楽天市場、BASE などで商品を売っていると、売上も手数料も入金もモールごとに別々の形で届きます。マネーフォワード クラウド会計の連携機能を使えば明細の取り込みは自動にできますが、売上と入金のずれをどう仕訳するかを決めておかないと、帳簿の数字と通帳の数字が合わなくなります。この記事では、連携できる EC サイトと連携の流れ、取れるデータと取れないデータ、売掛金を使った仕訳の考え方、自動仕訳ルールの作り方、連携できない場合の CSV 取り込み、月次の確認手順をまとめます。</p>
-    <p class="meta">公開日：2026年12月6日　著者：宇都宮 拓（Form Flow Work）</p>
+    <p class="meta">公開日：2026年12月6日　更新日：2026年12月26日　著者：宇都宮 拓（Form Flow Work）</p>
   </div>
 
   <article class="narrow prose">
     <div class="note"><b>この記事の結論</b>マネーフォワード クラウド会計は、楽天市場(出品者)・Yahoo!ショッピング(出品者)・BASE・STORES ネットショップなどと連携でき、Amazon は出品者アカウントとの連携の案内があります。一方、Shopify との連携は2023年6月30日に終了しており、CSV で仕訳帳に取り込むことになります。仕訳は、売上を総額で計上して売掛金を立て、モールからの入金時に手数料を差し引いて売掛金を消す形にすると、モールごとの売上と手数料が見え、月末に売掛金の残高で入金漏れを確かめられます。同じ取引が連携と CSV、または EC とカードの両方から入る二重計上には特に注意します。</div>
+
+    <div class="note"><b>この記事でわかること</b>
+      <ul style="margin:6px 0 0;padding-left:1.3em">
+        <li>マネーフォワード クラウド会計と連携できる EC サイト・決済と、連携の流れ</li>
+        <li>売上・手数料・入金のずれを、売掛金で受け止める仕訳の形（流れ図つき）</li>
+        <li>自動仕訳ルールと補助科目の決め方、連携できないときの CSV 取り込み</li>
+        <li>月末に売掛金が合わないときに、経理の現場でよく見る原因と確かめ方</li>
+      </ul>
+    </div>
 
     <nav class="toc" aria-label="目次">
       <b>目次</b>
@@ -80,7 +89,7 @@
         <li><a href="#sub">補助科目の切り方</a></li>
         <li><a href="#csv">連携できない場合の CSV 取り込み</a></li>
         <li><a href="#monthly">月次の確認手順</a></li>
-        <li><a href="#trouble">よくある詰まり</a></li>
+        <li><a href="#trouble">よくあるつまずき</a></li>
         <li><a href="#faq">よくある質問</a></li>
       </ol>
     </nav>
@@ -153,6 +162,29 @@
     <p>こうしておくと、売上高にはモールでの売上の総額が、支払手数料にはモールに払った手数料がそのまま残ります。そして、<strong>月末の売掛金の残高は「まだ入金されていない売上」</strong>を表すので、モールの管理画面にある入金予定額と見比べれば、入金漏れや二重計上に気づけます。</p>
     <p>勘定科目は、本業の商品の販売代金なら一般に<strong>売掛金</strong>を使います。モールからの入金待ちを<strong>未収入金</strong>で管理している会社もありますが、未収入金は本業以外の取引に使うのが一般的です。どちらにするかは顧問の税理士と決め、決めたら毎月同じ科目を使い続けます。売上をいつの時点で計上するか（出荷日など）も、顧問の税理士に確認してください。</p>
     <p>入金時の仕訳は、モールの入金明細（何が差し引かれたかが分かるもの）をもとに作ります。銀行の連携で入ってくるのは「90,000 円の入金」という1行だけなので、手数料の内訳はモール側の明細から拾います。銀行の入金とモールの入金予定を突き合わせる作業そのものは、「<a href="/column/spreadsheet-bank-reconciliation.html">銀行明細と帳簿をスプレッドシートで突き合わせる方法</a>」の考え方がそのまま使えます。</p>
+    <figure style="margin:8px 0 28px">
+      <svg viewBox="0 0 340 430" width="100%" role="img" aria-label="EC モールの売上から入金、売掛金の消し込みまでの流れ。1 モールで売れたら売掛金と売上高を総額で計上する。2 モールが締め日でまとめ、手数料や返金を差し引く。3 銀行に差し引き後の額が入金され、預金と支払手数料を計上して売掛金を消す。4 月末に売掛金の残高をモールの入金予定額と照らし合わせる。" style="display:block;max-width:440px;height:auto;margin:0 auto">
+        <defs><marker id="mfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a8c"/></marker></defs>
+        <rect x="20" y="10" width="300" height="72" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="36" y="40" font-size="17" font-weight="700" fill="#163a4d">① モールで売れる</text>
+        <text x="36" y="66" font-size="15" fill="#1f7a8c">仕訳：売掛金 ／ 売上高（総額）</text>
+        <line x1="170" y1="82" x2="170" y2="110" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#mfArrow)"/>
+        <rect x="20" y="114" width="300" height="72" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="36" y="144" font-size="17" font-weight="700" fill="#163a4d">② モールが締めて差し引く</text>
+        <text x="36" y="170" font-size="15" fill="#1f7a8c">販売手数料・決済手数料・返金など</text>
+        <line x1="170" y1="186" x2="170" y2="214" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#mfArrow)"/>
+        <text x="184" y="206" font-size="15" fill="#1f7a8c">翌月以降にまとめて</text>
+        <rect x="20" y="218" width="300" height="72" rx="12" fill="#e1f1f5" stroke="#2a9bb0" stroke-width="2"/>
+        <text x="36" y="248" font-size="17" font-weight="700" fill="#163a4d">③ 銀行に差引後の額が入る</text>
+        <text x="36" y="274" font-size="15" fill="#1f7a8c">仕訳：預金＋手数料 ／ 売掛金</text>
+        <line x1="170" y1="290" x2="170" y2="318" stroke="#1f7a8c" stroke-width="2.5" marker-end="url(#mfArrow)"/>
+        <rect x="20" y="322" width="300" height="98" rx="12" fill="#163a4d"/>
+        <text x="36" y="352" font-size="17" font-weight="700" fill="#ffffff">④ 月末に残高を照らし合わせる</text>
+        <text x="36" y="378" font-size="15" fill="#e1f1f5">売掛金の残高＝まだ入っていない売上</text>
+        <text x="36" y="402" font-size="15" fill="#e1f1f5">→ モールの入金予定額と合うか</text>
+      </svg>
+      <figcaption style="font-size:14px;color:#5a6f7c;margin-top:8px;text-align:center">図：EC モールの売上が入金されるまでと、売掛金の立て方・消し方。売上と手数料を別々に残し、月末の売掛金の残高で入金漏れや二重計上を確かめます。</figcaption>
+    </figure>
 
     <h2 id="fee">手数料・ポイント・返品の扱い</h2>
     <h3>手数料</h3>
@@ -203,13 +235,26 @@
       <li><strong>銀行の入金と、入金の仕訳を突き合わせる。</strong>通帳の入金額と、売掛金を消した仕訳の入金額が一致しているかを確かめます。</li>
     </ol>
 
-    <h2 id="trouble">よくある詰まり</h2>
+    <h2 id="trouble">よくあるつまずき</h2>
+    <p>ここからは、連携の設定そのものより、月次の締めで経理がつまずきやすい点をまとめます。どれも、売掛金の残高を補助科目（モール）ごとに見ていれば早めに気づけるものです。</p>
     <h3>売上が二重に入っている</h3>
     <p>連携と CSV の両方から入れた、移行前の記録と連携の開始日が重なった、同じ注文の明細が複数届いた、のいずれかが多い原因です。売掛金の残高が入金予定より大きくなっていたら、まずこれを疑います。</p>
     <h3>経費側で二重計上になる</h3>
     <p>EC モールで備品などを買った場合に、モールの購入明細とクレジットカードの明細を両方連携していると、同じ買い物が二回入ります。公式 FAQ では、経過勘定を使って相殺するか、片方の明細を「対象外」にする方法が案内されています。</p>
     <h3>明細が届かなくなった</h3>
     <p>パスワードの変更や認証の期限切れ、連携先側の仕様変更などで止まることがあります。月次の確認の一つ目に「最終取得日を見る」を入れておくのは、止まったことに早く気づくためです。</p>
+    <h3>月末の売掛金がゼロにならない、と慌てる</h3>
+    <p>モールの締め日と会計の月末はふつう一致しないので、月末に売掛金の残高が残るのは正常です。見るべきなのは「ゼロかどうか」ではなく、「残高がモールの未入金・入金予定の額と合っているか」です。残高を消そうとして、まだ入金されていない売上を入金済みのように仕訳してしまうと、翌月の入金時に二重に消すことになります。</p>
+    <h3>小さな差額が毎月少しずつ残る</h3>
+    <p>入金のたびに数円から数百円の差が残り、売掛金の残高に積み上がっていくことがあります。多いのは、入金明細の差し引き項目（振込手数料、ポイントの精算、返金の調整など）を拾いきれていない場合です。差額を雑損失などでまとめて消す前に、どの入金回で生じた差かを特定し、差し引き項目の拾い漏れがないかを入金明細で確かめます。原因が分からない差額を毎月消していると、本当の入金漏れも一緒に消えてしまいます。</p>
+    <h3>入金額で売上を計上していた期間がある</h3>
+    <p>会計クラウドに移る前は入金額を売上にしていて、移行後に総額の計上に切り替えると、切り替えた月だけ売上と手数料の数字が不連続になります。切り替えは期首など区切りのよい時期に合わせ、移行前の期間の扱い（直すのか、そのままにするのか）を顧問の税理士と決めておきます。</p>
+    <h3>移行した月の入金で売掛金がマイナスになる</h3>
+    <p>移行前の月に売れて、移行後に入金されたものは、移行時点の売掛金の残高として引き継いでおかないと、入金の仕訳で売掛金がマイナスになります。開始残高を入れるときは、モールごとの未入金額を管理画面で確かめ、補助科目ごとに入れておきます。</p>
+    <h3>返金が多い月に、入金がない・逆に請求される</h3>
+    <p>返品や返金が売上を上回った期間は、入金がなかったり、モールから差額を請求されたりすることがあります。この場合、補助科目の売掛金がマイナスになることがありますが、それ自体は記録として間違いではありません。マイナスのまま翌月の入金で相殺されるのか、別に支払うのかをモールの明細で確かめ、決算期末にマイナスが残っている場合の表示の仕方は顧問の税理士に確認します。</p>
+    <h3>売上の計上日を途中で変える</h3>
+    <p>注文日・出荷日・モールの確定日など、どの日を売上の日にするかを月によって変えると、同じ売上が二つの月に入ったり、どちらにも入らなかったりします。特に決算月をまたぐ取引で問題になりやすいので、計上の基準は一度決めたら続け、変えるときは期首に合わせます。</p>
 
     <h2 id="faq">よくある質問</h2>
     <h3>マネーフォワード クラウド会計は、どの EC サイトと連携できますか？</h3>
