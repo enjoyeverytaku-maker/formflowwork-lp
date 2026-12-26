@@ -1518,6 +1518,8 @@ p { margin: 0; }
       <form id="contact-form" action="https://formspree.io/f/mqejoyww" method="POST">
         <input type="hidden" name="_subject" value="【Form Flow Work】業務効率化のご相談">
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="source_page" id="f-source" value="">
+        <input type="hidden" name="referrer" id="f-ref" value="">
         <div class="f-grid">
           <label class="f-row"><span>会社名・屋号</span><input type="text" name="company" placeholder="株式会社サンプル（個人の方は空欄で大丈夫です）"></label>
           <label class="f-row"><span>お名前<em>必須</em></span><input type="text" name="name" required placeholder="山田 太郎"></label>
@@ -1555,10 +1557,21 @@ p { margin: 0; }
 </footer>
 
 <script>
+// 記事から来た人の相談内容を記事名で書き始め、流入元を隠し項目に残す
+(function(){try{var q=new URLSearchParams(location.search),slug=(q.get('from')||'').replace(/[^a-z0-9-]/g,'');
+var src=document.getElementById('f-source'),ref=document.getElementById('f-ref');
+if(ref)ref.value=document.referrer||'';
+if(!slug){try{slug=sessionStorage.getItem('ffw_from')||'';}catch(_){}} else {try{sessionStorage.setItem('ffw_from',slug);}catch(_){}}
+if(!slug||!src)return;src.value='/column/'+slug+'.html';
+fetch('/column/'+slug+'.html').then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/<title>([^<｜]+)/);if(!m)return;
+var ta=document.querySelector('#contact-form textarea[name=message]');if(ta&&!ta.value){ta.value='（コラム「'+m[1].trim()+'」を読んでのご相談です）\n';}
+var sel=document.querySelector('#contact-form select[name=category]');if(sel&&!sel.value){sel.value=/line|richmenu|lstep|shigyo/.test(slug)?'LINE 公式アカウントの構築':(/workflow|approval|slack|kintone/.test(slug)?'社内ワークフローの構築・保守':'経理・バックオフィスの自動化');}});}catch(e){}})();
+</script>
+<script>
 // 問い合わせフォームの送信（Formspree）
 (function(){var f=document.getElementById('contact-form');if(!f)return;var b=document.getElementById('form-submit-btn'),err=document.getElementById('form-err');
 f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='送信中…';err.hidden=true;
-fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){location.href='thanks.html';}else{throw new Error();}}).catch(function(){err.hidden=false;b.disabled=false;b.textContent='相談内容を送る';});});})();
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){try{gtag('event','generate_lead',{source_page:(document.getElementById('f-source')||{}).value||'top'});}catch(_){}setTimeout(function(){location.href='thanks.html';},300);}else{throw new Error();}}).catch(function(){err.hidden=false;b.disabled=false;b.textContent='相談内容を送る';});});})();
 </script>
 <script>
 (function(){
