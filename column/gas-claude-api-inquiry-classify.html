@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GASとClaude APIで問い合わせメールを自動分類する｜Form Flow Work</title>
-<meta name="description" content="受付アドレスに届く問い合わせメールを、Google Apps Script から Claude API に送って種類と緊急度で分類し、スプレッドシートに記録、急ぎのものだけ Slack に通知する方法。API キーの保管、費用の見積もり方、個人情報の扱い、分類結果を鵜呑みにしない設計をサンプルコード付きで解説します。">
+<meta name="description" content="問い合わせメールを GAS から Claude API で種類と緊急度に分類し、スプレッドシートに記録、急ぎだけ Slack に通知する方法。API キーの保管、費用、個人情報の扱いをサンプル付きで解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/gas-claude-api-inquiry-classify.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="GASとClaude APIで問い合わせメールを自動分類する｜Form Flow Work">
-<meta property="og:description" content="受付アドレスに届く問い合わせメールを、Google Apps Script から Claude API に送って種類と緊急度で分類し、スプレッドシートに記録、急ぎのものだけ Slack に通知する方法。API キーの保管、費用の見積もり方、個人情報の扱い、分類結果を鵜呑みにしない設計をサンプルコード付きで解説します。">
+<meta property="og:description" content="問い合わせメールを GAS から Claude API で種類と緊急度に分類し、スプレッドシートに記録、急ぎだけ Slack に通知する方法。API キーの保管、費用、個人情報の扱いをサンプル付きで解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/gas-claude-api-inquiry-classify.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Gmail の問い合わせを Claude API で分類し、急ぎだけ Slack へ", "description": "受付アドレスに届く問い合わせメールを、Google Apps Script から Claude API に送って種類と緊急度で分類し、スプレッドシートに記録、急ぎのものだけ Slack に通知する方法。API キーの保管、費用の見積もり方、個人情報の扱い、分類結果を鵜呑みにしない設計をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-claude-api-inquiry-classify.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Gmail の問い合わせを Claude API で分類し、急ぎだけ Slack へ", "description": "問い合わせメールを GAS から Claude API で種類と緊急度に分類し、スプレッドシートに記録、急ぎだけ Slack に通知する方法。API キーの保管、費用、個人情報の扱いをサンプル付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-claude-api-inquiry-classify.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "問い合わせメールの分類に Claude API を使うと、費用はどのくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "1件あたり入力3,000トークン・出力500トークンと仮定すると、1,000件で0.55ドルほどです。2026年11月時点の公式の価格表で、Claude Haiku 5.5 が100万トークンあたり入力0.10ドル・出力0.50ドルから（長い入力では単価が上がる）となっていることをもとにした計算です。実際のトークン数はメールや指示の文の長さで変わるため、数十件で試してから Claude Console の使用量の画面で1件あたりの量を確かめ、料金も使う前に公式の料金ページで最新の内容を確認してください。"}}, {"@type": "Question", "name": "問い合わせメールを Claude API に送る前に、個人情報について何を確認すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "社内の情報の取り扱いのルールで外部の AI サービスに送ってよいか、自社のプライバシーポリシーで外部のサービスでの処理を説明しているか、API に送った内容がどう扱われるかの3つを確認します。送った内容の保存の期間や学習に使われるかどうかは、Anthropic の商用利用規約やプライバシーに関する公式の説明で確かめます。メールアドレスや電話番号を伏せ字にしてから送る方法もありますが、決まった形の文字列を置き換えるだけなので、本文に書かれた氏名や住所までは消せません。"}}, {"@type": "Question", "name": "AI が分類を間違えたら、急ぎの問い合わせを見落としてしまいませんか？", "acceptedAnswer": {"@type": "Answer", "text": "AI に任せるのは振り分けと記録の下ごしらえだけで、記録表とメールは人が見られるため、分類を間違えても取りこぼしにはなりにくい形です。決めた選択肢以外の種類や緊急度が返ってきたときや API のエラーのときは「要確認」のラベルを付け、毎日人が見る運用にします。最初の1〜2週間は記録表の「種類」と「理由」を見て、通知されなかった急ぎのメールがあれば、その文面を基準の例として指示の文に足します。"}}]}

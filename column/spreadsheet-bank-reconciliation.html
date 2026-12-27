@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>銀行明細と帳簿をスプレッドシートで照合する方法｜Form Flow Work</title>
-<meta name="description" content="銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。">
+<meta name="description" content="銀行明細と帳簿をスプレッドシートと GAS で照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金など現場でずれる理由と扱い方を解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/spreadsheet-bank-reconciliation.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="銀行明細と帳簿をスプレッドシートで照合する方法｜Form Flow Work">
-<meta property="og:description" content="銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。">
+<meta property="og:description" content="銀行明細と帳簿をスプレッドシートと GAS で照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金など現場でずれる理由と扱い方を解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/spreadsheet-bank-reconciliation.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "銀行明細と帳簿を、スプレッドシートで突き合わせる", "description": "銀行の入出金明細と帳簿（入金予定・出納帳）を、スプレッドシートと GAS で金額・日付から照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金や分割入金など、経理の現場でずれる理由と扱い方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/spreadsheet-bank-reconciliation.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "銀行明細と帳簿を、スプレッドシートで突き合わせる", "description": "銀行明細と帳簿をスプレッドシートと GAS で照合し、一致・要確認・不一致を色分けする方法。振込手数料の差し引き、土日祝の日付ずれ、まとめ入金など現場でずれる理由と扱い方を解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/spreadsheet-bank-reconciliation.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "振込手数料が差し引かれた入金も、自動で消し込めますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、自動で「一致」にはせず、「手数料差引の可能性あり」という候補として示すところまでにするのがおすすめです。差額が本当に振込手数料なのか、値引きや別の差額なのかは、明細だけでは分からないためです。差額を支払手数料として処理するか、取引先に確認するかは、契約や社内のルールに沿って人が決めます。"}}, {"@type": "Question", "name": "入金日と帳簿の日付がずれていても、照合できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。金額は完全に一致するものだけを対象にし、日付は前後何日までを同じ取引とみなすかの幅を決めて照合します。期日が土日祝にかかって前後の営業日に入金されることを考えると、前後3〜5日程度にすることが多いです。幅を広げるほど同じ金額の別の取引と取り違えやすくなるので、狭めに始めて結果を見ながら調整します。"}}, {"@type": "Question", "name": "照合で「不一致」になった行は、何を確かめればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "銀行明細側の不一致は帳簿に付けていないお金の動き、帳簿側の不一致は予定していたのに動いていないお金なので、それぞれの理由を確かめます。前者は口座振替の手数料や利息などの記帳漏れ、後者は未入金や支払い忘れの可能性があります。まとめ入金や分割入金は自動では合わせないため不一致の中に含まれ、人が組み合わせを確認します。"}}]}

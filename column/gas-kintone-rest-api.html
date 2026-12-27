@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GASからkintone REST APIでレコードを読み書き｜Form Flow Work</title>
-<meta name="description" content="Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。">
+<meta name="description" content="GAS から kintone REST API でレコードを取得・登録する方法。API トークンの作り方、ヘッダー、取得500件・登録100件の上限と offset 制限への対応、二重登録の防ぎ方をサンプル付きで解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/gas-kintone-rest-api.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="GASからkintone REST APIでレコードを読み書き｜Form Flow Work">
-<meta property="og:description" content="Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。">
+<meta property="og:description" content="GAS から kintone REST API でレコードを取得・登録する方法。API トークンの作り方、ヘッダー、取得500件・登録100件の上限と offset 制限への対応、二重登録の防ぎ方をサンプル付きで解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/gas-kintone-rest-api.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から kintone のレコードを読み書きする", "description": "Google Apps Script から kintone REST API を使って、レコードを取得してスプレッドシートに書き出す・スプレッドシートの行を kintone に登録する方法。API トークンの作り方と権限、リクエストのヘッダー、取得は500件・登録は100件までという上限と offset の制限への対応を、サンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-kintone-rest-api.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から kintone のレコードを読み書きする", "description": "GAS から kintone REST API でレコードを取得・登録する方法。API トークンの作り方、ヘッダー、取得500件・登録100件の上限と offset 制限への対応、二重登録の防ぎ方をサンプル付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-kintone-rest-api.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GAS で kintone のレコードを1万件以上取得できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。offset をずらして取る方法は offset の上限が10,000件のため最後まで取れませんが、レコード番号（$id）を使って「前回取った最後の番号より大きいものを、番号の小さい順に500件」という条件で繰り返し取れば、上限に当たりません。件数がとても多い場合は、kintone のカーソル API も検討します。ただし、数万件を毎回すべて取ると GAS の1回の実行時間の上限（6分）に近づくため、更新日時で絞って変わった分だけ取るなどの工夫が必要です。"}}, {"@type": "Question", "name": "kintone の API トークンを作ったのに使えないのは、なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "トークンを保存したあとに［アプリを更新］を押していないと、トークンは使える状態になりません。まずアプリの設定画面に戻り、［アプリを更新］まで済んでいるかを確かめます。あわせて、トークンに必要な権限（レコード閲覧・レコード追加など）が付いているか、kintone に IP アドレスの制限などのアクセス制限がかかっていないかも確認します。"}}, {"@type": "Question", "name": "100件まとめて登録して1件だけエラーになったら、残りの99件は登録されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、その100件はすべて登録されません。kintone の複数レコードの登録は、1件でもエラーがあると全部取り消される仕様です。一部だけ登録された状態にはならないので、エラーの原因を直してから同じ100件をやり直せます。"}}]}

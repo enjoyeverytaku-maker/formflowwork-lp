@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GASで請求書番号を自動採番し、支払期日をリマインドする｜Form Flow Work</title>
-<meta name="description" content="スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。">
+<meta name="description" content="スプレッドシートと GAS で請求書番号を自動採番し、支払期日が近い・過ぎた未入金を毎朝メールで知らせる方法。欠番・取消の扱いと二重採番の防ぎ方をサンプルコード付きで解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/gas-invoice-number-reminder.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="GASで請求書番号を自動採番し、支払期日をリマインドする｜Form Flow Work">
-<meta property="og:description" content="スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。">
+<meta property="og:description" content="スプレッドシートと GAS で請求書番号を自動採番し、支払期日が近い・過ぎた未入金を毎朝メールで知らせる方法。欠番・取消の扱いと二重採番の防ぎ方をサンプルコード付きで解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/gas-invoice-number-reminder.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "請求書番号の自動採番と、支払期日のリマインドを GAS で", "description": "スプレッドシートの請求一覧に Google Apps Script で請求書番号を自動で振り、支払期日が近い・過ぎた未入金の請求を毎朝メールで知らせる方法。番号の形式と欠番・取消の扱い、二重採番の防ぎ方、取引先宛ては下書きにとどめる設計を、サンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-invoice-number-reminder.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "請求書番号の自動採番と、支払期日のリマインドを GAS で", "description": "スプレッドシートと GAS で請求書番号を自動採番し、支払期日が近い・過ぎた未入金を毎朝メールで知らせる方法。欠番・取消の扱いと二重採番の防ぎ方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-invoice-number-reminder.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "請求を取り消したときは、その行を削除してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、行は消さずに入金状況を「取消」にします。行を消すとその番号が空いたことになり、次に振る番号と重なるおそれがあるためです。一度振った番号は、あとから変えたり別の請求に使い回したりしないのが原則です。"}}, {"@type": "Question", "name": "複数の担当者が同時に番号を振ると、同じ番号が付いてしまいませんか？", "acceptedAnswer": {"@type": "Answer", "text": "何も対策をしないと、同じ番号が2つの行に付くことがあります。サンプルコードでは LockService（同時に動かないようにする仕組み）を使い、番号を振る処理が同時に走らないようにしています。"}}, {"@type": "Question", "name": "入金が遅れている取引先に、催促のメールを自動で送ることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "送ることはできますが、この記事のサンプルでは Gmail の下書きを作るところまでにしています。入金の遅れには、振込の名義が違って見落としている、取引先が手数料を差し引いて振り込んだ、すでに支払日の相談を受けている、といった一覧からは分からない事情があることが少なくないためです。担当者が内容と入金の状況を確かめてから、自分で送信します。"}}]}

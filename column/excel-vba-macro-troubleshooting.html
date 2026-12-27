@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>「潜在的に危険なマクロがブロックされました」の解除方法｜Form Flow Work</title>
-<meta name="description" content="「潜在的に危険なマクロがブロックされました」と出たときの意味と解除手順（ファイルのプロパティの［許可する］、信頼できる場所）、参照設定の MISSING、64ビット版 Office、マクロの属人化対策まで、Excel のマクロ（VBA）が急に動かないときの確認ポイントを Microsoft の公式情報をもとに解説します。">
+<meta name="description" content="「潜在的に危険なマクロがブロックされました」の解除方法（プロパティの許可・信頼できる場所）と、参照設定の MISSING や64ビット版など Excel マクロが急に動かないときの確認点を解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/excel-vba-macro-troubleshooting.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="「潜在的に危険なマクロがブロックされました」の解除方法｜Form Flow Work">
-<meta property="og:description" content="「潜在的に危険なマクロがブロックされました」と出たときの意味と解除手順（ファイルのプロパティの［許可する］、信頼できる場所）、参照設定の MISSING、64ビット版 Office、マクロの属人化対策まで、Excel のマクロ（VBA）が急に動かないときの確認ポイントを Microsoft の公式情報をもとに解説します。">
+<meta property="og:description" content="「潜在的に危険なマクロがブロックされました」の解除方法（プロパティの許可・信頼できる場所）と、参照設定の MISSING や64ビット版など Excel マクロが急に動かないときの確認点を解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/excel-vba-macro-troubleshooting.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Excel のマクロが急に動かなくなったときの確認ポイント", "description": "「潜在的に危険なマクロがブロックされました」と出たときの意味と解除手順（ファイルのプロパティの［許可する］、信頼できる場所）、参照設定の MISSING、64ビット版 Office、マクロの属人化対策まで、Excel のマクロ（VBA）が急に動かないときの確認ポイントを Microsoft の公式情報をもとに解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/excel-vba-macro-troubleshooting.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Excel のマクロが急に動かなくなったときの確認ポイント", "description": "「潜在的に危険なマクロがブロックされました」の解除方法（プロパティの許可・信頼できる場所）と、参照設定の MISSING や64ビット版など Excel マクロが急に動かないときの確認点を解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/excel-vba-macro-troubleshooting.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「潜在的に危険なマクロがブロックされました」と出て、マクロが動きません。どう解除しますか？", "acceptedAnswer": {"@type": "Answer", "text": "インターネットやメールから取得したファイルのマクロを、Office が既定でブロックしているための表示です。出どころが確かなファイルなら、Excel を閉じてからエクスプローラーでファイルを右クリックし、［プロパティ］の［全般］タブにある［許可する］（Microsoft の説明では「ブロック解除」）にチェックを入れて［OK］を押し、開き直すとマクロが動きます。送り主に心当たりがないファイルは解除せず、社内のシステム担当者に相談してください。管理者のポリシーで解除できない場合もあります。"}}, {"@type": "Question", "name": "毎月届くマクロ付きファイルを、毎回解除するのが手間です。", "acceptedAnswer": {"@type": "Answer", "text": "パソコン上に専用のフォルダーを作り、Excel の［ファイル］→［オプション］→［セキュリティ センター］→［セキュリティ センターの設定］→［信頼できる場所］→［新しい場所の追加］で登録し、そこに保存してから開く方法があります。信頼できる場所のファイルはマクロがブロックされないため、そこに保存するファイルがすべて信頼できる場合にだけ使い、誰がファイルを置けるかを管理してください。ネットワーク上の場所を登録することは Microsoft も推奨していません。"}}, {"@type": "Question", "name": "パソコンを買い替えたら、Excel のマクロが動かなくなりました。原因は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Office が64ビット版に変わったこと、参照しているライブラリが新しいパソコンにないこと、読み込むファイルの保存場所が変わったことの3つが考えられます。Office 2019 と Microsoft 365 からは64ビット版が既定で、Windows の機能を呼び出す Declare 文に PtrSafe が付いていない古いマクロはエラーになります。「プロジェクトまたはライブラリが見つかりません」と出る場合は、VBA の編集画面の［ツール］→［参照設定］で「MISSING」（参照不可）と付いた項目を探します。"}}, {"@type": "Question", "name": "マクロを作った人が退職して、直せる人がいません。まず何をすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "コードを書き換える前に、今のファイルをコピーして日付を付けて保管します。次に、どのボタンを押すと何を読み込み何を作るのかを使っている人に聞きながら書き出し、読み込むファイルのパス・参照設定・メール送信の有無など、外部とのつながりを洗い出します。VBA プロジェクトにパスワードがかかっている場合は、勝手に外そうとせず、前任者や社内の管理者に確認してください。"}}, {"@type": "Question", "name": "Excel マクロの属人化を防ぐには、何から始めればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "作った人のほかに、どのボタンで何が起きるかと、止まったらどこを見るかを説明できる人を一人決めることから始めます。あわせて、ファイルのパスやシート名などの前提を設定用のシートに出してコードを開かずに直せるようにし、正式なファイルの置き場所を一つに決め、VBA のパスワードは管理者も分かる形で保管します。担当の交代やパソコンの入れ替えの時期には、マクロを使い続けるか、別の仕組みに置き換えるかを見直します。"}}]}

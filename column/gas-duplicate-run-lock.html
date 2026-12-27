@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GASの二重実行・重複処理を防ぐ方法｜LockService｜Form Flow Work</title>
-<meta name="description" content="スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。">
+<meta name="description" content="GAS が二重に動く・同じ行を重複処理する原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/gas-duplicate-run-lock.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="GASの二重実行・重複処理を防ぐ方法｜LockService｜Form Flow Work">
-<meta property="og:description" content="スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。">
+<meta property="og:description" content="GAS が二重に動く・同じ行を重複処理する原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/gas-duplicate-run-lock.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS が二重に動く・同じ行を重複処理する原因と対策", "description": "スプレッドシートの変更トリガーやフォーム送信トリガーで動く GAS が、同じ行を二重に処理したり別の行を読んだりする原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-duplicate-run-lock.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS が二重に動く・同じ行を重複処理する原因と対策", "description": "GAS が二重に動く・同じ行を重複処理する原因と対策。LockService の使い方、処理済みフラグ、時間主導トリガーで新しい行だけを拾う方式、失敗した行の再試行をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-duplicate-run-lock.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LockService を入れれば、二重処理は防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、ロックだけでは防ぎきれません。ロックが防げるのは同じ処理が同時に動くことで、どの行が未処理かまでは判断できないためです。各行に処理状況の列を持たせ、ロックを取ってから読み、処理して書き込んでから手放す順番にすると、二つの実行が同じ行を未処理と読むことはなくなります。"}}, {"@type": "Question", "name": "フォーム送信トリガーなら、二重に動く心配はありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、心配がなくなるわけではありません。スプレッドシートに紐づいたフォーム送信トリガーでは、送信された行の範囲（e.range）を受け取れるので、最後の行を読み違えることは起きにくくなります。ただ、前の実行が終わるのを待たずに次の実行が動く点は変わらないため、ロックと処理済みフラグは入れておくと安心です。"}}, {"@type": "Question", "name": "1分ごとにトリガーを動かすと、GAS の上限に引っかかりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "未処理の行がない回はすぐ終わるように作っておけば、多くの場合は収まります。無料の Gmail アカウントではトリガーで動く処理の合計時間に1日90分の上限があり（Google Workspace は1日6時間）、1分ごとだと何もない回も含めて1日1,440回起動します。処理が重い場合は、5分ごとにするなど間隔を調整してください。"}}]}

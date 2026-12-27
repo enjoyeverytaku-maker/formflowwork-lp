@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LINE 公式アカウントと GAS でできること・できないこと｜Form Flow Work</title>
-<meta name="description" content="LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリマインドなどを自動にできます。作れるものの例、向かないこと、準備するもの、無料枠の上限、作った後に気をつけることを整理しました。">
+<meta name="description" content="LINE 公式アカウントと GAS でできること・できないこと。友だち追加の記録、フォーム回答の通知、予約のリマインドなどの例と、準備するもの、無料枠の上限、作った後の注意点を整理しました。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/line-gas-automation-guide.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="LINE 公式アカウントと GAS でできること・できないこと｜Form Flow Work">
-<meta property="og:description" content="LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリマインドなどを自動にできます。作れるものの例、向かないこと、準備するもの、無料枠の上限、作った後に気をつけることを整理しました。">
+<meta property="og:description" content="LINE 公式アカウントと GAS でできること・できないこと。友だち追加の記録、フォーム回答の通知、予約のリマインドなどの例と、準備するもの、無料枠の上限、作った後の注意点を整理しました。">
 <meta property="og:url" content="https://formflowwork.com/column/line-gas-automation-guide.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -24,7 +24,7 @@
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://formflowwork.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://formflowwork.com/column/"}, {"@type": "ListItem", "position": 3, "name": "LINE 公式アカウントと GAS でできること・できないこと"}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "LINE 公式アカウントと GAS でできること・できないこと", "description": "LINE 公式アカウントと GAS（Google Apps Script）を組み合わせると、友だち追加の記録、フォーム回答の通知、予約のリマインドなどを自動にできます。作れるものの例、向かないこと、準備するもの、無料枠の上限、作った後に気をつけることを整理しました。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-gas-automation-guide.html", "inLanguage": "ja"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "LINE 公式アカウントと GAS でできること・できないこと", "description": "LINE 公式アカウントと GAS でできること・できないこと。友だち追加の記録、フォーム回答の通知、予約のリマインドなどの例と、準備するもの、無料枠の上限、作った後の注意点を整理しました。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/line-gas-automation-guide.html", "inLanguage": "ja"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "プログラミングの経験がなくても GAS は使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "決まったものを手順どおりに設置するだけなら、経験がなくてもできることがあります。ただ、エラーが起きたときに原因を探したり、仕組みを変えたりするにはプログラムを読む必要があります。自分で作らない場合でも、手順書と元に戻す方法を受け取っておくと安心です。"}}, {"@type": "Question", "name": "GAS はいつまで無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "GAS は Google アカウントがあれば追加の費用なしで使える仕組みとして提供されています。将来の提供条件は Google の判断によるため、上限の数字を含め、公式のドキュメントをときどき確認しておくと安心です。"}}, {"@type": "Question", "name": "LINE の仕様が変わったら、作った仕組みは止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "Messaging API の仕様が変わると、修正が必要になることがあります。LINE Developers のお知らせに目を通す担当を決めておく、保守を依頼する、などの備えをしておきます。"}}]}

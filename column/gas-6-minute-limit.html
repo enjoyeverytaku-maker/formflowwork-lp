@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GASの6分制限を回避する方法｜分割実行と続きから再開｜Form Flow Work</title>
-<meta name="description" content="Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。">
+<meta name="description" content="GAS の6分の実行時間制限で止まるときの対処を、効く順に解説。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、1日の合計時間の上限までサンプルコード付きです。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/gas-6-minute-limit.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="GASの6分制限を回避する方法｜分割実行と続きから再開｜Form Flow Work">
-<meta property="og:description" content="Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。">
+<meta property="og:description" content="GAS の6分の実行時間制限で止まるときの対処を、効く順に解説。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、1日の合計時間の上限までサンプルコード付きです。">
 <meta property="og:url" content="https://formflowwork.com/column/gas-6-minute-limit.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の「6分の実行時間制限」に引っかかるときの対処", "description": "Google Apps Script が途中で止まる、実行時間の上限を超えたというエラーが出る。6分の制限に引っかかる原因と対処を、効く順に解説します。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、トリガーの使い方、1日の合計時間の上限まで、サンプルコード付きです。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-6-minute-limit.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS の「6分の実行時間制限」に引っかかるときの対処", "description": "GAS の6分の実行時間制限で止まるときの対処を、効く順に解説。セルをまとめて読み書きする書き換え、処理を分けて続きから再開する仕組み、1日の合計時間の上限までサンプルコード付きです。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-6-minute-limit.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "有料の Google Workspace にすれば、GAS の6分の制限はなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、1回の実行時間の上限は、無料の Google アカウントでも Google Workspace でも6分です。違いがあるのはトリガーで動いた処理の1日の合計時間で、無料の Google アカウントは1日90分、Google Workspace は1日6時間です。6分に収まらない処理は、まとめて読み書きする書き方に直すか、処理を分けて続きから再開する形にして対処します。"}}, {"@type": "Question", "name": "6分で止まった GAS をもう一度実行すれば、続きから動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、どこまで処理したかを保存する仕組みがなければ、最初から処理し直します。その場合、止まる前に処理した行がもう一度処理されるため、メールの送信のように二度行うと困る処理では問題になります。続きから再開するには、書き込みが終わるたびに次に処理する行番号をスクリプトプロパティに保存し、1回だけ動くトリガーで続きの実行を予約する形にします。"}}, {"@type": "Question", "name": "GAS が6分で止まるとき、最初に何を直せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "繰り返しの中で毎回スプレッドシートとやり取りしている書き方を、まとめて読み書きする形に直します。1行ずつ getValue() で読んで setValue() で書くと、行数の2倍の回数だけやり取りが発生するため、getValues() で一度に読み、配列で計算して setValues() で一度に書く形にします。書き方を直しても6分に収まらないときに、処理を分けて続きから再開する形を考えます。"}}]}

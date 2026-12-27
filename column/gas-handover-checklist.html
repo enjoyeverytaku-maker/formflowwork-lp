@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GASの引き継ぎチェックリスト｜トリガー・オーナー・権限｜Form Flow Work</title>
-<meta name="description" content="前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。">
+<meta name="description" content="前任者が作った GAS を引き継ぐときのチェックリスト。オーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログを確認し、担当者の退職で止めずに引き継ぐ手順を解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/gas-handover-checklist.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="GASの引き継ぎチェックリスト｜トリガー・オーナー・権限｜Form Flow Work">
-<meta property="og:description" content="前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。">
+<meta property="og:description" content="前任者が作った GAS を引き継ぐときのチェックリスト。オーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログを確認し、担当者の退職で止めずに引き継ぐ手順を解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/gas-handover-checklist.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "前任者が作った GAS を引き継ぐときのチェックリスト", "description": "前任者が作った Google Apps Script を引き継ぐときに確認することをチェックリストにしました。ファイルのオーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログ、送信元のアカウント。担当者の退職で GAS が止まる理由と、止めずに引き継ぐ手順も解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-handover-checklist.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "前任者が作った GAS を引き継ぐときのチェックリスト", "description": "前任者が作った GAS を引き継ぐときのチェックリスト。オーナーとトリガーの持ち主、スクリプトプロパティ、権限、実行ログを確認し、担当者の退職で止めずに引き継ぐ手順を解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-handover-checklist.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GAS を作った人が退職すると、トリガーは止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、作った人のアカウントが停止・削除されると、そのトリガーは動かなくなります。決まった時間やフォームの送信で動くトリガー（インストール型トリガー）は、作った人のアカウントの権限で動くためです。アカウントが止まる前に、引き継ぐ人か共有の管理用アカウントでトリガーを作り直しておきます。"}}, {"@type": "Question", "name": "スクリプトの編集者なのに、トリガーが画面に表示されないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "別のアカウントが作ったトリガーは、ほかの人が編集者としてスクリプトを開いても表示されないためです。前任者のトリガーを確かめるには、前任者のアカウントでトリガーの画面を開くか、script.google.com の［マイトリガー］を見てもらいます。引き継いだ人がトリガーの存在に気づけないことはよくあるので、引き継ぎの前に一覧を控えておきます。"}}, {"@type": "Question", "name": "前任者がすでに退職していてトリガーを確認できないときは、どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "コードの中の関数の名前と、仕組みが「いつ・何をしていたか」から、必要だったトリガーを推定して作り直します。前任者のアカウントが停止されていると、トリガーの一覧は確認できないためです。毎朝届いていた通知など、使っていた人の記憶も手がかりになります。"}}]}

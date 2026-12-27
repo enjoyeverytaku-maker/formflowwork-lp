@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GASでSlackに自動通知する方法（Webhook）｜Form Flow Work</title>
-<meta name="description" content="Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。">
+<meta name="description" content="GAS から Slack に通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL の保管場所、送信失敗や回数上限のときに本体の処理を止めない書き方をサンプル付きで解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/gas-slack-notification.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="GASでSlackに自動通知する方法（Webhook）｜Form Flow Work">
-<meta property="og:description" content="Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。">
+<meta property="og:description" content="GAS から Slack に通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL の保管場所、送信失敗や回数上限のときに本体の処理を止めない書き方をサンプル付きで解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/gas-slack-notification.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から Slack に通知を送る", "description": "Google Apps Script から Slack のチャンネルに通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL をスクリプトプロパティに置く理由、エラーや送信回数の上限に当たったときの扱い、通知の失敗で本体の処理を止めない書き方をサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-slack-notification.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "GAS から Slack に通知を送る", "description": "GAS から Slack に通知を送る方法。Incoming Webhook の作り方、UrlFetchApp での送信、Webhook URL の保管場所、送信失敗や回数上限のときに本体の処理を止めない書き方をサンプル付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/gas-slack-notification.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GAS から Slack の複数のチャンネルに通知を送り分けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。Incoming Webhook は1つの URL ごとに投稿先のチャンネルが決まっているため、チャンネルごとに Webhook を追加し、URL を別々に保管して使い分けます。投稿先を送るたびに選びたい、スレッドに返信したいといった場合は、Bot のトークンで Web API を使う方法に切り替えます。"}}, {"@type": "Question", "name": "Slack の Webhook URL が外に漏れると、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "URL を知った人ならだれでも、そのチャンネルに投稿できる状態になります。Slack の公式ドキュメントでも、Webhook URL は秘密の情報として扱い、公開のリポジトリなどに載せないよう案内されています。また、Slack は漏れた秘密の情報を探して無効にしているとされており、URL が公開されると、ある日突然通知が届かなくなることがあります。GAS では URL をコードに直接書かずスクリプトプロパティに置くと、コードを人に見せても URL は一緒に出ていきません。"}}, {"@type": "Question", "name": "Slack への通知が失敗すると、GAS の処理も止まってしまいますか？", "acceptedAnswer": {"@type": "Answer", "text": "通知の部分を try と catch で囲んでおけば、通知が失敗しても本体の処理は止まりません。囲まずに書くと、通知のエラーでその後の処理が実行されずに終わることがあります。送れなかった通知はシートに「再送待ち」として記録し、5分ごとなどのトリガーで送り直すようにしておくと、通知の取りこぼしを減らせます。"}}]}

@@ -6,7 +6,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NWQF63CGRL');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>会計ソフトに取り込むCSVの整え方｜文字・金額・日付｜Form Flow Work</title>
-<meta name="description" content="銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。">
+<meta name="description" content="会計ソフトに CSV を取り込むとエラーや文字化けになる原因と直し方。全角半角、金額のカンマ、日付の書き方、Shift_JIS と UTF-8 のそろえ方を、Python と GAS のサンプル付きで解説します。">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://formflowwork.com/column/csv-cleaning-for-accounting-import.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Form Flow Work">
 <meta property="og:title" content="会計ソフトに取り込むCSVの整え方｜文字・金額・日付｜Form Flow Work">
-<meta property="og:description" content="銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。">
+<meta property="og:description" content="会計ソフトに CSV を取り込むとエラーや文字化けになる原因と直し方。全角半角、金額のカンマ、日付の書き方、Shift_JIS と UTF-8 のそろえ方を、Python と GAS のサンプル付きで解説します。">
 <meta property="og:url" content="https://formflowwork.com/column/csv-cleaning-for-accounting-import.html">
 <meta property="og:image" content="https://formflowwork.com/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -28,7 +28,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "会計ソフトに取り込む前の、CSV の整え方", "description": "銀行・カード・EC モールなどから出した CSV を会計ソフトに取り込むとエラーになる、文字化けする。その原因になりやすい全角半角、金額のカンマや円記号、日付の書き方、文字コード（Shift_JIS と UTF-8）のそろえ方を、Python と GAS のサンプルコード付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/csv-cleaning-for-accounting-import.html", "image": "https://formflowwork.com/images/ogp.png"}
+{"@context": "https://schema.org", "@type": "Article", "headline": "会計ソフトに取り込む前の、CSV の整え方", "description": "会計ソフトに CSV を取り込むとエラーや文字化けになる原因と直し方。全角半角、金額のカンマ、日付の書き方、Shift_JIS と UTF-8 のそろえ方を、Python と GAS のサンプル付きで解説します。", "datePublished": "2026-11-30", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "宇都宮 拓"}, "publisher": {"@type": "Organization", "name": "Form Flow Work"}, "mainEntityOfPage": "https://formflowwork.com/column/csv-cleaning-for-accounting-import.html", "image": "https://formflowwork.com/images/ogp.png"}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CSV を会計ソフトに取り込むと文字化けするのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "主な原因は、CSV の文字コードが、取り込み先の会計ソフトが求めるものと違うことです。日本の業務システムや会計ソフトの CSV には、Shift_JIS と UTF-8 のどちらかが使われていることがほとんどで、読み込むときや書き出すときに文字コードを取り違えると文字化けします。まず会計ソフトのヘルプで求められる文字コードを確かめ、それに合わせて書き出します。"}}, {"@type": "Question", "name": "CSV の日付が和暦や2桁の年のときは、自動で西暦に直してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、自動では直さず、人が確認して直すようにします。「R8.11.5」や「26/11/5」のような日付は、どの年かを推測で補うと誤りの元になるためです。取り込み用のファイルとは別に、元の行番号と理由を付けたエラーの一覧に出し、人が直してから追加で取り込みます。"}}, {"@type": "Question", "name": "会計ソフトに取り込む前の CSV を、Excel で開いて保存し直してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "避けたほうが安全です。Excel で開いて保存し直すと、取引先コードや口座番号の先頭の0が消える、日付の書き方が変わる、桁の多い数字が「1.23E+11」のような表記になる、といった変化が起きることがあります。中身を確かめたいときは、テキストエディタで開くか、スプレッドシートに「インポート」で読み込んで見るだけにします。"}}]}
